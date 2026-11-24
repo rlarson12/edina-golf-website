@@ -1,6 +1,10 @@
 [build]
   publish = "dist"
   command = "npm run build"
+  # Skip the build when a push changes only docs, ops scripts, git hooks, or
+  # markdown. Exit 0 = nothing the site uses changed = build skipped.
+  # Each production deploy costs 15 of the Free plan's 300 monthly credits.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)ops' ':(exclude).githooks' ':(exclude)*.md'"
 
 # SPA fallback - all routes serve index.html
 [[redirects]]

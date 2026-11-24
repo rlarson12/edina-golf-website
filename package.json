@@ -12,8 +12,9 @@
     "update-from-sheets-with-roster": "node src/scripts/importFromSheets.js --include-roster",
     "validate": "node src/scripts/validateData.js",
     "update-and-validate": "npm run update-from-sheets && npm run validate",
-    "predeploy": "bash scripts/pre-deploy-check.sh",
-    "deploy": "npm run predeploy && npm run build && bash scripts/pre-deploy-check.sh",
+    "predeploy": "bash ops/pre-deploy-check.sh",
+    "check": "npm run build && bash ops/pre-deploy-check.sh",
+    "deploy": "npm run check",
     "prerender": "npm run build"
   },
   "dependencies": {
