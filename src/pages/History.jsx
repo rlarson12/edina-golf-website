@@ -3,11 +3,12 @@ function History() {
   const championshipYears = [2023, 2022, 2019, 2014, 1987, 1978, 1977, 1973, 1970, 1954]
 
   const collegeGolfers = [
-    { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: 'Committed for Fall 2026' },
+    { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Committed for Fall 2027' },
+    { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: '' },
     { gradYear: '2025', player: 'Torger Ohe', college: 'University of Minnesota', notes: 'Individual State Champion - 2024' },
     { gradYear: '2025', player: 'Sam LaFrenz', college: 'Gustavus Adolphus College', notes: '' },
     { gradYear: '2024', player: 'Gavin Sendar', college: 'Wesleyan University', notes: '' },
-    { gradYear: '2024', player: 'Jimmy Abdo', college: 'Gustavus Adolphus College', notes: '2025 U.S. Amateur Championship - Round of 8' },
+    { gradYear: '2024', player: 'Jimmy Abdo', college: 'Huntingdon College', notes: '2025 U.S. Amateur Championship - Round of 8; previously at Gustavus Adolphus College' },
     { gradYear: '2024', player: 'Ben Sanderson', college: 'Amherst College', notes: '' },
     { gradYear: '2024', player: 'Gus Breuer', college: 'Hamilton College', notes: '' },
     { gradYear: '2023', player: 'Parker Hughes', college: 'Eastern Illinois University', notes: '' },
@@ -148,7 +149,7 @@ function History() {
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                 <p className="text-white font-semibold">Jimmy Abdo</p>
-                <p className="text-green-200 text-sm">Gustavus Adolphus College</p>
+                <p className="text-green-200 text-sm">Huntingdon College</p>
               </div>
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
