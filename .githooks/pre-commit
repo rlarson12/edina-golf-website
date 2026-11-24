@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks any commit that adds a credential or private contact detail.
+exec python3 "$(git rev-parse --show-toplevel)/ops/secret-scan.py" --staged

@@ -22,3 +22,21 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Netlify local build artifacts
+.netlify
+
+# Backups never belong in the repo
+*.bak
+*.bak-*
+*.original
+
+# Python (ops scripts)
+.venv
+__pycache__
+*.pyc
+.cache
+
+# Credentials never belong in the repo
+*.env
+secrets/

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Main auto-deploys to the live site. A push to main must pass the pre-deploy check.
+root="$(git rev-parse --show-toplevel)"
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Push to main detected. Running the pre-deploy check first."
+    bash "$root/ops/pre-deploy-check.sh" || {
+      echo "Push to main blocked: pre-deploy check failed."
+      exit 1
+    }
+  fi
+done
+exit 0
