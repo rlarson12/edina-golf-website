@@ -1,0 +1,7 @@
+# Python packages for the ops scripts. Installed into .venv by ops/setup.sh.
+# After a working install, setup.sh writes the exact versions to ops/requirements.lock.
+playwright>=1.49        # iwanamaker-fetch.py, site-visual-check.py, recap-hero-screenshot.py
+requests>=2.31          # iwanamaker-schedule-check.py
+Pillow>=10.0            # image-quality-gate.py, recap-hero-crop.py, process-player-photo.py
+numpy>=1.26             # image-quality-gate.py, process-player-photo.py
+opencv-python-headless>=4.9   # process-player-photo.py only
