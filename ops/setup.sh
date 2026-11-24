@@ -24,6 +24,9 @@ else
   echo "Wrote ops/requirements.lock. Commit it once the pipeline is proven."
 fi
 .venv/bin/python -m playwright install chromium
+# Optional package for roster headshots. A failure here does not block score updates.
+.venv/bin/python -m pip install --quiet -r ops/requirements-photo.txt \
+  || echo "NOTE: opencv did not install. Only ops/process-player-photo.py needs it."
 
 git config core.hooksPath .githooks
 npm ci

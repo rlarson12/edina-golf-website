@@ -1,0 +1,2 @@
+# Optional: only ops/process-player-photo.py needs this (roster headshots, pre-season).
+opencv-python-headless>=4.9
