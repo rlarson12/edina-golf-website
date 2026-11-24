@@ -103,6 +103,35 @@ async def _login(page) -> bool:
     return True
 
 
+GATE_EXIT_CODE = 3
+
+
+async def _fail_if_gated(page, wanted: str = "") -> None:
+    """Stop with an error when iWanamaker shows something other than the page we asked for.
+
+    Since late 2026 iWanamaker sends a logged-in spectator to a "Select your
+    Golfer to Follow" page until the account follows at least one golfer in the
+    league. The login succeeds and the event API still answers, so without this
+    check a pull returns exit 0 with no leaderboard in it.
+    """
+    gated = "gallery-member" in page.url
+    if not gated:
+        try:
+            gated = "Select your Golfer to Follow" in (await page.inner_text("body"))
+        except Exception:
+            gated = False
+    if gated:
+        print(
+            "ERROR: iWanamaker is showing its 'Select your Golfer to Follow' page instead of the event. "
+            "Log in at iwanamaker.com in a browser, choose a golfer to follow, save, then run this again.",
+            file=sys.stderr,
+        )
+        sys.exit(GATE_EXIT_CODE)
+    if wanted and wanted not in page.url:
+        print(f"ERROR: iWanamaker redirected to {page.url} instead of the requested page.", file=sys.stderr)
+        sys.exit(GATE_EXIT_CODE)
+
+
 async def fetch_page_text(target_url: str) -> str:
     """Fetch a JS-rendered page and return its text content."""
     async with async_playwright() as p:
@@ -137,6 +166,7 @@ async def get_edina_events() -> dict:
                 timeout=60000,
             )
             await page.wait_for_timeout(5000)
+            await _fail_if_gated(page)
 
             result = await page.evaluate(f"""
                 async () => {{
@@ -253,6 +283,7 @@ async def get_event_detail(event_id: int) -> dict:
                 timeout=30000,
             )
             await page.wait_for_timeout(4500)
+            await _fail_if_gated(page, wanted=str(event_id))
 
             event_data = {}
             if captured.get("teams"):
@@ -354,6 +385,12 @@ async def get_event_detail(event_id: int) -> dict:
                     event_data["info"] = event_info
 
             event_data["page_text"] = await page.inner_text("body")
+            if "teams" not in event_data and "individuals" not in event_data:
+                # Not fatal: an event that has not been played may have no leaderboard yet.
+                print(
+                    f"WARNING: event {event_id} loaded but iWanamaker returned no team or individual leaderboard.",
+                    file=sys.stderr,
+                )
             return event_data
         finally:
             await browser.close()
@@ -458,9 +495,7 @@ async def get_event_scorecards(
             )
             await page.wait_for_timeout(5000)
 
-            if str(event_id) not in page.url:
-                print(f"Redirected from event page to {page.url}", file=sys.stderr)
-                return [None] * len(player_names)
+            await _fail_if_gated(page, wanted=str(event_id))
 
             # --- Individual view + Round selection -------------------------
             # iWanamaker renders two filter-chip-dropdown elements:
