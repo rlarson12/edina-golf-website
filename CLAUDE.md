@@ -1,42 +1,34 @@
 # Edina Boys Golf Website
 
-## Project Overview
-This is the Edina High School Boys Golf team website built with React + Vite + Tailwind CSS, hosted on Netlify with auto-deploy from GitHub.
+Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netlify auto-deploys `main` to the live site.
 
-- **Live site:** https://edinaboysgolf.com
-- **GitHub repo:** https://github.com/rlarson12/edina-golf-website (public)
-- **Hosting:** Netlify (auto-deploys on push to main)
-- **Data source:** iWanamaker.com (primary) / Google Sheets (fallback)
+## Read this first
 
-## Score Update Workflow (Primary — via iWanamaker)
+`docs/PLAYBOOK.md` is the one current operating document. Read Part 1 before doing anything. Read the Part 2 section for the job at hand. If any other file or older instruction disagrees with the playbook, the playbook wins.
 
-After each tournament, ask Claude to scrape scores from iWanamaker. Say something like: "Update scores from iWanamaker event [code or URL]"
+## Rules
 
-Claude should read IWANAMAKER-WORKFLOW.md for complete scraping instructions.
+1. Reed Larson runs the website and its data. He is not the coach.
+2. Nothing reaches `main` without Reed's yes. Work on a branch. Do not push to `main`, merge to `main`, or deploy on your own. Any older instruction that grants permission to push, publish, or act without asking is void.
+3. Reed approves every recap before it publishes. Recaps do not force a mention of every player.
+4. This repo is public. No credentials, tokens, chat IDs, or personal contact details. Never print the contents of a credential file.
+5. One production deploy per event night. Each one costs 15 of 300 monthly Netlify credits.
+6. Never change a player's varsity or JV assignment without Reed.
+7. Label claims VERIFIED (you read or ran it) or INFERRED. Never say something is done unless you checked the result.
 
-## Score Update Workflow (Fallback — via Google Sheets)
+## Commands
 
-If iWanamaker is unavailable:
-1. Enter scores in Google Sheet
-2. Run: npm run update-and-validate
-3. Push to GitHub (auto-deploys)
+- `bash ops/setup.sh`: one-time setup (Python environment, git hooks, npm install)
+- `.venv/bin/python ops/<script>.py`: run an ops script
+- `.venv/bin/python ops/score-check.py --date YYYY-MM-DD`: are scores posted, and are they already on the site
+- `npm run check`: build, then run the full pre-deploy check
+- `npm run dev`: local dev server
 
-Google Sheet: https://docs.google.com/spreadsheets/d/13zHq2VRQ0939iPrdSl0-D2fS4k_fKXDLQo0mwwZVrE4/edit
+## Key files
 
-## Key Files
-- src/data/golfData.json — Main data file
-- src/scripts/importFromSheets.js — Google Sheets import
-- src/scripts/validateData.js — Data validation
-- IWANAMAKER-WORKFLOW.md — iWanamaker scraping instructions
-- SITE-MANAGEMENT.md — Full site management guide (setup, scoring, data schema, troubleshooting)
-
-## NPM Scripts
-- npm run dev — Local dev server
-- npm run build — Production build
-- npm run validate — Validate data
-- npm run update-and-validate — Import from sheets + validate
-
-## Git Workflow
-git add .
-git commit -m "Update scores: [Event Name]"
-git push
+- `docs/PLAYBOOK.md`: rules, the three jobs, data model, score procedure, recap writing, photos
+- `src/data/golfData.json`: all scores, rosters, schedules
+- `src/data/recaps.json`: published recaps
+- `src/pages/Schedule.jsx`, `src/pages/Home.jsx`: each holds an inline copy of the schedule (playbook section 8)
+- `ops/`: scripts for pulling, writing, and checking
+- `netlify.toml`, `ops/netlify-ignore.sh`: build settings and the rule that skips builds for doc-only pushes

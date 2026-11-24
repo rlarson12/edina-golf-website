@@ -1,27 +1,35 @@
+# Edina Boys Golf Website
 
-## Build & Deploy
+The website for the Edina High School Boys Golf team: https://edinaboysgolf.com
 
-### Requirements
-- **Node.js** 18+
-- **Google Chrome** installed at `/Applications/Google Chrome.app` (required for prerendering)
+React, Vite, and Tailwind. Hosted on Netlify, which builds and deploys every push to `main`.
 
-### Deploy process
+## Operating the site
+
+`docs/PLAYBOOK.md` is the operating document: rules, the weekly and event-night jobs, the data model, and the procedures for scores, recaps, and photos.
+
+## Requirements
+
+- Node.js 18 or later
+- Python 3.12 or later for the scripts in `ops/` (`bash ops/setup.sh` builds the environment)
+
+## Develop
+
 ```bash
-npm run build   # builds Vite bundle + prerenders all 10 routes via react-snap
-NETLIFY_AUTH_TOKEN=$(cat ~/.openclaw/secrets/netlify-token.txt) netlify deploy --prod --dir=dist --site=211f53bc-ba90-4c68-8eb1-78028ad9bf49
+npm ci
+npm run dev      # local dev server
+npm run build    # production build into dist/
+npm run check    # build, then run the full pre-deploy check
 ```
 
-### Adding a new route
-When adding a new page, update all three of these or the new route will serve an empty shell to Googlebot:
-1. `src/App.jsx` — add the `<Route>`
-2. `package.json` → `reactSnap.include` — add the path
-3. `public/sitemap.xml` — add the `<url>` entry
+## Deploy
 
-### Prerendering
-react-snap uses the local Chrome installation to render each route at build time and writes static HTML to `dist/`. This means:
-- Every crawler (Googlebot, Bingbot, etc.) gets full HTML content on first fetch
-- Build requires Chrome on the build machine — not compatible with standard CI environments without additional setup
-- Build adds ~30 seconds for the prerender step
+Deploys happen only by merging to `main`. Netlify runs `npm run build` and publishes `dist/`. A push that changes only docs, `ops/`, or markdown skips the build (`ops/netlify-ignore.sh`).
 
-### Edge Function
-`netlify/edge-functions/prerender.js` provides belt-and-suspenders meta tag injection for bot requests. It's a secondary layer — the static HTML files are the primary fix.
+## Adding a route
+
+1. `src/App.jsx`: add the `<Route>`
+2. `public/sitemap.xml`: add the `<url>` entry
+3. `netlify/edge-functions/prerender.js`: add the page's title and description
+
+The edge function injects page-specific meta tags for crawlers, since the app is a single-page app.
