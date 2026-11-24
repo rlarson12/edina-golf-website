@@ -7,7 +7,7 @@ Modes:
   python3 ops/secret-scan.py --all       every tracked file at HEAD
   python3 ops/secret-scan.py --history   every line ever added on any branch (slow)
 
-Exit 0 = clean. Exit 1 = something matched. Matches are reported by file and
+Exit 0 = clean. Exit 1 = something matched. Exit 2 = the scan could not run. Matches are reported by file and
 rule name only. The matching text is never printed.
 
 Python standard library only.
@@ -15,6 +15,7 @@ Python standard library only.
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 # rule name -> pattern. Applied to every scanned line.
 BLOCK = {
@@ -47,8 +48,16 @@ BLOCK_RE = {k: re.compile(v) for k, v in BLOCK.items()}
 CONTACT_RE = {k: re.compile(v) for k, v in CONTACT.items()}
 
 
+REPO = Path(__file__).resolve().parents[1]
+
+
 def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, errors="replace").stdout
+    """Run git in this repo. A git failure is an error, never a clean result."""
+    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True, errors="replace")
+    if r.returncode != 0:
+        print(f"secret-scan: git {args[0]} failed: {r.stderr.strip()[:200]}", file=sys.stderr)
+        sys.exit(2)
+    return r.stdout
 
 
 def skip(path):
