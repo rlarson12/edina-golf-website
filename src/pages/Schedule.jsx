@@ -427,9 +427,23 @@ function Schedule() {
   // Summary stats
   const stats = useMemo(() => {
     if (yearFilter === '2026') {
+      // The season in numbers, counted from the finishes listed on this page.
+      // Total follows the level filter; the rest describe the whole season.
+      const finished = yearSchedule.filter(e => e.teamFinish)
+      const won = e => e.teamFinish.startsWith('1st')
+      const topThree = e => /^(1st|2nd|3rd)/.test(e.teamFinish)
+      const varsity = finished.filter(e => e.level === 'Varsity')
+      const jv = finished.filter(e => e.level === 'JV')
+      const section = varsity.find(e => /Section/.test(e.event))
       return {
         total: schedule.length,
         is2026: true,
+        varsityWins: varsity.filter(won).length,
+        varsityTopThree: varsity.filter(topThree).length,
+        varsityFinished: varsity.length,
+        jvWins: jv.filter(won).length,
+        // "2nd of 12 (Team did not advance)" -> "2nd of 12"
+        sectionFinish: section ? section.teamFinish.split(' (')[0] : null,
       }
     }
 
@@ -448,7 +462,7 @@ function Schedule() {
       topThree,
       is2026: false,
     }
-  }, [schedule, yearFilter])
+  }, [schedule, yearSchedule, yearFilter])
 
   const renderEventRow = (event, isRound = false, roundNum = null) => {
     const isExpanded = expandedEvents.has(event.id)
@@ -1001,11 +1015,30 @@ function Schedule() {
         {!isNextSeason && (
         <div className="relative mb-8">
           {stats.is2026 ? (
-            <div className="max-w-xs mx-auto">
-              <div className="card p-4 text-center shadow-lg">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+              {/* Hidden on phones to keep the event list close to the top */}
+              <div className="card p-4 text-center shadow-lg hidden md:block">
                 <div className="text-2xl font-bold text-edina-green">{stats.total}</div>
                 <div className="text-sm text-gray-600">Total Events</div>
               </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-edina-gold-dark">{stats.varsityWins}</div>
+                <div className="text-sm text-gray-600">Varsity Wins</div>
+              </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-gray-700">{stats.varsityTopThree} <span className="text-base font-medium text-gray-500">of {stats.varsityFinished}</span></div>
+                <div className="text-sm text-gray-600">Varsity Top 3 Finishes</div>
+              </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-edina-gold-dark">{stats.jvWins}</div>
+                <div className="text-sm text-gray-600">JV Wins</div>
+              </div>
+              {stats.sectionFinish && (
+                <div className="card p-4 text-center shadow-lg">
+                  <div className="text-2xl font-bold text-gray-700">{stats.sectionFinish}</div>
+                  <div className="text-sm text-gray-600">Section 6AAA</div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
