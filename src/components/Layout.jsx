@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import PreviewBar from './PreviewBar'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -29,6 +30,7 @@ function Layout({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <PreviewBar />
       {/* Header */}
       <header className="bg-edina-forest shadow-lg sticky top-0 z-50">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

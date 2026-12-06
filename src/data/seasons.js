@@ -61,18 +61,40 @@ export function namedCaptains(year) {
 // returns to normal. It is ignored on the live site.
 const PREVIEW_KEY = 'season_preview'
 
-export function defaultSeason() {
-  if (typeof window === 'undefined') return CURRENT_SEASON
+// The preview choice also lives here, so it survives moving between pages
+// in a browser that blocks sessionStorage.
+let previewChoice = null
+
+// True everywhere except the live domain: deploy previews and local builds.
+export function isPreviewHost() {
+  if (typeof window === 'undefined') return false
   const host = window.location.hostname
-  if (host === 'edinaboysgolf.com' || host === 'www.edinaboysgolf.com') return CURRENT_SEASON
+  return host !== 'edinaboysgolf.com' && host !== 'www.edinaboysgolf.com'
+}
+
+function inRange(y) {
+  return Number.isInteger(y) && y >= FIRST_SEASON && y <= CURRENT_SEASON + 1
+}
+
+export function defaultSeason() {
+  if (!isPreviewHost()) return CURRENT_SEASON
+  let asked = null
   try {
-    const asked = new URLSearchParams(window.location.search).get('season')
-    if (asked === 'off') window.sessionStorage.removeItem(PREVIEW_KEY)
-    else if (asked) window.sessionStorage.setItem(PREVIEW_KEY, asked)
-    const y = Number(window.sessionStorage.getItem(PREVIEW_KEY))
-    if (y >= FIRST_SEASON && y <= CURRENT_SEASON + 1) return y
+    asked = new URLSearchParams(window.location.search).get('season')
   } catch (e) {
-    // sessionStorage can be blocked; fall through to the live season
+    asked = null
   }
-  return CURRENT_SEASON
+  if (asked === 'off') {
+    previewChoice = null
+    try { window.sessionStorage.removeItem(PREVIEW_KEY) } catch (e) { /* storage blocked */ }
+  } else if (asked && inRange(Number(asked))) {
+    previewChoice = Number(asked)
+    try { window.sessionStorage.setItem(PREVIEW_KEY, asked) } catch (e) { /* storage blocked */ }
+  } else if (previewChoice === null) {
+    try {
+      const stored = Number(window.sessionStorage.getItem(PREVIEW_KEY))
+      if (inRange(stored)) previewChoice = stored
+    } catch (e) { /* storage blocked */ }
+  }
+  return previewChoice === null ? CURRENT_SEASON : previewChoice
 }
