@@ -88,7 +88,7 @@ function Photos() {
       id: '2026-4',
       title: 'Lakeville South Invitational',
       date: 'Dacotah Ridge, May 1-2, 2026',
-      cover: '/images/2026/dacotah-ridge-walking-by-water.webp',
+      cover: '/images/2026/dacotah-ridge-pre-round-talk.webp',
       photos: [
         { src: '/images/2026/dacotah-ridge-walking-by-water.webp', caption: 'Walking the course. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
         { src: '/images/2026/dacotah-ridge-pre-round-talk.webp', caption: 'Talking it over. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
