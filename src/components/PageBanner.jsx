@@ -1,11 +1,13 @@
-// One banner for every inner page: same height, same title style, one photo per page.
+// One banner for every inner page: same title style, one photo per page.
+// Two heights: the standard one, and `compact` for the data pages (Schedule, Stats),
+// which lead with the data and keep the photo thin (playbook section 12).
 // Reed approved building this in December 2026 after the site evaluation found
 // four banner heights and two title styles across the pages.
 import { responsive } from '../lib/responsiveImage'
 
-export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%' }) {
+export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%', compact = false }) {
   return (
-    <div className="relative h-40 md:h-60 overflow-hidden bg-edina-forest">
+    <div className={`relative overflow-hidden bg-edina-forest ${compact ? 'h-32 md:h-40' : 'h-40 md:h-60'}`}>
       <img
         {...responsive(image, '100vw')}
         alt={alt}
@@ -18,7 +20,7 @@ export default function PageBanner({ title, subtitle, image, alt, position = 'ce
       <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
         <div className="max-w-7xl mx-auto">
           <h1
-            className="text-3xl md:text-5xl font-bold text-white uppercase"
+            className={`font-bold text-white uppercase ${compact ? 'text-3xl md:text-4xl' : 'text-3xl md:text-5xl'}`}
             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
           >
             {title}

@@ -257,7 +257,18 @@ function Schedule() {
   const yearSchedule = useMemo(() => {
     if (yearFilter === '2026') {
       return schedule2026
-        .map(e => scheduleResultMap[e.id] ? { ...e, ...scheduleResultMap[e.id] } : e)
+        .map(e => {
+          const overlay = scheduleResultMap[e.id]
+          if (!overlay) return e
+          // For a multi-day event, the data file's entry under this id holds one day's score.
+          // The event total and finish entered in the list above win when they are present,
+          // so the row matches Team Results. While an event is in progress there is no total
+          // yet and the day's score shows.
+          if (e.isMultiDay) {
+            return { ...e, ...overlay, teamScore: e.teamScore ?? overlay.teamScore, teamFinish: e.teamFinish ?? overlay.teamFinish }
+          }
+          return { ...e, ...overlay }
+        })
         .sort((a, b) => new Date(a.date) - new Date(b.date))
     }
     return allCombined2025
@@ -429,9 +440,10 @@ function Schedule() {
     if (yearFilter === '2026') {
       // The season in numbers, counted from the finishes listed on this page.
       // Total follows the level filter; the rest describe the whole season.
-      const finished = yearSchedule.filter(e => e.teamFinish)
-      const won = e => e.teamFinish.startsWith('1st')
-      const topThree = e => /^(1st|2nd|3rd)/.test(e.teamFinish)
+      // A match play event has a result ("Win") in place of a finish.
+      const finished = yearSchedule.filter(e => e.teamFinish || e.teamResult)
+      const won = e => (e.teamFinish ? e.teamFinish.startsWith('1st') : e.teamResult === 'Win')
+      const topThree = e => /^(1st|2nd|3rd)/.test(e.teamFinish || '')
       const varsity = finished.filter(e => e.level === 'Varsity')
       const jv = finished.filter(e => e.level === 'JV')
       const section = varsity.find(e => /Section/.test(e.event))
@@ -1008,7 +1020,7 @@ function Schedule() {
   return (
     <div>
       <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
-      <PageBanner title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+      <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
 
       <div className="page-container">
         {/* Stats Summary */}
