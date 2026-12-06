@@ -81,7 +81,7 @@ function History() {
           {/* Championship Stats */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-gold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10</div>
+              <div className="text-3xl font-bold text-edina-gold-dark" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10</div>
               <div className="text-sm text-gray-600 break-words">State Titles</div>
             </div>
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">

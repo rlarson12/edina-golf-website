@@ -375,7 +375,7 @@ function Stats() {
           <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setActiveTab('leaderboard')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'leaderboard'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -385,7 +385,7 @@ function Stats() {
             </button>
             <button
               onClick={() => setActiveTab('matrix')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'matrix'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -395,7 +395,7 @@ function Stats() {
             </button>
             <button
               onClick={() => setActiveTab('team')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'team'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -497,25 +497,25 @@ function Stats() {
                     <thead className="bg-gray-50 border-b border-gray-200">
                       <tr>
                         <th
-                          className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('player')}
                         >
                           Player <SortArrow col="player" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('avg')}
                         >
                           Avg <SortArrow col="avg" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('low')}
                         >
                           Low Round <SortArrow col="low" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('rounds')}
                         >
                           Rounds <SortArrow col="rounds" sortCol={sortCol} sortDir={sortDir} />
@@ -547,11 +547,11 @@ function Stats() {
 
                           return (
                             <tr key={player.name} className="hover:bg-gray-50 transition-colors">
-                              <td className="px-4 py-4 font-medium text-gray-900">{player.name}</td>
-                              <td className="px-4 py-4 text-center font-semibold text-gray-900">
+                              <td className="px-3 sm:px-4 py-4 font-medium text-gray-900 whitespace-nowrap">{player.name}</td>
+                              <td className="px-2 sm:px-4 py-4 text-center font-semibold text-gray-900">
                                 {player.average?.toFixed(1)}
                               </td>
-                              <td className="px-4 py-4 text-center">
+                              <td className="px-2 sm:px-4 py-4 text-center">
                                 {lowRound !== null ? (
                                   <span className={`font-medium ${lowUnderPar ? 'text-red-600' : 'text-gray-700'}`}>
                                     {lowRound}
@@ -560,7 +560,7 @@ function Stats() {
                                   <span className="text-gray-300">-</span>
                                 )}
                               </td>
-                              <td className="px-4 py-4 text-center text-gray-600">{validScores.length}</td>
+                              <td className="px-2 sm:px-4 py-4 text-center text-gray-600">{validScores.length}</td>
                             </tr>
                           )
                         })

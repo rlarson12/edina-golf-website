@@ -153,7 +153,10 @@ function Coaches() {
       <div className="page-container">
         {/* Varsity Coaches */}
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Varsity</h2>
+        <div className="mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Varsity</h2>
+          <div className="w-16 h-1 bg-edina-green mt-2 rounded-full"></div>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {varsityCoaches.map((coach, index) => renderCoachCard(coach, index))}
         </div>
@@ -161,7 +164,10 @@ function Coaches() {
 
       {/* JV Coaches */}
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Junior Varsity</h2>
+        <div className="mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Junior Varsity</h2>
+          <div className="w-16 h-1 bg-edina-green mt-2 rounded-full"></div>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {jvCoaches.map((coach, index) => renderCoachCard(coach, index))}
         </div>

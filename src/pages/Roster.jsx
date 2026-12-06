@@ -570,7 +570,7 @@ function Roster() {
             {filteredPlaceholders.map((placeholder) => (
               <div
                 key={placeholder.id}
-                className="card p-5 text-left w-full opacity-60"
+                className="card-static p-5 text-left w-full"
               >
                 <div className="flex items-start gap-4">
                   {/* Placeholder Avatar */}
@@ -583,7 +583,7 @@ function Roster() {
                   {/* Info */}
                   <div className="flex-grow min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold text-gray-500">TBD</h3>
+                      <h3 className="font-semibold text-gray-600">TBD</h3>
                     </div>
                     <div className="text-sm text-gray-500 mt-1">
                       Named after tryouts

@@ -373,7 +373,7 @@ function Home() {
                         <div className="text-sm font-semibold text-edina-green">{result.dateFormatted}</div>
                       </div>
                       <div className="ml-3 flex-grow min-w-0">
-                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-2">{result.event || result.name}</div>
+                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-3 md:line-clamp-2">{result.event || result.name}</div>
                       </div>
                       <div className="text-right flex-shrink-0 ml-2">
                         <div className={`font-bold text-base ${
@@ -416,7 +416,7 @@ function Home() {
                         <div className="text-sm font-semibold text-edina-green">{result.dateFormatted}</div>
                       </div>
                       <div className="ml-3 flex-grow min-w-0">
-                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-2">{result.event || result.name}</div>
+                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-3 md:line-clamp-2">{result.event || result.name}</div>
                       </div>
                       <div className="text-right flex-shrink-0 ml-2">
                         {result.format === 'matchplay' ? (
