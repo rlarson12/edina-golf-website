@@ -526,7 +526,7 @@ function Schedule({ season, embedded = false }) {
             )}
 
             {/* Date */}
-            <div className="flex-shrink-0 flex items-baseline gap-2 md:block md:w-24">
+            <div className="flex-shrink-0 flex items-baseline gap-2 md:block md:w-32">
               <div className="text-lg font-bold text-edina-green whitespace-nowrap">
                 {isRound ? `R${roundNum}` : formatDateDisplay(event.date, event.dateFormatted)}
               </div>
