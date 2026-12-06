@@ -1,6 +1,8 @@
 // One banner for every inner page: same title style, one photo per page.
 // Two heights: the standard one, and `compact` for the data pages (Schedule, Stats),
 // which lead with the data and keep the photo thin (playbook section 12).
+// The standard banner is 192px on phones, 288px on tablets and 320px on laptops. It was
+// 160 and 240 until December 2026; Reed found the photos tight at that height.
 // Reed approved building this in December 2026 after the site evaluation found
 // four banner heights and two title styles across the pages.
 //
@@ -14,7 +16,7 @@ import { responsive } from '../lib/responsiveImage'
 
 export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%', compact = false }) {
   return (
-    <div className={`relative overflow-hidden bg-edina-forest ${compact ? 'h-32 md:h-40' : 'h-40 md:h-60'}`}>
+    <div className={`relative overflow-hidden bg-edina-forest ${compact ? 'h-32 md:h-40' : 'h-48 md:h-72 xl:h-80'}`}>
       {image && (
       <div className="page-banner-photo absolute inset-0">
         <img
