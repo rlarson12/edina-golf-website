@@ -320,7 +320,7 @@
     {
       "id": "2025-04-30-VAR",
       "date": "2025-04-30T00:00:00.000Z",
-      "dateFormatted": "Apr 29",
+      "dateFormatted": "Apr 30",
       "dateISO": "2025-04-30",
       "name": "Border Battle Day 1",
       "level": "Varsity",
@@ -334,7 +334,7 @@
     {
       "id": "2025-05-01-VAR",
       "date": "2025-05-01T00:00:00.000Z",
-      "dateFormatted": "Apr 30",
+      "dateFormatted": "May 1",
       "dateISO": "2025-05-01",
       "name": "Border Battle Final",
       "level": "Varsity",
@@ -1504,8 +1504,8 @@
     },
     {
       "id": "2025-05-01-VAR",
-      "date": "2025-05-01",
-      "dateFormatted": "Apr 30",
+      "date": "2025-04-30",
+      "dateFormatted": "Apr 30-May 1",
       "event": "Border Battle",
       "course": "Troy Burne / St Croix",
       "par": null,
@@ -1517,7 +1517,7 @@
         {
           "round": 1,
           "date": "2025-04-30",
-          "dateFormatted": "Apr 29",
+          "dateFormatted": "Apr 30",
           "course": "Troy Burne",
           "par": 71,
           "teamScore": "287 (+3)"
@@ -1525,7 +1525,7 @@
         {
           "round": 2,
           "date": "2025-05-01",
-          "dateFormatted": "Apr 30",
+          "dateFormatted": "May 1",
           "course": "St Croix",
           "par": 72,
           "teamScore": "289 (+1)"
@@ -1942,7 +1942,7 @@
     },
     {
       "date": "2025-05-01T00:00:00.000Z",
-      "dateFormatted": "Apr 30",
+      "dateFormatted": "May 1",
       "dateISO": "2025-05-01",
       "event": "Border Battle Final",
       "course": "St Croix",
