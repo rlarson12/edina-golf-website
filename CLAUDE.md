@@ -16,6 +16,8 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 6. Never change a player's varsity or JV assignment without Reed.
 7. Label claims VERIFIED (you read or ran it) or INFERRED. Never say something is done unless you checked the result.
 8. Every new, replaced or re-cropped photo gets the visual review in playbook section 12, Part 5 before it goes on a pull request or to Reed: look at the built page at phone, tablet, laptop and wide widths, fix the crop until all four pass, and send a before and after picture.
+9. Before building anything bigger than a score update, run the start check in playbook section 4.4: confirm with Reed what visitors will see, settle a design direction before polishing, say the design back and build one page first. A plan document is not his yes.
+10. Before asking Reed to publish, run the publish check in playbook section 2.1. Design calls are asked before the publish question. A correction deploy carries only the correction.
 
 ## Commands
 

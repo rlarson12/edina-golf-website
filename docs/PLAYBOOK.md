@@ -1,6 +1,6 @@
 # Edina Boys Golf: Operating Playbook
 
-Last updated: 2026-11-24.
+Last updated: 2026-12-06.
 
 This is the one current operating document for edinaboysgolf.com. It replaces the
 2026 docs that were written for the OpenClaw agents (SCORE-UPDATE-RUNBOOK,
@@ -26,6 +26,9 @@ Part 1 is how the site runs. Part 2 is reference. Part 3 is history.
 8. **One production deploy per event night.** See section 2.
 9. **Say what you checked.** Label claims VERIFIED (read it or ran it) or INFERRED. Never report something as done without checking the result.
 10. **Photos are reviewed on the page before Reed sees them.** Every new, replaced or re-cropped photo is looked at on the built site at phone, tablet, laptop and wide widths, and fixed until all four pass. See section 12, Part 5.
+11. **A plan is not a yes.** A plan document, a note from an earlier session, or a label on a preview is not Reed's approval of what visitors will see. Run the start check (section 4.4) before building anything bigger than a score update.
+12. **Design calls are Reed's, and he hears them before the publish question.** Anything that differs from the rest of the site on purpose, and any design choice he did not ask for, is asked as its own question first. The same part looks the same on every page unless he approved the difference.
+13. **Run the publish check before asking Reed to publish.** Section 2.1.
 
 Always ask Reed before:
 
@@ -55,8 +58,28 @@ Rules:
 4. **Docs and ops changes never trigger a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown.
 5. **Never deploy with the Netlify CLI.** Deploys happen only through a merge to `main`.
 6. Review work on a deploy preview (free) before it merges.
+7. **A correction deploy carries only the correction.** On December 6, 2026 the fix for a wrong season went out ten minutes after Reed reported it, with a new design change attached (taller banners). That change then needed its own correction. A new design change goes through the full publish check or waits for the next planned publish.
+8. **One open pull request per publish, with one owner.** Check open pull requests before starting any site change, and join the open one in place of starting a second. The session that owns the pull request asks Reed the publish question and does the merge. A hold from Reed stops the publish everywhere until he says go.
+9. **In the offseason, publish on the planned dates.** Photos, wording and design polish wait for the next planned publish unless the live site shows something wrong.
 
 At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for fixes and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
+
+### 2.1 The publish check
+
+Reed asked for this on December 6, 2026, after two publishes that morning each needed a correction (section 16). Run it before asking him for any merge to `main`. The goal: every publish is right the first time, and nothing is published that could have waited. His saved skill `edina-publish-check` carries the same steps in more detail.
+
+How deep to go: a score night runs steps 1 to 5 and 7 to 10. Photos or content run every step. A design, structure or season change runs every step and looks at every page on the site.
+
+1. **Know what is going out.** Read the full diff against `main` and list every page it touches. Nothing unrelated rides along unless Reed has been told. Check open pull requests for work that should ship in the same deploy.
+2. **Run `npm run check`.** Every check passes. Never skip or switch off a check to get a pass.
+3. **The new data is right and nothing else moved.** Check each new number, name and date against its source. Read the data diff line by line.
+4. **The data reached every place it shows:** Home, Schedule, Stats, Roster, and Past Seasons for an older year. Work out the scoring average by hand for at least two players. Home, Stats and Roster show the same average for every player, and every date matches its day of the week (section 7, rule 10).
+5. **Look at it** on the preview or a local build: every changed page at phone (390) and laptop (1440), plus tablet (820) and wide (1920) for any photo or layout change.
+6. **Design and message review.** Look at it as a first-time visitor would. Is it current, and which season is showing? Put the same part of every page side by side: it looks the same everywhere unless Reed approved the difference. Every judgment call is asked as its own question, one at a time, before step 9. Give the honest opinion, including "this page is only OK".
+7. **Privacy.** The repo is public and the players are students. Nothing personal beyond name, grade and team.
+8. **Does it need to go now?** Scores on an event night, something wrong on the live site, and time-sensitive news go now. Photos, headshots, wording and polish wait and ride with the next deploy. State the month's deploy count. Ask Reed whether anything else is coming that should ride along.
+9. **Tell Reed what the live site will show, then ask once.** In plain words: which season is on Home, Schedule, Roster and Stats, what is new, what is still a placeholder, what was checked and what could not be. Send that and the before and after pictures first. Then ask one question with clickable answers: publish now, wait and batch, or hold for changes. His yes covers only what was described. Anything added afterward needs a new yes.
+10. **After the publish,** confirm Netlify's current production deploy is the merged commit and is ready, and look at the live pages. The cloud workspace cannot open the live site, so look through a browser on Reed's computer when one is connected, or say plainly that the live pages were not seen and ask him to look. If something is wrong, find every problem first and fix them in one correction.
 
 ## 3. Setup (once per machine)
 
@@ -129,6 +152,20 @@ Steps:
 
 Reed retired the weekly articles in December 2026. The Recaps page, the home page article block, and `src/data/recaps.json` were removed, and `/recaps` now redirects to the home page. Do not draft or publish a recap unless Reed asks for one. Section 11 is kept only as a record of the writing rules in case they come back.
 
+### 4.4 Design, photo, content and season changes: the start check
+
+This covers everything that is not a schedule check or a score update. The December 6, 2026 work used three production deploys where one would have done (section 16), and most of the waste came at the start of the work, not the end. Before building:
+
+1. **Check what is already open.** Open pull requests, held branches, and any notes on the page you are about to touch. Join the open pull request in place of starting a second one.
+2. **Write down what the work assumes visitors will see.** Which season is on the main pages, what comes off, what is a placeholder, what stays as it is. Anything on that list that Reed has not said yes to, in his own words or on a card, is asked before building. The first December 6 deploy kept the finished season on the main pages because a plan document said to, and nobody had asked Reed.
+3. **For a change to how the site looks as a whole, settle the direction first.** Show two to four directions as mock-up pictures with a recommendation. Do not polish or publish a part that a pending direction could replace. In December 2026 the page banners were polished, made taller, matched, and given new photos, and then the redesign removed them.
+4. **Say the design back, then build one page.** After Reed picks a direction, describe what will be built in one or two plain sentences. Build the hardest page first and show it at phone and laptop. Build the rest after his yes. The first redesign build was large photos in new places; he had meant photos layered into the content.
+5. **Check that the design tools are on** before design work (in December 2026: the frontend-design and Modern Web Guidance plug-ins). If they are not, give Reed the manual route once (Customize, Plugins, Discover, Add) and say what will be done without them.
+6. **Photos: facts before looks.** Section 12, Part 5.
+7. **One question at a time,** on a card with clickable answers and a recommendation. After he answers, post one line saying what is about to be built, then start. Nothing from that answer is pushed to a shared pull request before the line is posted. If he says the tap was a mistake, drop the work.
+8. **Show, do not link.** A preview has visible controls on the page. Reed could not find the 2027 pages behind a special link.
+9. **Every date and claim names its source and says what it is.** March 22, 2027 is the state league's season start, not Edina's tryout date. Wording about a player's status ("Signed", "Committed") is Reed's.
+
 ## 5. Known gaps
 
 These are true as of this writing. Do not paper over them.
@@ -139,6 +176,7 @@ These are true as of this writing. Do not paper over them.
 - **The schedule lives in three places.** See section 8.
 - **Not carried into this repo:** the iWanamaker ID back-fill, the stale-site check, the schedule sync, and the photo-submission intake. Copies of the 2026 versions are archived outside the repo. Whether to rebuild them is decided when the season's operation is designed.
 - **iWanamaker's Edina listing is empty in the offseason.** Past events are still on the public listing (section 9).
+- **No script compares the pages with each other.** In December 2026 three data errors were found only because someone happened to compare two pages or a date with its weekday (section 16). Section 7, rule 10 is done by hand until a script in the pre-deploy check does it.
 
 
 ---
@@ -370,6 +408,7 @@ The Schedule page has its own hardcoded `schedule2026` array. **These IDs are th
 7. **Run the pre-deploy check** before anything goes to `main`, including for changes that look trivial.
 8. **Do the homework before asking Reed**: search this playbook, read the code, run the checks. Then ask. Rule 1 in section 1 lists what always needs his answer.
 9. **Write down what you learn.** A new failure mode goes into this playbook in the same change that fixes it.
+10. **Compare the pages with each other after any data change.** Home, Stats and Roster show the same scoring average for every player. The Stats score matrix has a column for every event that has individual scores. Every date on the site matches its day of the week on a calendar. Best-ball rounds are in nobody's average. Each of these was wrong on the site in December 2026 and none was caught by the pre-deploy check.
 
 ## 8. The schedule lives in three places
 
@@ -1156,6 +1195,8 @@ Added December 2026 at Reed's direction. Getting photos to sit right took a lot 
 
 No new, replaced or re-cropped photo goes onto a pull request, and none is shown to Reed as ready, until someone has looked at it as it displays on the built site. The image quality gate checks the file. This checks the page.
 
+**Facts before looks.** Before judging a photo, know who is in it, when it was taken, and whether it is still current (this season's players, people who still coach). If the file and its album do not say, ask Reed. In December 2026 Claude recommended keeping a Coaches banner without knowing that neither man in it still coached.
+
 1. Build and serve locally: `npm run build`, then `npx vite preview --port 4173`.
 2. Capture the first screen of every page the photo appears on at four widths (phone 390, tablet 820, laptop 1440, wide 1920):
    `.venv/bin/python ops/site-visual-check.py --base http://localhost:4173 --photo-review --route <page> --out /tmp/photo-review`
@@ -1171,6 +1212,8 @@ No new, replaced or re-cropped photo goes onto a pull request, and none is shown
 5. Send Reed a before and after picture, laptop and phone side by side, with the request for his yes. Say which widths were checked.
 
 A photo that cannot pass at all four widths does not ship. Say so and propose another photo.
+
+**Removing photos.** Judge a photo on what it adds to the site, never on file size or on whether a page uses it today. Before removing any photo a page shows, send Reed one picture of the proposed cuts with a one-line reason for each, and wait for his yes. Files no page shows and exact copies may be removed without asking; say which ones went. Compare files before calling a photo unique: in December 2026 several loose files were exact copies of album photos. Off-course photos stay.
 
 ---
 
@@ -1379,4 +1422,28 @@ approach: identify the last-known-good state for each affected file,
 `git checkout <good-sha> -- <file>`, and commit. One file-set, one
 commit, no conflicts, easy to verify.
 
+## 16. What went wrong on December 6, 2026
 
+The offseason update used three production deploys in four hours where one would have done. No event was at stake and the credits were there (45 of 300). The cost was Reed's time and a live site that was not what he expected, twice.
+
+| Time (Central) | What | What was off | Why |
+|---|---|---|---|
+| 8:18 AM | Deploy 1: the offseason update | The finished 2026 season was still on Roster, Stats and Schedule | A plan document moved 2027 onto the main pages in late February. Reed was never asked that in plain words. His go was given in one session and the merge was done by another. |
+| 8:41 AM | Deploy 2: 2027 on the main pages, taller banners | Three banners were left short | The fix shipped ten minutes after Reed's complaint with a new design change attached. Leaving three banners short was Claude's call, mentioned after the publish question. |
+| 9:09 to 9:45 AM | Matched banners with new photos, never published | Closed without merging | Built before the design direction was settled. The redesign Reed picked at 9:45 removed photo banners. |
+| 10:31 AM | Redesign, first build (preview only) | Rejected | Reed meant photos layered into the content. The build was one large photo per page. |
+| 12:08 PM | Deploy 3: the redesign, second build | Nothing reported | It ran the full publish check, with every open choice asked first. |
+
+The common cause: Claude acted on its own reading of something Reed had not confirmed, and he found out after it was built or live. The lessons, and where each rule now lives:
+
+1. **A plan is not a yes.** Section 1 rule 11; section 4.4 step 2.
+2. **Settle the direction before polishing.** Section 4.4 step 3.
+3. **Say the design back and build one page first.** Section 4.4 step 4.
+4. **A correction deploy carries only the correction.** Section 2 rule 7.
+5. **Design calls are Reed's, asked before the publish question.** Section 1 rule 12; section 2.1 step 6.
+6. **A tap on a card is not a pick until it is said back.** Twice a card registered a tap Reed did not mean. Section 4.4 step 7.
+7. **Photos: facts before looks, and cuts are shown first.** Section 12, Part 5.
+8. **One pull request per publish, one owner.** Section 2 rule 8.
+9. **Compare the pages with each other.** Found along the way: 17 JV rounds missing from the Stats score matrix, four best-ball scores counted in two players' averages, every 2025 date one day early. Section 7 rule 10.
+
+What worked and stays: one question at a time on a card, before and after pictures, the four-width photo review, the publish check, free previews, and saying what was and was not checked.
