@@ -74,4 +74,17 @@
     transform: scale(1.02);
   }
 }
+/* Inner-page banner on wide screens: the photo starts right of the title so the
+   title never sits on a face. The start follows the centered page width, so the
+   title stays clear on very wide monitors too. Kept outside the layers above
+   so it wins over the utility classes on the same elements. */
+@media (min-width: 1024px) {
+  .page-banner-photo {
+    left: max(26%, calc(50% - 18rem));
+  }
+  .page-banner-fade {
+    background-image: linear-gradient(to right, #0F3A25 0%, rgba(15, 58, 37, 0) 22%);
+  }
+}
+
 /* cache-bust 1776428132 */
