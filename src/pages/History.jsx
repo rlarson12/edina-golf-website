@@ -3,6 +3,15 @@ import PageBanner from '../components/PageBanner'
 function History() {
   const championshipYears = [2023, 2022, 2019, 2014, 1987, 1978, 1977, 1973, 1970, 1954]
 
+  // Individual state champions. Same facts as the notes in the college table below.
+  const individualChampions = [
+    { player: 'Chris Perry', years: [1978, 1979, 1980] },
+    { player: 'Jack Wetzel', years: [2022] },
+    { player: 'Torger Ohe', years: [2024] },
+  ]
+  const firstTitle = Math.min(...championshipYears)
+  const latestTitle = Math.max(...championshipYears)
+
   const collegeGolfers = [
     { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Committed for Fall 2027' },
     { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: '' },
@@ -42,6 +51,9 @@ function History() {
               </h2>
               <div className="w-32 h-1 bg-edina-gold mx-auto rounded-full"></div>
             </div>
+            <p className="text-gray-600 mt-5 max-w-2xl mx-auto">
+              Edina has won {championshipYears.length} state team titles, from {firstTitle} to {latestTitle}. The next one is number {championshipYears.length + 1}, which is what &ldquo;Chasing {championshipYears.length + 1}&rdquo; means.
+            </p>
           </div>
 
           {/* Championship Years */}
@@ -84,6 +96,32 @@ function History() {
               <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2</div>
               <div className="text-sm text-gray-600 break-words">Back-to-Back Titles</div>
             </div>
+          </div>
+        </div>
+
+        {/* Individual State Champions */}
+        <div className="mb-16">
+          <div className="mb-8">
+            <h2
+              className="text-2xl md:text-3xl font-bold text-gray-900"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              Individual State Champions
+            </h2>
+            <div className="w-24 h-1 bg-edina-gold mt-2 rounded-full"></div>
+            <p className="text-gray-600 mt-3">Hornets who won the state individual title</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {individualChampions.map((c) => (
+              <div key={c.player} className="card p-5">
+                <div className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{c.player}</div>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {c.years.map((y) => (
+                    <span key={y} className="inline-flex items-center px-3 py-1 rounded-md bg-edina-gold/20 text-gray-900 font-bold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{y}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
