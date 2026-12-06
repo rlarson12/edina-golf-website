@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import golfData from '../data/golfData.json'
-import recapsData from '../data/recaps.json'
 import SEO from '../components/SEO'
 
 // 2026 Varsity Schedule (for Up Next feature - varsity events only)
@@ -471,48 +470,6 @@ function Home() {
           </div>
         )}
       </section>
-
-      {/* From the Fairway - News & Recaps */}
-      <section className="bg-edina-green/5 border-y border-edina-green/20 py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>From the Fairway</h2>
-            <Link to="/recaps" className="text-sm font-medium text-edina-green hover:underline">All articles →</Link>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[...recapsData.recaps]
-              .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate))
-              .slice(0, 2)
-              .map((recap) => (
-                <Link
-                  key={recap.id}
-                  to="/recaps"
-                  className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col"
-                >
-                  <div className="bg-edina-forest px-5 py-4">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-bold text-edina-gold uppercase tracking-widest">The Hornet Fairway</span>
-                      <span className="text-green-300 text-xs">·</span>
-                      <span className="text-xs text-green-200">{recap.weekOf}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-white leading-snug" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{recap.title}</h3>
-                  </div>
-                  <div className="p-5 flex-grow">
-                    <p className="text-sm text-gray-600 line-clamp-3">{recap.varsityBody.split('\n\n')[0]}</p>
-                    <span className="inline-flex items-center gap-1 text-sm text-edina-green font-medium mt-4">
-                      Read more
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>
-
-
 
       {/* Team Culture Collage */}
       <section className="py-12 md:py-16 bg-gray-900">

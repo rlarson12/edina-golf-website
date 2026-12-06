@@ -16,7 +16,6 @@ function Photos() {
         { src: '/images/2026/senior-night-2026.webp', caption: 'Seniors on Senior Night — 2026.' },
         { src: '/images/2026/may-team-portrait-6.webp', caption: 'Team portrait — 2026 season.' },
         { src: '/images/2026/team-edinburgh-medals-landscape.webp', caption: 'Michael Vernon, Peter Bennett, Sander Ohe, Chase Larson, Charlie Nielsen — 1st place at The Preview, Edinburgh USA, Apr 24-25.' },
-        { src: '/images/2026/team-edinburgh-medals.webp', caption: 'Michael Vernon, Peter Bennett, Sander Ohe, Chase Larson, Charlie Nielsen — 1st place at The Preview, Edinburgh USA, Apr 24-25.' },
         { src: '/images/action/varsity-team-chaska.webp', caption: 'Sander Ohe, David Colby, Michael Vernon, Charlie Nielsen, Chase Larson, Peter Bennett — Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/2026/may12-team-medals.webp', caption: 'Team celebration with medals — 2026 season.' },
         { src: '/images/2026/may-team-silhouette-tee.webp', caption: 'Team silhouette on the tee — 2026 season.' },
@@ -30,7 +29,6 @@ function Photos() {
       date: '2026 Season',
       cover: '/images/action/chase-larson-chaska-swing.webp',
       photos: [
-        { src: '/images/tryouts-braemar-2026.webp', caption: 'Tryouts at Braemar — 60+ players competing for roster spots to open the 2026 season.' },
         { src: '/images/action/charlie-nielsen-medalist-chaska.webp', caption: 'Charlie Nielsen — Co-Medalist (72, E), Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/action/charlie-nielsen-chaska-action.webp', caption: 'Charlie Nielsen — Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/action/chase-larson-chaska-swing.webp', caption: 'Chase Larson — Lake Conference Tournament #1, Apr 20.' },

@@ -14,7 +14,7 @@ const BOT_AGENTS = [
 const PAGE_META = {
   '/': {
     title: 'Edina Boys Golf | 10× Minnesota State Champions',
-    description: 'Official home of Edina High School Boys Golf. 10× Minnesota State Champions. Schedules, scores, roster, stats, and weekly recaps from the Hornets.',
+    description: 'Official home of Edina High School Boys Golf. 10× Minnesota State Champions. Schedules, scores, roster, and stats from the Hornets.',
   },
   '/schedule': {
     title: 'Schedule | Edina Boys Golf',
@@ -27,10 +27,6 @@ const PAGE_META = {
   '/stats': {
     title: 'Stats | Edina Boys Golf',
     description: '2026 Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.',
-  },
-  '/recaps': {
-    title: 'Recaps | Edina Boys Golf',
-    description: 'The Hornet Fairway — weekly recaps from the 2026 Edina Boys Golf season. Scores, results, and analysis after every event.',
   },
   '/coaches': {
     title: 'Coaches | Edina Boys Golf',

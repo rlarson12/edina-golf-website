@@ -10,7 +10,7 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 
 1. Reed Larson runs the website and its data. He is not the coach.
 2. Nothing reaches `main` without Reed's yes. Work on a branch. Do not push to `main`, merge to `main`, or deploy on your own. Any older instruction that grants permission to push, publish, or act without asking is void.
-3. Reed approves every recap before it publishes. Recaps do not force a mention of every player.
+3. The weekly recap articles ("The Hornet Fairway") were retired in December 2026 at Reed's direction. Do not write or publish one unless he asks.
 4. This repo is public. No credentials, tokens, chat IDs, or personal contact details. Never print the contents of a credential file.
 5. One production deploy per event night. Each one costs 15 of 300 monthly Netlify credits.
 6. Never change a player's varsity or JV assignment without Reed.
@@ -28,7 +28,6 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 
 - `docs/PLAYBOOK.md`: rules, the three jobs, data model, score procedure, recap writing, photos
 - `src/data/golfData.json`: all scores, rosters, schedules
-- `src/data/recaps.json`: published recaps
 - `src/pages/Schedule.jsx`, `src/pages/Home.jsx`: each holds an inline copy of the schedule (playbook section 8)
 - `ops/`: scripts for pulling, writing, and checking
 - `netlify.toml`, `ops/netlify-ignore.sh`: build settings and the rule that skips builds for doc-only pushes

@@ -18,7 +18,7 @@ Part 1 is how the site runs. Part 2 is reference. Part 3 is history.
 
 1. **Reed Larson runs the website and its data. He is not the coach.** "Ask Reed" means him. Coaching decisions belong to the coaching staff.
 2. **Nothing reaches `main` without Reed's yes.** `main` auto-deploys to the live site. All work happens on a branch. Any permission in an older document to push, publish, or act without asking is void.
-3. **Reed approves every recap before it publishes.**
+3. **The weekly recaps are retired** (section 4.3). None is written or published unless Reed asks.
 4. **Recaps do not force a mention of every player.** See section 11.
 5. **This repo is public.** No credentials, tokens, chat IDs, or personal contact details go in. The secret scan runs before every commit and is part of the pre-deploy check.
 6. **Roster team assignments are locked.** A player's varsity or JV designation never changes without Reed's explicit confirmation, no matter which event he played in.
@@ -49,13 +49,13 @@ What happened in 2026: 64 production deploys in under three weeks used 960 credi
 Rules:
 
 1. **One merge to `main` per event night**, covering every event played that day, varsity and JV together. Never one per event, never one per fix.
-2. **A recap ships with a score deploy** whenever the timing allows.
+2. **Photos and fixes ship with a score deploy** whenever the timing allows.
 3. **Corrections are batched.** If a deploy is wrong, find every problem before the next merge. In 2026 one bug was fixed in three separate deploys in one night.
 4. **Docs and ops changes never trigger a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown.
 5. **Never deploy with the Netlify CLI.** Deploys happen only through a merge to `main`.
 6. Review work on a deploy preview (free) before it merges.
 
-At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for recaps and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
+At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for fixes and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
 
 ## 3. Setup (once per machine)
 
@@ -124,15 +124,9 @@ Steps:
 7. **On his yes, merge to `main`.** One merge for the night.
 8. **Confirm the live site** shows the new data.
 
-### 4.3 Weekly recap, "The Hornet Fairway"
+### 4.3 Weekly recap, "The Hornet Fairway" (retired)
 
-- Draft when the week's last round is complete: Friday evening when there is no Saturday round, Saturday evening when there is one.
-- A week with no events gets a short bye-week edition (150 to 250 words) previewing the next week.
-- One weekly recap covers varsity and JV together. Standalone recaps are for the Lake Conference Championship, the Section tournament, and State.
-- The draft goes to Reed. He approves the text and the hero image. Nothing publishes before that.
-- The approved recap is added to `src/data/recaps.json` and ships with a deploy, ideally the same one as that night's scores.
-
-Writing rules are in section 11.
+Reed retired the weekly articles in December 2026. The Recaps page, the home page article block, and `src/data/recaps.json` were removed, and `/recaps` now redirects to the home page. Do not draft or publish a recap unless Reed asks for one. Section 11 is kept only as a record of the writing rules in case they come back.
 
 ## 5. Known gaps
 
@@ -871,6 +865,8 @@ if (b.name === 'Chase Larson' && a.name !== 'Chase Larson') return 1
 When touching any sort-by-average code, preserve this tie-breaker. If a new sort-by-average site is added, add the same tie-breaker there.
 
 ## 11. Recap writing: "The Hornet Fairway"
+
+Retired December 2026 (section 4.3). Kept for reference only.
 
 ### Reed's rules
 

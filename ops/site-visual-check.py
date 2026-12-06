@@ -36,7 +36,6 @@ DEFAULT_BASE = "https://edinaboysgolf.com"
 
 ROUTES = [
     ("/", "home"),
-    ("/recaps/", "recaps"),
     ("/roster", "roster"),
     ("/schedule", "schedule"),
     ("/coaches", "coaches"),
