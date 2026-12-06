@@ -155,8 +155,8 @@ function History() {
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Jimmy%20Abdo%20Am.webp"
-                alt="Jimmy Abdo"
+                src="/images/jimmy-abdo-tee-shot.webp"
+                alt="Jimmy Abdo watching a tee shot"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
