@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 function History() {
   const championshipYears = [2023, 2022, 2019, 2014, 1987, 1978, 1977, 1973, 1970, 1954]
 
@@ -25,24 +26,7 @@ function History() {
   return (
     <div>
       <SEO title="History" description="Edina Boys Golf history — 10 Minnesota state championships, decades of excellence, and a legacy built at Braemar." path="/history" />
-      {/* Hero Section */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/School.webp"
-          alt="Edina High School"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 50%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PROGRAM HISTORY</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              A Legacy of Excellence
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Program History" subtitle="A legacy of excellence" image="/images/School.webp" alt="Edina High School" position="center 50%" />
 
       <div className="page-container">
         {/* State Championships Section */}

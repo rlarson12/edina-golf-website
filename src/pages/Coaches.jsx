@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 function Coaches() {
   const varsityCoaches = [
     {
@@ -145,25 +146,7 @@ function Coaches() {
   return (
     <div>
       <SEO title="Coaches" description="Meet the Edina Boys Golf coaching staff — Head Coach Tim Vernon and assistants leading a 10x Minnesota state championship program." path="/coaches" />
-      {/* Hero Section */}
-      <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img
-          src="/images/Web%205.webp"
-          alt="Golf course"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 40%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-sm font-bold tracking-widest uppercase block mb-1" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>COACHING STAFF</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              The Leaders Behind the Hornets
-            </h1>
-            <p className="text-green-200 text-lg">The leaders behind Edina Boys Golf</p>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Coaches" subtitle="The leaders behind the Hornets" image="/images/Team8.webp" alt="Edina Boys Golf team at a tournament" position="center 27%" />
 
       <div className="page-container">
         {/* Varsity Coaches */}

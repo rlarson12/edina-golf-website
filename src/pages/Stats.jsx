@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import golfData from '../data/golfData.json'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 // Abbreviate event headers for matrix column display
 const abbreviateEvent = (header) => {
@@ -364,24 +365,7 @@ function Stats() {
   return (
     <div>
       <SEO title="Stats" description="2026 Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event." path="/stats" />
-      {/* Hero Section */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/Web%203.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 30%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PERFORMANCE DATA</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              STATS & LEADERBOARD
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
 
       <div className="page-container">
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 function Photos() {
   const [selectedAlbum, setSelectedAlbum] = useState(null)
@@ -203,23 +204,7 @@ function Photos() {
   return (
     <div>
       <SEO title="Photos" description="Photos from the Edina Boys Golf 2026 season and program archives." path="/photos" />
-      {/* Hero Section */}
-      <div className="relative h-[200px] md:h-[280px] overflow-hidden">
-        <img
-          src="/images/Team1.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 25%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              PHOTO GALLERY
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Photos" image="/images/Team3.webp" alt="Edina players with a tournament plaque" position="center 27%" />
 
       <div className="page-container">
         {!selectedAlbum ? (

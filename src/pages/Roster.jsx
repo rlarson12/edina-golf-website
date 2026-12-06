@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { defaultSeason, seasonData, rosterSeasons, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 function Roster() {
   const [filter, setFilter] = useState('all')
@@ -494,26 +495,13 @@ function Roster() {
         path="/roster"
         players={players}
       />
-      {/* Hero Section with Team Photo */}
-      <div className="relative h-64 md:h-72 overflow-hidden">
-        <img
-          src="/images/Team1.webp"
-          alt="Edina Boys Golf Team"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 20%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {`${season} ROSTER`}
-            </h1>
-            <p className="text-green-200 text-lg">
-              {isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageBanner
+        title={`${season} Roster`}
+        subtitle={isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
+        image="/images/Team1.webp"
+        alt="Edina Boys Golf Team"
+        position="center 27%"
+      />
 
       <div className="page-container">
         {/* Season switch — only when more than one season has a roster page */}

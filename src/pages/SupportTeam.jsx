@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 function SupportTeam() {
   // 2027 captains' parents. Photos to come: add `photo` when they arrive.
   // Names only: Reed chose not to publish parents' contact details (Dec 2026).
@@ -116,25 +117,7 @@ function SupportTeam() {
   return (
     <div>
       <SEO title="Support Team" description="The families and volunteers behind Edina Boys Golf — captains' parents and program supporters." path="/support-team" />
-      {/* Hero Section */}
-      <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img
-          src="/images/Team4.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 45%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-sm font-bold tracking-widest uppercase block mb-1" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PROGRAM SUPPORT</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              SUPPORT TEAM
-            </h1>
-            <p className="text-green-200 text-lg">The families behind Edina Boys Golf</p>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" image="/images/Team4.webp" alt="Team photo" position="center 45%" />
 
       <div className="page-container">
         {/* Captains Parents */}

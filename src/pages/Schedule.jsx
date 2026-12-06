@@ -3,6 +3,7 @@ import golfData from '../data/golfData.json'
 import { defaultSeason, seasonInfo } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 // ── Add to Calendar component ──
 function AddToCalendar({ event }) {
@@ -993,24 +994,7 @@ function Schedule() {
   return (
     <div>
       <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
-      {/* Hero Banner with Action Photo */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/IMG_9149.webp"
-          alt="Tournament action"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 40%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{`${yearFilter} SEASON`}</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {yearFilter} SCHEDULE
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
 
       <div className="page-container">
         {/* Stats Summary */}
