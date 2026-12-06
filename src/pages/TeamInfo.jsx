@@ -55,7 +55,7 @@ function TeamInfo() {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900">First Match</h3>
-                <p className="text-gray-600">April 20 at Braemar Golf Course</p>
+                <p className="text-gray-600">April 20 at Chaska Town Course</p>
               </div>
             </div>
           </div>

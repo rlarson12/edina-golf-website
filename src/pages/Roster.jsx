@@ -438,14 +438,16 @@ function Roster() {
   }
 
   // Class breakdown (only meaningful in live mode)
+  // One entry per class on the roster, oldest first. Counts every grade, including 8th graders.
   const classBreakdown = useMemo(() => {
-    const counts = { 12: 0, 11: 0, 10: 0, 9: 0 }
+    const plural = { 12: 'Seniors', 11: 'Juniors', 10: 'Sophomores', 9: 'Freshmen', 8: '8th Graders' }
+    const byGrade = {}
     players.forEach(p => {
-      if (p.grade && counts[p.grade] !== undefined) {
-        counts[p.grade]++
-      }
+      if (!p.grade) return
+      if (!byGrade[p.grade]) byGrade[p.grade] = { grade: p.grade, gradYear: p.gradYear, count: 0, label: plural[p.grade] || `Grade ${p.grade}` }
+      byGrade[p.grade].count++
     })
-    return counts
+    return Object.values(byGrade).sort((a, b) => b.grade - a.grade)
   }, [players])
 
   return (
@@ -643,59 +645,18 @@ function Roster() {
           </>
         )}
 
-        {/* Team Summary */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="card p-4 text-center">
-            <div className="text-2xl font-bold text-edina-green">
-              {isPreSeason ? 10 : filterCounts.varsity}
-            </div>
-            <div className="text-sm text-gray-600">Varsity</div>
-          </div>
-          <div className="card p-4 text-center">
-            <div className="text-2xl font-bold text-blue-600">
-              {isPreSeason ? 10 : filterCounts.jv}
-            </div>
-            <div className="text-sm text-gray-600">Junior Varsity</div>
-          </div>
-          <div className="card p-4 text-center">
-            <div className="text-2xl font-bold text-gray-600">
-              {isPreSeason ? 'TBD' : classBreakdown[12]}
-            </div>
-            <div className="text-sm text-gray-600">Seniors</div>
-          </div>
-          <div className="card p-4 text-center">
-            <div className="text-2xl font-bold text-gray-600">
-              {isPreSeason ? 'TBD' : (classBreakdown[11] + classBreakdown[10] + classBreakdown[9])}
-            </div>
-            <div className="text-sm text-gray-600">Underclassmen</div>
-          </div>
-        </div>
-
-        {/* Class Breakdown — hidden in pre-season */}
+        {/* Class Breakdown — built from the roster itself, hidden in pre-season */}
         {!isPreSeason && (
-          <div className="mt-6 card p-6">
+          <div className="mt-8 card p-6">
             <h3 className="font-semibold text-gray-900 mb-4">Class Breakdown</h3>
-            <div className="grid grid-cols-4 gap-4">
-              <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{classBreakdown[12]}</div>
-                <div className="text-sm text-gray-600">Seniors</div>
-                <div className="text-sm text-gray-600">Class of 2026</div>
-              </div>
-              <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{classBreakdown[11]}</div>
-                <div className="text-sm text-gray-600">Juniors</div>
-                <div className="text-sm text-gray-600">Class of 2027</div>
-              </div>
-              <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{classBreakdown[10]}</div>
-                <div className="text-sm text-gray-600">Sophomores</div>
-                <div className="text-sm text-gray-600">Class of 2028</div>
-              </div>
-              <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{classBreakdown[9]}</div>
-                <div className="text-sm text-gray-600">Freshmen</div>
-                <div className="text-sm text-gray-600">Class of 2029</div>
-              </div>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5">
+              {classBreakdown.map(c => (
+                <div key={c.gradYear} className="text-center">
+                  <div className="text-2xl font-bold text-edina-green">{c.count}</div>
+                  <div className="text-sm text-gray-900">{c.label}</div>
+                  <div className="text-xs text-gray-500">Class of {c.gradYear}</div>
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -819,7 +780,10 @@ function Roster() {
             {(() => {
               const scores = getPlayerScores(selectedPlayer.name)
               const weightedAvg = getWeightedAverage(scores)
-              const validScores = scores.map(s => s.score).filter(s => s > 30)
+              // Count single rounds, the same way the Stats leaderboard does. The score
+              // history below pairs two-day events into one line, so it cannot be used here.
+              const validScores = (activeHeatmap?.playerScores?.find(p => p.name === selectedPlayer.name)?.scores || [])
+                .filter(s => typeof s === 'number' && s > 50)
               const lowRound = validScores.length > 0 ? Math.min(...validScores) : '-'
 
               return (

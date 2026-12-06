@@ -386,8 +386,8 @@ function Stats() {
       <div className="page-container">
 
         {/* Tabs — order: Leaderboard | Score Matrix | Team Results (3A) */}
-        <div className="overflow-x-auto -mx-4 px-4 mb-6">
-          <div className="flex gap-2 min-w-max pb-1">
+        <div className="mb-6">
+          <div className="flex flex-wrap items-center gap-2 pb-1">
           <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setActiveTab('leaderboard')}
@@ -702,21 +702,21 @@ function Stats() {
                   <table className="w-full">
                     <thead className="bg-gray-50 border-b border-gray-200">
                       <tr>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Date</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Event</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Course</th>
-                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">Score</th>
-                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">Finish</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Date</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Event</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Course</th>
+                        <th className="px-2 sm:px-4 py-3 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Score</th>
+                        <th className="px-2 sm:px-4 py-3 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Finish</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {activeSeasonResults.length > 0 ? (
                         activeSeasonResults.map((result, index) => (
                           <tr key={index} className="hover:bg-gray-50 transition-colors">
-                            <td className="px-4 py-4 text-sm text-gray-600 whitespace-nowrap">{result.dateFormatted}</td>
-                            <td className="px-4 py-4 font-medium text-gray-900">{result.event}</td>
-                            <td className="px-4 py-4 text-gray-600 hidden sm:table-cell">{result.course}</td>
-                            <td className="px-4 py-4 text-center">
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-sm text-gray-600 whitespace-nowrap">{result.dateFormatted}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 font-medium text-gray-900">{result.event}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-gray-600 hidden sm:table-cell">{result.course}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-center">
                               {result.format === 'matchplay' ? (
                                 <span className="font-semibold text-gray-600">
                                   {result.teamResult && result.teamResult !== 'TBD'
@@ -724,20 +724,23 @@ function Stats() {
                                     : <span className="text-gray-400">—</span>}
                                 </span>
                               ) : (
-                                <span className={`font-semibold ${
+                                <span className={`font-semibold whitespace-nowrap ${
                                   result.teamScore?.includes('-') ? 'text-red-600' : 'text-gray-900'
                                 }`}>
                                   {result.teamScore || '-'}
                                 </span>
                               )}
+                              {result.format !== 'matchplay' && result.finish && (
+                                <div className="sm:hidden mt-0.5 text-xs text-gray-500 whitespace-nowrap">{result.finish}</div>
+                              )}
                             </td>
-                            <td className="px-4 py-4 text-center">
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-center hidden sm:table-cell">
                               {result.format === 'matchplay' ? (
-                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-edina-gold/20 text-edina-gold-dark">
+                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-edina-gold/20 text-edina-gold-dark">
                                   Match Play
                                 </span>
                               ) : (
-                                <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                                <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
                                   result.finish?.startsWith('1st') ? 'bg-edina-gold/20 text-edina-gold-dark border border-edina-gold' :
                                   result.finish?.startsWith('2nd') ? 'bg-gray-200 text-gray-800' :
                                   result.finish?.startsWith('3rd') ? 'bg-orange-100 text-orange-800' :
@@ -762,24 +765,29 @@ function Stats() {
               </div>
             )}
 
-            {/* Legend */}
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <h3 className="font-semibold text-gray-900 mb-3">Legend</h3>
-              <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-edina-green/20 rounded"></span>
-                  <span>Scoring Round</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-red-600 font-medium">69</span>
-                  <span>Under Par</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-300">-</span>
-                  <span>Did Not Play</span>
+            {/* Legend — only the items that apply to the tab on screen */}
+            {activeTab !== 'team' && (
+              <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                  {activeTab === 'matrix' && (
+                    <div className="flex items-center gap-2">
+                      <span className="w-4 h-4 bg-edina-green/20 rounded"></span>
+                      <span>Scoring Round</span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <span className="text-red-600 font-medium">69</span>
+                    <span>Under Par</span>
+                  </div>
+                  {activeTab === 'matrix' && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-gray-300">-</span>
+                      <span>Did Not Play</span>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+            )}
           </>
         )}
       </div>

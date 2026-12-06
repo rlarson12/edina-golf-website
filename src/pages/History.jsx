@@ -101,7 +101,7 @@ function History() {
               <div className="text-sm text-gray-600 break-words">State Titles</div>
             </div>
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>70</div>
+              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{new Date().getFullYear() - 1954}</div>
               <div className="text-sm text-gray-600 break-words">Years of History</div>
             </div>
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">

@@ -323,6 +323,15 @@ function Schedule() {
     return new Date(dateStr) < new Date()
   }
 
+  // True once the event's last day is behind us (multi-day events use their final round).
+  const isEventOver = (event) => {
+    const roundDates = Array.isArray(event.rounds) ? event.rounds.map(r => r.date).filter(Boolean) : []
+    const last = [event.endDate, ...roundDates, event.date].filter(Boolean).map(d => String(d).substring(0, 10)).sort().pop()
+    if (!last) return false
+    const end = new Date(`${last}T23:59:59`)
+    return end < new Date()
+  }
+
   // Build player scores lookup by event ID (merge 2025 + 2026 data)
   const playerScoresByEvent = useMemo(() => {
     const map = {}
@@ -462,13 +471,13 @@ function Schedule() {
         } ${is2026Event ? 'bg-gray-50/50 border-l-4 border-edina-green' : ''} ${isInactive ? 'opacity-70' : ''}`}
       >
         <div
-          className={`p-4 md:p-5 ${canExpand ? 'cursor-pointer' : ''}`}
+          className={`relative p-4 md:p-5 ${canExpand ? 'cursor-pointer' : ''}`}
           onClick={canExpand ? () => toggleExpand(event.id) : undefined}
         >
-          <div className="flex flex-col md:flex-row md:items-center gap-4">
+          <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
             {/* Expand button */}
             {canExpand && (
-              <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full md:order-first pointer-events-none">
+              <div className="absolute top-3 right-3 md:static flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full md:order-first pointer-events-none">
                 <svg
                   className={`w-5 h-5 text-gray-500 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
                   fill="none"
@@ -481,11 +490,11 @@ function Schedule() {
             )}
 
             {/* Date */}
-            <div className="flex-shrink-0 w-16 md:w-20">
-              <div className="text-lg font-bold text-edina-green">
+            <div className="flex-shrink-0 flex items-baseline gap-2 md:block md:w-24">
+              <div className="text-lg font-bold text-edina-green whitespace-nowrap">
                 {isRound ? `R${roundNum}` : formatDateDisplay(event.date, event.dateFormatted)}
               </div>
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-gray-600 whitespace-nowrap">
                 {isRound ? formatDateDisplay(event.date, event.dateFormatted) : getDayOfWeek(event.date)}
               </div>
             </div>
@@ -528,7 +537,7 @@ function Schedule() {
 
             {/* Calendar + Result */}
             <div className="flex-shrink-0 flex items-center gap-2">
-              {!isRound && yearFilter === '2026' && !isInactive && <AddToCalendar event={event} />}
+              {!isRound && yearFilter === '2026' && !isInactive && !isEventOver(event) && <AddToCalendar event={event} />}
               {/* Rained out / Cancelled — short-circuit other pills */}
               {!isRound && isInactive && (
                 <span className={`inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium ${
@@ -587,11 +596,17 @@ function Schedule() {
                 <span className={`inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium ${
                   isInProgressMultiDay
                     ? 'bg-sky-100 text-sky-800 border border-sky-200'
-                    : is2026Event
+                    : is2026Event && !isEventOver(event)
                     ? 'bg-edina-green/10 text-edina-green border border-edina-green/30'
-                    : 'bg-gray-50 text-gray-400'
+                    : 'bg-gray-100 text-gray-600'
                 }`}>
-                  {isInProgressMultiDay ? 'In Progress' : (is2026Event ? 'Upcoming' : (isPastEvent(event.date) ? 'No Result' : 'Upcoming'))}
+                  {isInProgressMultiDay
+                    ? 'In Progress'
+                    : !isEventOver(event)
+                    ? 'Upcoming'
+                    : (Array.isArray(event.individualQualifiers) && event.individualQualifiers.length > 0)
+                    ? 'Individual qualifier'
+                    : 'No team result'}
                 </span>
               )}
               {/* Match play: show Upcoming / In Progress when TBD */}
@@ -603,7 +618,7 @@ function Schedule() {
                     ? 'bg-edina-green/10 text-edina-green border border-edina-green/30'
                     : 'bg-gray-50 text-gray-400'
                 }`}>
-                  {isInProgressMultiDay ? 'In Progress' : (is2026Event ? 'Upcoming' : 'No Result')}
+                  {isInProgressMultiDay ? 'In Progress' : (is2026Event && !isEventOver(event) ? 'Upcoming' : 'No Result')}
                 </span>
               )}
             </div>
@@ -1112,24 +1127,19 @@ function Schedule() {
       {/* Legend */}
       <div className="mt-8 p-4 bg-gray-50 rounded-lg">
         <div className="flex flex-wrap items-center gap-4 text-sm">
-          {yearFilter === '2026' ? (
-            <>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-green/10 text-edina-green border border-edina-green/30">Upcoming</span>
-                <span className="text-gray-500">Scheduled event</span>
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-gold/20 text-edina-gold-dark border border-edina-gold">1st</span>
-                <span className="text-gray-500">Win</span>
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-red-600 font-medium">283 (-5)</span>
-                <span className="text-gray-500">Under par</span>
-              </span>
-            </>
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-gold/20 text-edina-gold-dark border border-edina-gold">1st</span>
+            <span className="text-gray-500">Win</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="text-red-600 font-medium">283 (-5)</span>
+            <span className="text-gray-500">Under par</span>
+          </span>
+          {yearFilter === '2026' && schedule2026.some(e => e.status !== 'rained_out' && e.status !== 'cancelled' && !isEventOver(e)) && (
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-green/10 text-edina-green border border-edina-green/30">Upcoming</span>
+              <span className="text-gray-500">Scheduled event</span>
+            </span>
           )}
         </div>
       </div>
