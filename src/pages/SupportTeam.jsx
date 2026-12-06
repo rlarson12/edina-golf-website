@@ -1,24 +1,18 @@
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 function SupportTeam() {
+  // 2027 captains' parents. Photos to come: add `photo` when they arrive.
+  // Names only: Reed chose not to publish parents' contact details (Dec 2026).
   const captainsParents = [
-    {
-      name: 'Jeff & Alley Ohe',
-      photo: '/images/Captains Parents - Ohes.webp',
-      email: 'jeffandalleyohe@gmail.com',
-      contacts: [
-        { name: 'Alley', phone: '612-670-0322' },
-        { name: 'Jeff', phone: '612-859-2726' },
-      ],
-    },
-    {
-      name: 'Steve & Kristi Colby',
-      photo: '/images/Captains Parents - Colbys.webp',
-      contacts: [
-        { name: 'Kristi', phone: '612-590-2984' },
-        { name: 'Steve', phone: '612-910-0708' },
-      ],
-    },
+    { name: 'Reed Larson & Lorrie Mizuko' },
+    { name: 'Jeff & Laura Nielsen' },
   ]
+
+  // Couples ("A & B") show both first initials; a single name shows first and last.
+  const initialsFor = (name) =>
+    name.includes(' & ')
+      ? name.split(' & ').map(part => part.trim()[0]).join(' & ')
+      : name.split(' ').slice(0, 2).map(n => n[0]).join('')
 
   const finance = [
     {
@@ -38,18 +32,22 @@ function SupportTeam() {
         <div className={`rounded-full overflow-hidden bg-gray-100 mb-4 ${
           large ? 'w-40 h-40 md:w-52 md:h-52' : 'w-28 h-28 md:w-36 md:h-36'
         }`}>
-          <img
-            src={member.photo}
-            alt={member.name}
-            className="w-full h-full object-cover object-top"
-            onError={(e) => {
-              e.target.style.display = 'none'
-              e.target.nextSibling.style.display = 'flex'
-            }}
-          />
-          <div className="w-full h-full bg-edina-green items-center justify-center hidden">
+          {member.photo && (
+            <img
+              src={member.photo}
+              alt={member.name}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-top"
+              onError={(e) => {
+                e.target.style.display = 'none'
+                e.target.nextSibling.style.display = 'flex'
+              }}
+            />
+          )}
+          <div className={`w-full h-full bg-edina-green items-center justify-center ${member.photo ? 'hidden' : 'flex'}`}>
             <span className={`font-bold text-white ${large ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'}`}>
-              {member.name.split(' ').slice(0, 2).map(n => n[0]).join('')}
+              {initialsFor(member.name)}
             </span>
           </div>
         </div>
@@ -57,10 +55,10 @@ function SupportTeam() {
         {/* Info */}
         <h3 className="text-lg font-bold text-gray-900">{member.name}</h3>
         {member.role && <p className="text-edina-green font-medium">{member.role}</p>}
-        <div className="mb-4"></div>
 
         {/* Contact */}
-        <div className="border-t border-gray-100 pt-4 w-full space-y-2">
+        {(member.email || member.phone || member.contacts || member.venmo) && (
+        <div className="border-t border-gray-100 mt-4 pt-4 w-full space-y-2">
           {member.email && (
             <a
               href={`mailto:${member.email}`}
@@ -113,6 +111,7 @@ function SupportTeam() {
             </a>
           )}
         </div>
+        )}
       </div>
     </div>
   )
@@ -120,25 +119,7 @@ function SupportTeam() {
   return (
     <div>
       <SEO title="Support Team" description="The families and volunteers behind Edina Boys Golf — captains' parents and program supporters." path="/support-team" />
-      {/* Hero Section */}
-      <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img
-          src="/images/Team4.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 45%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-sm font-bold tracking-widest uppercase block mb-1" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PROGRAM SUPPORT</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              SUPPORT TEAM
-            </h1>
-            <p className="text-green-200 text-lg">The families behind Edina Boys Golf</p>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" image="/images/Team4.webp" alt="Team photo" position="center 56%" />
 
       <div className="page-container">
         {/* Captains Parents */}
@@ -172,7 +153,7 @@ function SupportTeam() {
           </p>
           <a
             href="mailto:info@edinaboysgolf.com?subject=Supporting%20Edina%20Boys%20Golf"
-            className="inline-flex items-center gap-2 bg-edina-green hover:bg-edina-green-dark text-white font-medium py-2 px-5 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-edina-green-dark hover:bg-edina-forest text-white font-medium py-2 px-5 rounded-lg transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import golfData from '../data/golfData.json'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 // Abbreviate event headers for matrix column display
 const abbreviateEvent = (header) => {
@@ -29,16 +32,22 @@ const SortArrow = ({ col, sortCol, sortDir }) => {
   return <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>
 }
 
-function Stats() {
+// The Stats page shows one season: the current one (src/data/seasons.js).
+// The Past Seasons page renders this same component for an older season, with
+// `season` set and `embedded` true so it supplies its own heading and picker.
+function Stats({ season, embedded = false }) {
+  const year = Number(season || defaultSeason())
+  const lastSeason = pastSeasons()[0]
   const [activeTab, setActiveTab] = useState('leaderboard')
   const [teamFilter, setTeamFilter] = useState('all')
-  const [showArchive, setShowArchive] = useState(false)
+  // 2025 uses the un-suffixed keys in golfData.json; see src/data/seasons.js.
+  const showArchive = year === 2025
   const [sortCol, setSortCol] = useState('avg')
   const [sortDir, setSortDir] = useState('asc')
 
   // 2026 season data
   const seasonResults2026 = golfData.seasonResults2026 || []
-  const hasSeason2026Results = seasonResults2026.length > 0
+  const hasSeason2026Results = year === 2026 && seasonResults2026.length > 0
 
   // 2025 archive data
   const seasonResults2025 = golfData.seasonResults || []
@@ -363,35 +372,22 @@ function Stats() {
 
   return (
     <div>
-      <SEO title="Stats" description="2026 Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event." path="/stats" />
-      {/* Hero Section */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/Web%203.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 30%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PERFORMANCE DATA</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              STATS & LEADERBOARD
-            </h1>
-          </div>
-        </div>
-      </div>
+      {!embedded && (
+        <>
+          <SEO title="Stats" description={`${year} Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.`} path="/stats" />
+          <PageBanner compact title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+        </>
+      )}
 
-      <div className="page-container">
+      <div className={embedded ? '' : 'page-container'}>
 
         {/* Tabs — order: Leaderboard | Score Matrix | Team Results (3A) */}
-        <div className="overflow-x-auto -mx-4 px-4 mb-6">
-          <div className="flex gap-2 min-w-max pb-1">
+        <div className="mb-6">
+          <div className="flex flex-wrap items-center gap-2 pb-1">
           <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setActiveTab('leaderboard')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'leaderboard'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -401,7 +397,7 @@ function Stats() {
             </button>
             <button
               onClick={() => setActiveTab('matrix')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'matrix'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -411,7 +407,7 @@ function Stats() {
             </button>
             <button
               onClick={() => setActiveTab('team')}
-              className={`py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+              className={`py-2 px-3 sm:px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === 'team'
                   ? 'bg-white text-edina-green shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -450,6 +446,12 @@ function Stats() {
               ))}
             </div>
           )}
+
+          {!embedded && hasSeason2026Results && lastSeason && (
+            <Link to="/past-seasons?view=stats" className="ml-auto text-sm font-semibold text-edina-green hover:underline">
+              Past seasons →
+            </Link>
+          )}
           </div>
         </div>
 
@@ -461,37 +463,28 @@ function Stats() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Season not started</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              {year} stats start with the first event
+            </h2>
             <p className="text-gray-600 mb-6">
-              The 2026 season begins <span className="font-semibold text-edina-green">April 20</span> at Chaska Town Course.
+              {seasonInfo(year).leagueStart
+                ? `The MSHSL golf season starts ${seasonInfo(year).leagueStart}. Scoring averages and results post here after each event.`
+                : 'Scoring averages and results post here after each event.'}
             </p>
-            <button
-              onClick={() => setShowArchive(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green text-white font-medium rounded-lg hover:bg-edina-green-dark transition-colors"
-            >
-              View 2025 Stats
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            {lastSeason && (
+              <Link
+                to={`/past-seasons/${lastSeason}?view=stats`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green-dark text-white font-medium rounded-lg hover:bg-edina-forest transition-colors"
+              >
+                See {lastSeason} stats
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            )}
           </div>
         ) : (
           <>
-            {/* ── 2025 ARCHIVE BANNER ── */}
-            {showArchive && (
-              <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-5 py-3 mb-6">
-                <span className="text-amber-800 font-medium text-sm">
-                  📂 Showing 2025 Season
-                </span>
-                <button
-                  onClick={() => setShowArchive(false)}
-                  className="text-sm font-medium text-edina-green hover:underline"
-                >
-                  ← Back to 2026
-                </button>
-              </div>
-            )}
-
             {/* ── LEADERBOARD (3B) ── */}
             {activeTab === 'leaderboard' && (
               <div className="card overflow-hidden">
@@ -513,25 +506,25 @@ function Stats() {
                     <thead className="bg-gray-50 border-b border-gray-200">
                       <tr>
                         <th
-                          className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('player')}
                         >
                           Player <SortArrow col="player" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('avg')}
                         >
                           Avg <SortArrow col="avg" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('low')}
                         >
                           Low Round <SortArrow col="low" sortCol={sortCol} sortDir={sortDir} />
                         </th>
                         <th
-                          className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
+                          className="px-2 sm:px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:text-edina-green select-none"
                           onClick={() => handleSort('rounds')}
                         >
                           Rounds <SortArrow col="rounds" sortCol={sortCol} sortDir={sortDir} />
@@ -563,11 +556,11 @@ function Stats() {
 
                           return (
                             <tr key={player.name} className="hover:bg-gray-50 transition-colors">
-                              <td className="px-4 py-4 font-medium text-gray-900">{player.name}</td>
-                              <td className="px-4 py-4 text-center font-semibold text-gray-900">
+                              <td className="px-3 sm:px-4 py-4 font-medium text-gray-900 whitespace-nowrap">{player.name}</td>
+                              <td className="px-2 sm:px-4 py-4 text-center font-semibold text-gray-900">
                                 {player.average?.toFixed(1)}
                               </td>
-                              <td className="px-4 py-4 text-center">
+                              <td className="px-2 sm:px-4 py-4 text-center">
                                 {lowRound !== null ? (
                                   <span className={`font-medium ${lowUnderPar ? 'text-red-600' : 'text-gray-700'}`}>
                                     {lowRound}
@@ -576,7 +569,7 @@ function Stats() {
                                   <span className="text-gray-300">-</span>
                                 )}
                               </td>
-                              <td className="px-4 py-4 text-center text-gray-600">{validScores.length}</td>
+                              <td className="px-2 sm:px-4 py-4 text-center text-gray-600">{validScores.length}</td>
                             </tr>
                           )
                         })
@@ -702,21 +695,21 @@ function Stats() {
                   <table className="w-full">
                     <thead className="bg-gray-50 border-b border-gray-200">
                       <tr>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Date</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Event</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Course</th>
-                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">Score</th>
-                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">Finish</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Date</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Event</th>
+                        <th className="px-2 sm:px-4 py-3 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Course</th>
+                        <th className="px-2 sm:px-4 py-3 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">Score</th>
+                        <th className="px-2 sm:px-4 py-3 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider hidden sm:table-cell">Finish</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {activeSeasonResults.length > 0 ? (
                         activeSeasonResults.map((result, index) => (
                           <tr key={index} className="hover:bg-gray-50 transition-colors">
-                            <td className="px-4 py-4 text-sm text-gray-600 whitespace-nowrap">{result.dateFormatted}</td>
-                            <td className="px-4 py-4 font-medium text-gray-900">{result.event}</td>
-                            <td className="px-4 py-4 text-gray-600 hidden sm:table-cell">{result.course}</td>
-                            <td className="px-4 py-4 text-center">
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-sm text-gray-600 whitespace-nowrap">{result.dateFormatted}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 font-medium text-gray-900">{result.event}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-gray-600 hidden sm:table-cell">{result.course}</td>
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-center">
                               {result.format === 'matchplay' ? (
                                 <span className="font-semibold text-gray-600">
                                   {result.teamResult && result.teamResult !== 'TBD'
@@ -724,20 +717,23 @@ function Stats() {
                                     : <span className="text-gray-400">—</span>}
                                 </span>
                               ) : (
-                                <span className={`font-semibold ${
+                                <span className={`font-semibold whitespace-nowrap ${
                                   result.teamScore?.includes('-') ? 'text-red-600' : 'text-gray-900'
                                 }`}>
                                   {result.teamScore || '-'}
                                 </span>
                               )}
+                              {result.format !== 'matchplay' && result.finish && (
+                                <div className="sm:hidden mt-0.5 text-xs text-gray-500 whitespace-nowrap">{result.finish}</div>
+                              )}
                             </td>
-                            <td className="px-4 py-4 text-center">
+                            <td className="px-2 sm:px-4 py-3 sm:py-4 text-center hidden sm:table-cell">
                               {result.format === 'matchplay' ? (
-                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-edina-gold/20 text-edina-gold-dark">
+                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-edina-gold/20 text-edina-gold-dark">
                                   Match Play
                                 </span>
                               ) : (
-                                <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                                <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
                                   result.finish?.startsWith('1st') ? 'bg-edina-gold/20 text-edina-gold-dark border border-edina-gold' :
                                   result.finish?.startsWith('2nd') ? 'bg-gray-200 text-gray-800' :
                                   result.finish?.startsWith('3rd') ? 'bg-orange-100 text-orange-800' :
@@ -762,24 +758,29 @@ function Stats() {
               </div>
             )}
 
-            {/* Legend */}
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <h3 className="font-semibold text-gray-900 mb-3">Legend</h3>
-              <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-edina-green/20 rounded"></span>
-                  <span>Scoring Round</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-red-600 font-medium">69</span>
-                  <span>Under Par</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-300">-</span>
-                  <span>Did Not Play</span>
+            {/* Legend — only the items that apply to the tab on screen */}
+            {activeTab !== 'team' && (
+              <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                  {activeTab === 'matrix' && (
+                    <div className="flex items-center gap-2">
+                      <span className="w-4 h-4 bg-edina-green/20 rounded"></span>
+                      <span>Scoring Round</span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <span className="text-red-600 font-medium">69</span>
+                    <span>Under Par</span>
+                  </div>
+                  {activeTab === 'matrix' && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-gray-300">-</span>
+                      <span>Did Not Play</span>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+            )}
           </>
         )}
       </div>

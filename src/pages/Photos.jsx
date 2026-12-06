@@ -1,5 +1,12 @@
 import { useState } from 'react'
 import SEO from '../components/SEO'
+import { responsive } from '../lib/responsiveImage'
+import PageBanner from '../components/PageBanner'
+
+// How wide photos are shown. Album covers fill a phone screen, but the 640 px copy
+// is sharp enough there (about 1.6 photo pixels per screen point), so phones are told 50vw.
+const COVER_SIZES = '(min-width: 1024px) 400px, 50vw'
+const THUMB_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw'
 
 function Photos() {
   const [selectedAlbum, setSelectedAlbum] = useState(null)
@@ -16,7 +23,6 @@ function Photos() {
         { src: '/images/2026/senior-night-2026.webp', caption: 'Seniors on Senior Night — 2026.' },
         { src: '/images/2026/may-team-portrait-6.webp', caption: 'Team portrait — 2026 season.' },
         { src: '/images/2026/team-edinburgh-medals-landscape.webp', caption: 'Michael Vernon, Peter Bennett, Sander Ohe, Chase Larson, Charlie Nielsen — 1st place at The Preview, Edinburgh USA, Apr 24-25.' },
-        { src: '/images/2026/team-edinburgh-medals.webp', caption: 'Michael Vernon, Peter Bennett, Sander Ohe, Chase Larson, Charlie Nielsen — 1st place at The Preview, Edinburgh USA, Apr 24-25.' },
         { src: '/images/action/varsity-team-chaska.webp', caption: 'Sander Ohe, David Colby, Michael Vernon, Charlie Nielsen, Chase Larson, Peter Bennett — Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/2026/may12-team-medals.webp', caption: 'Team celebration with medals — 2026 season.' },
         { src: '/images/2026/may-team-silhouette-tee.webp', caption: 'Team silhouette on the tee — 2026 season.' },
@@ -30,7 +36,6 @@ function Photos() {
       date: '2026 Season',
       cover: '/images/action/chase-larson-chaska-swing.webp',
       photos: [
-        { src: '/images/tryouts-braemar-2026.webp', caption: 'Tryouts at Braemar — 60+ players competing for roster spots to open the 2026 season.' },
         { src: '/images/action/charlie-nielsen-medalist-chaska.webp', caption: 'Charlie Nielsen — Co-Medalist (72, E), Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/action/charlie-nielsen-chaska-action.webp', caption: 'Charlie Nielsen — Lake Conference Tournament #1, Apr 20.' },
         { src: '/images/action/chase-larson-chaska-swing.webp', caption: 'Chase Larson — Lake Conference Tournament #1, Apr 20.' },
@@ -75,6 +80,25 @@ function Photos() {
         { src: '/images/2026/may-scenic-vista.webp', caption: 'Course views — 2026 season.' },
         { src: '/images/2026/may-green-fountain-scenic.webp', caption: 'Approach to the green — 2026 season.' },
 
+      ],
+    },
+    {
+      // Photos from a parent's camera, shared with Reed in May 2026. Captions give the event
+      // only: the players are not named because nobody has confirmed who is in each frame.
+      id: '2026-4',
+      title: 'Lakeville South Invitational',
+      date: 'Dacotah Ridge, May 1-2, 2026',
+      cover: '/images/2026/dacotah-ridge-pre-round-talk.webp',
+      photos: [
+        { src: '/images/2026/dacotah-ridge-walking-by-water.webp', caption: 'Walking the course. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-pre-round-talk.webp', caption: 'Talking it over. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-fountain-follow-through.webp', caption: 'Follow-through by the fountain. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-bunker-blast.webp', caption: 'Out of the bunker. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-reading-putt.webp', caption: 'Reading the putt. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-driver-backswing.webp', caption: 'Driver off the tee. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-iron-approach.webp', caption: 'Iron from the fairway. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-two-on-green.webp', caption: 'On the green. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-tee-shot-impact.webp', caption: 'Tee shot. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
       ],
     },
     {
@@ -171,8 +195,10 @@ function Photos() {
           {album.cover ? (
             <>
               <img
-                src={album.cover}
+                {...responsive(album.cover, COVER_SIZES)}
                 alt={album.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full img-cover group-hover:scale-105 transition-transform duration-300"
                 onError={(e) => { e.target.style.display = 'none' }}
               />
@@ -195,7 +221,7 @@ function Photos() {
           </h3>
           <div className="flex items-center justify-between text-sm text-gray-600">
             <span>{album.date}</span>
-            <span>{isEmpty ? 'Coming soon' : `${album.photos.length} photos`}</span>
+            <span>{isEmpty ? 'Coming soon' : `${album.photos.length} ${album.photos.length === 1 ? 'photo' : 'photos'}`}</span>
           </div>
         </div>
       </button>
@@ -205,23 +231,7 @@ function Photos() {
   return (
     <div>
       <SEO title="Photos" description="Photos from the Edina Boys Golf 2026 season and program archives." path="/photos" />
-      {/* Hero Section */}
-      <div className="relative h-[200px] md:h-[280px] overflow-hidden">
-        <img
-          src="/images/Team1.webp"
-          alt="Team photo"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 25%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              PHOTO GALLERY
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Photos" image="/images/Team3.webp" alt="Edina players with a tournament plaque" position="center 27%" />
 
       <div className="page-container">
         {!selectedAlbum ? (
@@ -289,7 +299,7 @@ function Photos() {
             {/* Album Header */}
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900">{selectedAlbum.title}</h2>
-              <p className="text-gray-600">{selectedAlbum.date} • {selectedAlbum.photos.length} photos</p>
+              <p className="text-gray-600">{selectedAlbum.date} • {selectedAlbum.photos.length} {selectedAlbum.photos.length === 1 ? 'photo' : 'photos'}</p>
             </div>
 
             {/* Photos Grid */}
@@ -301,8 +311,10 @@ function Photos() {
                   className="aspect-square bg-gray-100 rounded-lg overflow-hidden relative group"
                 >
                   <img
-                    src={photo.src}
+                    {...responsive(photo.src, THUMB_SIZES)}
                     alt={photo.caption}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full img-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
                       e.target.src = ''

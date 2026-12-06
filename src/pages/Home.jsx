@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import golfData from '../data/golfData.json'
-import recapsData from '../data/recaps.json'
+import { defaultSeason, seasonData, seasonInfo } from '../data/seasons'
 import SEO from '../components/SEO'
+import { responsive } from '../lib/responsiveImage'
 
 // 2026 Varsity Schedule (for Up Next feature - varsity events only)
 const schedule2026 = [
@@ -22,6 +23,23 @@ const schedule2026 = [
   { id: '2026-11', date: '2026-05-27', endDate: '2026-05-28', dateFormatted: 'May 27-28', event: 'MSHSL Boys 6AAA Section Tournament', course: 'Meadows at Mystic Lake', isMultiDay: true, status: 'completed' },
   { id: '2026-12', date: '2026-06-09', dateFormatted: 'Jun 9-10',  event: 'MSHSL Boys AAA State Tournament',    course: 'Bunker Hills', isMultiDay: true, note: 'Peter Bennett qualified as an individual (T4 at Sections, -2)' },
 ]
+
+// The photo across the top of Home. Since December 2026 it is a wide scene from the latest
+// season with the name on the sky, not a posed team photo, so it does not date the page.
+// To swap it: crop the new photo to about 5:3, at least 1920px wide, with clear sky in the top
+// 40 percent and the people filling the width in the lower half, save it under public/images as
+// home-hero-<name>.webp, and change src here.
+// On a laptop the slot is 3:1, so only the middle band of the photo shows; the second number in
+// position picks the band. A phone shows nearly the whole photo.
+// Photo: warm-up at Dacotah Ridge, Lakeville South Invitational, May 2026.
+const HERO_PHOTO = {
+  src: '/images/home-hero-dacotah-ridge-2026.webp',
+  alt: 'Edina players warming up on the practice green at Dacotah Ridge, May 2026',
+  position: 'center 66%',
+}
+
+// How wide the four photo squares are shown: four across on a computer, two on a phone.
+const COLLAGE_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw'
 
 const isActiveEvent = (e) => e.status !== 'rained_out' && e.status !== 'cancelled'
 
@@ -122,7 +140,7 @@ function Home() {
         const roundA = Math.round(a.average * 10)
         const roundB = Math.round(b.average * 10)
         if (roundA !== roundB) return roundA - roundB
-        // Tiebreaker 0: Chase Larson wins display-tied-to-tenth ties (site owner's kid; intentional)
+        // Tiebreaker 0: a fixed order for averages that display the same to the tenth. Set by Reed; ask him before changing it.
         if (a.name === 'Chase Larson' && b.name !== 'Chase Larson') return -1
         if (b.name === 'Chase Larson' && a.name !== 'Chase Larson') return 1
         // Tiebreaker 1: rankings order
@@ -149,8 +167,11 @@ function Home() {
     return calculateLeaderboard(golfData.playerStats2026 || [], 'jv')
   }, [])
 
-  // Transition logic: show pre-season layout until 2026 results exist
-  const hasSeason2026Results = (golfData.seasonResults2026 || []).length > 0
+  // Transition logic: show the pre-season layout until the season has results.
+  // The season is 2026 on the live site; a preview can ask for the next one.
+  const season = defaultSeason()
+  const info = seasonInfo(season)
+  const hasSeason2026Results = seasonData(season).seasonResults.length > 0
 
   // Next 4 upcoming varsity events (exclude JV/dev events, rained-out, cancelled)
   const upcomingVarsity = useMemo(() => {
@@ -193,39 +214,79 @@ function Home() {
       .slice(0, 4)
   }, [])
 
+  // One line under the hero that says what comes next, all year.
+  // In season: the next event. Between seasons: when golf starts again.
+  // Dates come from the schedule and from seasons.js (the MSHSL league start),
+  // never typed here.
+  const whatsNext = useMemo(() => {
+    const dateOf = (e) => e.dateISO || (e.date ? e.date.substring(0, 10) : '')
+    const next = [...upcomingVarsity, ...upcomingJV].sort((a, b) => dateOf(a).localeCompare(dateOf(b)))[0]
+    if (next) {
+      return { label: 'Next', text: `${next.dateFormatted} · ${next.event} · ${next.course}`, to: '/schedule', link: 'Full schedule' }
+    }
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const startOf = (year) => {
+      const leagueStart = seasonInfo(year).leagueStart
+      return leagueStart && new Date(leagueStart) >= today ? leagueStart : null
+    }
+    if (!hasSeason2026Results && startOf(season)) {
+      return { label: `${season} season`, text: `MSHSL golf starts ${startOf(season)}.`, to: '/roster', link: `${season} roster` }
+    }
+    if (hasSeason2026Results && startOf(season + 1)) {
+      return { label: `${season} season complete`, text: `MSHSL golf starts again ${startOf(season + 1)}.`, to: '/stats', link: `${season} results` }
+    }
+    return null
+  }, [upcomingVarsity, upcomingJV, season, hasSeason2026Results])
+
   return (
     <div>
       <SEO path="/" />
-      {/* Hero Section */}
-      <section className="relative bg-edina-forest">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover"
-          style={{ backgroundImage: "url('/images/unnamed.webp')", backgroundPosition: 'center 60%' }}
-        ></div>
-        {/* Dark gradient — stronger for text legibility on mobile */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-        {/* NOTE: Hero is aspect-ratio sensitive — source photo is 4:3. Min-height set to ~680px on desktop so background-position is not load-bearing. Do not reduce hero height or the crop will break. */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 md:pt-20 md:pb-24 lg:min-h-[680px] flex flex-col justify-start">
-          <div className="text-center">
-            {/* Subtitle above the statement — setup-and-payoff structure */}
-            <p className="text-base md:text-xl text-white mb-3 max-w-2xl mx-auto font-medium tracking-wide" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
-              10× Minnesota State Champions • Est. 1954
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 6px rgba(0,0,0,0.7)' }}>
-              Chasing 11.
-            </h1>
-          </div>
+      {/* Hero: one wide photo with the program name on the sky. The photo is set in HERO_PHOTO above. */}
+      <section className="relative bg-edina-forest lg:aspect-[3/1]">
+        <img
+          {...responsive(HERO_PHOTO.src, '100vw')}
+          alt={HERO_PHOTO.alt}
+          fetchpriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: HERO_PHOTO.position }}
+        />
+        {/* Darker at the top, where the words sit, and clear over the players */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/10" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 md:pt-12 md:pb-52 lg:pb-0 text-center">
+          {/* Credential line above the headline. The headline is the season's motto when the
+              coach and captains have set one (src/data/seasons.js), and the program name until then.
+              "Chasing 11." was retired by Reed in December 2026. */}
+          <p className="text-base md:text-xl text-white font-medium tracking-wide" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
+            10× Minnesota State Champions • Est. 1954
+          </p>
+          <h1 className="mt-2 text-5xl md:text-7xl font-extrabold uppercase text-white leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}>
+            {info.motto || 'Edina Boys Golf'}
+          </h1>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-50 to-transparent"></div>
       </section>
+
+      {/* The what's-next line sits under the photo at every size so it never covers the players */}
+      {whatsNext && (
+        <div className="bg-edina-forest text-center px-4 py-3">
+          <Link
+            to={whatsNext.to}
+            data-whats-next
+            className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-lg hover:bg-white/10 px-4 py-2.5 text-sm md:text-base text-white transition-colors"
+          >
+            <span className="font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
+            <span>{whatsNext.text}</span>
+            <span className="font-semibold underline underline-offset-2">{whatsNext.link} →</span>
+          </Link>
+        </div>
+      )}
 
       {/* Up Next - 2026 Season */}
       {(upcomingVarsity.length > 0 || upcomingJV.length > 0) && (
         <section className="bg-gray-50 py-8 md:py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-edina-green text-white">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-edina-green-dark text-white">
                 UP NEXT
               </span>
             </div>
@@ -318,7 +379,7 @@ function Home() {
                         <div className="text-sm font-semibold text-edina-green">{result.dateFormatted}</div>
                       </div>
                       <div className="ml-3 flex-grow min-w-0">
-                        <div className="font-semibold text-gray-900 text-base truncate">{result.event || result.name}</div>
+                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-3 md:line-clamp-2">{result.event || result.name}</div>
                       </div>
                       <div className="text-right flex-shrink-0 ml-2">
                         <div className={`font-bold text-base ${
@@ -330,7 +391,7 @@ function Home() {
                           <div className={`text-sm font-semibold ${
                             result.teamFinish?.startsWith('1st') ? 'text-edina-gold-dark' : 'text-gray-500'
                           }`}>
-                            {result.teamFinish}
+                            {String(result.teamFinish).split(' (')[0]}
                           </div>
                         )}
                       </div>
@@ -361,7 +422,7 @@ function Home() {
                         <div className="text-sm font-semibold text-edina-green">{result.dateFormatted}</div>
                       </div>
                       <div className="ml-3 flex-grow min-w-0">
-                        <div className="font-semibold text-gray-900 text-base truncate">{result.event || result.name}</div>
+                        <div className="font-semibold text-gray-900 text-base leading-snug line-clamp-3 md:line-clamp-2">{result.event || result.name}</div>
                       </div>
                       <div className="text-right flex-shrink-0 ml-2">
                         {result.format === 'matchplay' ? (
@@ -463,56 +524,27 @@ function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Season Kicks Off Apr 20</h3>
-            <p className="text-gray-600">Results and leaderboards update automatically after each event. Check back after the Lake Conference Tournament #1 at Chaska Town Course.</p>
-            <a href="/schedule" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4">
-              View Full Schedule →
-            </a>
+            <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              {`${season} Season`}
+            </h3>
+            {info.captains?.length > 0 && (
+              <p className="text-gray-900 font-medium mb-2">Captains: {info.captains.join(' and ')}</p>
+            )}
+            {info.leagueStart && (
+              <p className="text-gray-600 max-w-xl mx-auto mb-2">The MSHSL golf season starts {info.leagueStart}. Edina's tryout dates will be posted here.</p>
+            )}
+            <p className="text-gray-600 max-w-xl mx-auto">The roster posts after tryouts and the schedule posts when it is released. Results and leaderboards return with the first event.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4">
+              <Link to="/roster" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline">
+                {season} Roster →
+              </Link>
+              <Link to="/stats" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline">
+                {season - 1} Results →
+              </Link>
+            </div>
           </div>
         )}
       </section>
-
-      {/* From the Fairway - News & Recaps */}
-      <section className="bg-edina-green/5 border-y border-edina-green/20 py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>From the Fairway</h2>
-            <Link to="/recaps" className="text-sm font-medium text-edina-green hover:underline">All articles →</Link>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[...recapsData.recaps]
-              .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate))
-              .slice(0, 2)
-              .map((recap) => (
-                <Link
-                  key={recap.id}
-                  to="/recaps"
-                  className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col"
-                >
-                  <div className="bg-edina-forest px-5 py-4">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-bold text-edina-gold uppercase tracking-widest">The Hornet Fairway</span>
-                      <span className="text-green-300 text-xs">·</span>
-                      <span className="text-xs text-green-200">{recap.weekOf}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-white leading-snug" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{recap.title}</h3>
-                  </div>
-                  <div className="p-5 flex-grow">
-                    <p className="text-sm text-gray-600 line-clamp-3">{recap.varsityBody.split('\n\n')[0]}</p>
-                    <span className="inline-flex items-center gap-1 text-sm text-edina-green font-medium mt-4">
-                      Read more
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>
-
-
 
       {/* Team Culture Collage */}
       <section className="py-12 md:py-16 bg-gray-900">
@@ -521,44 +553,17 @@ function Home() {
             More Than A Team
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            <div className="col-span-2 row-span-2 relative rounded-lg overflow-hidden">
-              <img src="/images/unnamed.webp" alt="Team photo" className="w-full h-full img-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <p className="text-lg font-bold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>BROTHERHOOD</p>
-              </div>
+            <div className="relative rounded-lg overflow-hidden aspect-square">
+              <img {...responsive('/images/Web%206.webp', COLLAGE_SIZES)} alt="Team dinner" loading="lazy" decoding="async" className="w-full h-full img-cover" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%206.webp" alt="Team dinner" className="w-full h-full img-cover" />
+              <img {...responsive('/images/Web%209.webp', COLLAGE_SIZES)} alt="Sunset" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%209.webp" alt="Sunset" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/IMG_6742.webp', COLLAGE_SIZES)} alt="Team by water" loading="lazy" decoding="async" className="w-full h-full img-cover" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/IMG_6742.webp" alt="Team by water" className="w-full h-full img-cover" />
-            </div>
-            <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%207.webp" alt="Team at course" className="w-full h-full img-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Action Photo Strip */}
-      <section className="py-8 bg-white overflow-hidden">
-        <div className="flex gap-4 animate-none">
-          <div className="flex gap-4 min-w-full justify-center">
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/IMG_9149.webp" alt="Action shot" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/IMG_9152.webp" alt="Bunker shot" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/Web%2010.webp" alt="Medal winners" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0 hidden md:block">
-              <img src="/images/IMG_8248.webp" alt="On the course" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
+              <img {...responsive('/images/Web%2010.webp', COLLAGE_SIZES)} alt="Medal winners" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
           </div>
         </div>

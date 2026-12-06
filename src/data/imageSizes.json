@@ -1,0 +1,465 @@
+{
+  "/images/2026/dacotah-ridge-bunker-blast.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1182
+  },
+  "/images/2026/dacotah-ridge-driver-backswing.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1212
+  },
+  "/images/2026/dacotah-ridge-fountain-follow-through.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1244
+  },
+  "/images/2026/dacotah-ridge-iron-approach.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1400
+  },
+  "/images/2026/dacotah-ridge-pre-round-talk.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1400
+  },
+  "/images/2026/dacotah-ridge-reading-putt.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1400
+  },
+  "/images/2026/dacotah-ridge-tee-shot-impact.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1373
+  },
+  "/images/2026/dacotah-ridge-two-on-green.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1400
+  },
+  "/images/2026/dacotah-ridge-walking-by-water.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1386
+  },
+  "/images/2026/max-romslo-east-ridge-putt.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1350
+  },
+  "/images/2026/may-driver-followthrough-hero.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1100
+  },
+  "/images/2026/may-green-fountain-scenic.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1220
+  },
+  "/images/2026/may-iron-ball-flight.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/2026/may-lining-up-putt.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may-par3-over-water.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1250
+  },
+  "/images/2026/may-player-coach-convo.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1220
+  },
+  "/images/2026/may-scenic-vista.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/2026/may-team-portrait-6.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may-team-silhouette-tee.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may-tee-backswing-down-fairway.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may-two-on-green.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1180
+  },
+  "/images/2026/may-walking-water-cinematic.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1240
+  },
+  "/images/2026/may12-address-fairway.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may12-ball-in-flight.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1180
+  },
+  "/images/2026/may12-followthrough-goldenhour.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may12-team-green.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/may12-walking-pond.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/michael-vernon-east-ridge-swing.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1350
+  },
+  "/images/2026/peter-edinburgh-day1-putt.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1146
+  },
+  "/images/2026/ryan-geyer-medina-2026-05-04.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/2026/senior-night-2026.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/2026/team-conference-championship-2026.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1110
+  },
+  "/images/2026/team-dinner-2026-05-25.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1221
+  },
+  "/images/2026/team-edinburgh-medals-landscape.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1280
+  },
+  "/images/ACtion14.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1125
+  },
+  "/images/Action1.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1170
+  },
+  "/images/Action10.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1206
+  },
+  "/images/Action11.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1206
+  },
+  "/images/Action12.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1560
+  },
+  "/images/Action2.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1170
+  },
+  "/images/Action3.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1040
+  },
+  "/images/Action4.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1420
+  },
+  "/images/Action5.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1038
+  },
+  "/images/Action6.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1560
+  },
+  "/images/Action7.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1112
+  },
+  "/images/Action8.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1560
+  },
+  "/images/Action9.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/IMG_6742.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1920
+  },
+  "/images/IMG_8248.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1170
+  },
+  "/images/IMG_9149.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1560
+  },
+  "/images/IMG_9152.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/OffCourse2.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1125
+  },
+  "/images/OffCourse3.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1024
+  },
+  "/images/School.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1184
+  },
+  "/images/Team1.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/Team10.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1600
+  },
+  "/images/Team11.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/Team2.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1920
+  },
+  "/images/Team3.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/Team4.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/Team5.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1920
+  },
+  "/images/Team6.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1920
+  },
+  "/images/Team7.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1920
+  },
+  "/images/Team8.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1600
+  },
+  "/images/Team9.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1600
+  },
+  "/images/Web 10.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1200
+  },
+  "/images/Web 6.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1125
+  },
+  "/images/Web 9.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1024
+  },
+  "/images/action/charlie-nielsen-chaska-action.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1785
+  },
+  "/images/action/charlie-nielsen-medalist-chaska.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1350
+  },
+  "/images/action/chase-larson-chaska-swing.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1337
+  },
+  "/images/action/peter-bennett-chaska-putt.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1140
+  },
+  "/images/action/peter-bennett-chaska-swing.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1283
+  },
+  "/images/action/varsity-team-chaska.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1800
+  },
+  "/images/coaches-banner-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/home-hero-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  }
+}

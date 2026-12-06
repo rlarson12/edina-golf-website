@@ -1,7 +1,10 @@
 import { useState, useMemo, Fragment, useRef, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import golfData from '../data/golfData.json'
+import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 
 // ── Add to Calendar component ──
 function AddToCalendar({ event }) {
@@ -64,7 +67,6 @@ function AddToCalendar({ event }) {
 
   return (
     <div ref={ref} className="relative" onClick={(e) => e.stopPropagation()}>
-      <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
       <button
         onClick={() => setOpen(o => !o)}
         className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-edina-green border border-gray-200 hover:border-edina-green/40 rounded px-2 py-1 transition-colors"
@@ -116,8 +118,15 @@ const getEventType = (event) => {
   return { label: 'Away', color: 'bg-gray-100 text-gray-600' }
 }
 
-function Schedule() {
-  const [yearFilter, setYearFilter] = useState('2026')
+// The Schedule page shows one season: the current one (src/data/seasons.js).
+// The Past Seasons page renders this same component for an older season, with
+// `season` set and `embedded` true so it supplies its own heading and picker.
+function Schedule({ season, embedded = false }) {
+  const yearFilter = String(season || defaultSeason())
+  // A season past 2026 has no schedule yet. It only shows on a preview that asks for it.
+  const isNextSeason = Number(yearFilter) > 2026
+  const nextSeason = isNextSeason ? yearFilter : null
+  const lastSeason = pastSeasons()[0]
   const [levelFilter, setLevelFilter] = useState('all')
   const [expandedEvents, setExpandedEvents] = useState(new Set())
   const [expandedScorecards, setExpandedScorecards] = useState(new Set())
@@ -242,18 +251,30 @@ function Schedule() {
     return map
   }, [])
 
-  // Combine and tag events by level (2025)
+  // Combine and tag events by level (2025). Every season lists oldest to newest,
+  // the way a schedule reads (Reed, December 2026).
   const allCombined2025 = useMemo(() => {
     const varsityTagged = varsitySchedule.map(e => ({ ...e, level: 'Varsity' }))
     const jvTagged = jvSchedule.map(e => ({ ...e, level: 'JV' }))
-    return [...varsityTagged, ...jvTagged].sort((a, b) => new Date(b.date) - new Date(a.date))
+    return [...varsityTagged, ...jvTagged].sort((a, b) => new Date(a.date) - new Date(b.date))
   }, [varsitySchedule, jvSchedule])
 
   // Get schedule based on year — overlay golfData result fields when present
   const yearSchedule = useMemo(() => {
     if (yearFilter === '2026') {
       return schedule2026
-        .map(e => scheduleResultMap[e.id] ? { ...e, ...scheduleResultMap[e.id] } : e)
+        .map(e => {
+          const overlay = scheduleResultMap[e.id]
+          if (!overlay) return e
+          // For a multi-day event, the data file's entry under this id holds one day's score.
+          // The event total and finish entered in the list above win when they are present,
+          // so the row matches Team Results. While an event is in progress there is no total
+          // yet and the day's score shows.
+          if (e.isMultiDay) {
+            return { ...e, ...overlay, teamScore: e.teamScore ?? overlay.teamScore, teamFinish: e.teamFinish ?? overlay.teamFinish }
+          }
+          return { ...e, ...overlay }
+        })
         .sort((a, b) => new Date(a.date) - new Date(b.date))
     }
     return allCombined2025
@@ -268,8 +289,8 @@ function Schedule() {
       return yearSchedule
     }
     if (levelFilter === 'all') return yearSchedule
-    if (levelFilter === 'varsity') return [...varsitySchedule].sort((a, b) => new Date(b.date) - new Date(a.date))
-    return [...jvSchedule].sort((a, b) => new Date(b.date) - new Date(a.date))
+    if (levelFilter === 'varsity') return [...varsitySchedule].sort((a, b) => new Date(a.date) - new Date(b.date))
+    return [...jvSchedule].sort((a, b) => new Date(a.date) - new Date(b.date))
   }, [yearFilter, levelFilter, yearSchedule, varsitySchedule, jvSchedule])
 
   const schedule = levelFiltered
@@ -321,6 +342,15 @@ function Schedule() {
   const isPastEvent = (dateStr) => {
     if (!dateStr) return false
     return new Date(dateStr) < new Date()
+  }
+
+  // True once the event's last day is behind us (multi-day events use their final round).
+  const isEventOver = (event) => {
+    const roundDates = Array.isArray(event.rounds) ? event.rounds.map(r => r.date).filter(Boolean) : []
+    const last = [event.endDate, ...roundDates, event.date].filter(Boolean).map(d => String(d).substring(0, 10)).sort().pop()
+    if (!last) return false
+    const end = new Date(`${last}T23:59:59`)
+    return end < new Date()
   }
 
   // Build player scores lookup by event ID (merge 2025 + 2026 data)
@@ -414,9 +444,24 @@ function Schedule() {
   // Summary stats
   const stats = useMemo(() => {
     if (yearFilter === '2026') {
+      // The season in numbers, counted from the finishes listed on this page.
+      // Total follows the level filter; the rest describe the whole season.
+      // A match play event has a result ("Win") in place of a finish.
+      const finished = yearSchedule.filter(e => e.teamFinish || e.teamResult)
+      const won = e => (e.teamFinish ? e.teamFinish.startsWith('1st') : e.teamResult === 'Win')
+      const topThree = e => /^(1st|2nd|3rd)/.test(e.teamFinish || '')
+      const varsity = finished.filter(e => e.level === 'Varsity')
+      const jv = finished.filter(e => e.level === 'JV')
+      const section = varsity.find(e => /Section/.test(e.event))
       return {
         total: schedule.length,
         is2026: true,
+        varsityWins: varsity.filter(won).length,
+        varsityTopThree: varsity.filter(topThree).length,
+        varsityFinished: varsity.length,
+        jvWins: jv.filter(won).length,
+        // "2nd of 12 (Team did not advance)" -> "2nd of 12"
+        sectionFinish: section ? section.teamFinish.split(' (')[0] : null,
       }
     }
 
@@ -435,7 +480,7 @@ function Schedule() {
       topThree,
       is2026: false,
     }
-  }, [schedule, yearFilter])
+  }, [schedule, yearSchedule, yearFilter])
 
   const renderEventRow = (event, isRound = false, roundNum = null) => {
     const isExpanded = expandedEvents.has(event.id)
@@ -462,13 +507,13 @@ function Schedule() {
         } ${is2026Event ? 'bg-gray-50/50 border-l-4 border-edina-green' : ''} ${isInactive ? 'opacity-70' : ''}`}
       >
         <div
-          className={`p-4 md:p-5 ${canExpand ? 'cursor-pointer' : ''}`}
+          className={`relative p-4 md:p-5 ${canExpand ? 'cursor-pointer' : ''}`}
           onClick={canExpand ? () => toggleExpand(event.id) : undefined}
         >
-          <div className="flex flex-col md:flex-row md:items-center gap-4">
+          <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
             {/* Expand button */}
             {canExpand && (
-              <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full md:order-first pointer-events-none">
+              <div className="absolute top-3 right-3 md:static flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full md:order-first pointer-events-none">
                 <svg
                   className={`w-5 h-5 text-gray-500 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
                   fill="none"
@@ -481,11 +526,11 @@ function Schedule() {
             )}
 
             {/* Date */}
-            <div className="flex-shrink-0 w-16 md:w-20">
-              <div className="text-lg font-bold text-edina-green">
+            <div className="flex-shrink-0 flex items-baseline gap-2 md:block md:w-32">
+              <div className="text-lg font-bold text-edina-green whitespace-nowrap">
                 {isRound ? `R${roundNum}` : formatDateDisplay(event.date, event.dateFormatted)}
               </div>
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-gray-600 whitespace-nowrap">
                 {isRound ? formatDateDisplay(event.date, event.dateFormatted) : getDayOfWeek(event.date)}
               </div>
             </div>
@@ -528,7 +573,7 @@ function Schedule() {
 
             {/* Calendar + Result */}
             <div className="flex-shrink-0 flex items-center gap-2">
-              {!isRound && yearFilter === '2026' && !isInactive && <AddToCalendar event={event} />}
+              {!isRound && yearFilter === '2026' && !isInactive && !isEventOver(event) && <AddToCalendar event={event} />}
               {/* Rained out / Cancelled — short-circuit other pills */}
               {!isRound && isInactive && (
                 <span className={`inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium ${
@@ -587,11 +632,17 @@ function Schedule() {
                 <span className={`inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium ${
                   isInProgressMultiDay
                     ? 'bg-sky-100 text-sky-800 border border-sky-200'
-                    : is2026Event
+                    : is2026Event && !isEventOver(event)
                     ? 'bg-edina-green/10 text-edina-green border border-edina-green/30'
-                    : 'bg-gray-50 text-gray-400'
+                    : 'bg-gray-100 text-gray-600'
                 }`}>
-                  {isInProgressMultiDay ? 'In Progress' : (is2026Event ? 'Upcoming' : (isPastEvent(event.date) ? 'No Result' : 'Upcoming'))}
+                  {isInProgressMultiDay
+                    ? 'In Progress'
+                    : !isEventOver(event)
+                    ? 'Upcoming'
+                    : (Array.isArray(event.individualQualifiers) && event.individualQualifiers.length > 0)
+                    ? 'Individual qualifier'
+                    : 'No team result'}
                 </span>
               )}
               {/* Match play: show Upcoming / In Progress when TBD */}
@@ -603,7 +654,7 @@ function Schedule() {
                     ? 'bg-edina-green/10 text-edina-green border border-edina-green/30'
                     : 'bg-gray-50 text-gray-400'
                 }`}>
-                  {isInProgressMultiDay ? 'In Progress' : (is2026Event ? 'Upcoming' : 'No Result')}
+                  {isInProgressMultiDay ? 'In Progress' : (is2026Event && !isEventOver(event) ? 'Upcoming' : 'No Result')}
                 </span>
               )}
             </div>
@@ -974,34 +1025,42 @@ function Schedule() {
 
   return (
     <div>
-      {/* Hero Banner with Action Photo */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/IMG_9149.webp"
-          alt="Tournament action"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 40%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2026 SEASON</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {yearFilter} SCHEDULE
-            </h1>
-          </div>
-        </div>
-      </div>
+      {!embedded && (
+        <>
+          <SEO title="Schedule" description={`Edina Boys Golf ${yearFilter} schedule — varsity and JV events, dates, courses, and results all season long.`} path="/schedule" />
+          <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+        </>
+      )}
 
-      <div className="page-container">
+      <div className={embedded ? '' : 'page-container'}>
         {/* Stats Summary */}
+        {!isNextSeason && (
         <div className="relative mb-8">
           {stats.is2026 ? (
-            <div className="max-w-xs mx-auto">
-              <div className="card p-4 text-center shadow-lg">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+              {/* Hidden on phones to keep the event list close to the top */}
+              <div className="card p-4 text-center shadow-lg hidden md:block">
                 <div className="text-2xl font-bold text-edina-green">{stats.total}</div>
                 <div className="text-sm text-gray-600">Total Events</div>
               </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-edina-gold-dark">{stats.varsityWins}</div>
+                <div className="text-sm text-gray-600">Varsity Wins</div>
+              </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-gray-700">{stats.varsityTopThree} <span className="text-base font-medium text-gray-500">of {stats.varsityFinished}</span></div>
+                <div className="text-sm text-gray-600">Varsity Top 3 Finishes</div>
+              </div>
+              <div className="card p-4 text-center shadow-lg">
+                <div className="text-2xl font-bold text-edina-gold-dark">{stats.jvWins}</div>
+                <div className="text-sm text-gray-600">JV Wins</div>
+              </div>
+              {stats.sectionFinish && (
+                <div className="card p-4 text-center shadow-lg">
+                  <div className="text-2xl font-bold text-gray-700">{stats.sectionFinish}</div>
+                  <div className="text-sm text-gray-600">Section 6AAA</div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -1024,34 +1083,12 @@ function Schedule() {
             </div>
           )}
         </div>
+        )}
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2 md:gap-4 mb-6">
-        {/* Year Filter */}
-        <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
-          <button
-            onClick={() => setYearFilter('2026')}
-            className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              yearFilter === '2026'
-                ? 'bg-white text-edina-green shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            2026 Season
-          </button>
-          <button
-            onClick={() => setYearFilter('2025')}
-            className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              yearFilter === '2025'
-                ? 'bg-white text-edina-green shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            2025 Season
-          </button>
-        </div>
-
+      {/* Filters. Older seasons live on the Past Seasons page (Reed, December 2026). */}
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-4 mb-6">
         {/* Level Filter */}
+        {!isNextSeason && (
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setLevelFilter('all')}
@@ -1084,12 +1121,35 @@ function Schedule() {
               JV
             </button>
           </div>
+        )}
 
+        {!embedded && !isNextSeason && lastSeason && (
+          <Link to="/past-seasons" className="text-sm font-semibold text-edina-green hover:underline">
+            Past seasons →
+          </Link>
+        )}
       </div>
 
       {/* Schedule List */}
       <div className="space-y-3">
-        {schedule.length === 0 ? (
+        {isNextSeason ? (
+          <div className="card p-8 md:p-10 text-center">
+            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              The {nextSeason} schedule posts here when it is released
+            </h2>
+            {seasonInfo(nextSeason).leagueStart && (
+              <p className="text-gray-600">The MSHSL golf season starts {seasonInfo(nextSeason).leagueStart}. Edina's tryout dates will follow.</p>
+            )}
+            {lastSeason && (
+              <Link
+                to={`/past-seasons/${lastSeason}`}
+                className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4"
+              >
+                See the {lastSeason} schedule and results →
+              </Link>
+            )}
+          </div>
+        ) : schedule.length === 0 ? (
           <div className="card p-8 text-center text-gray-500">
             No events found.
           </div>
@@ -1110,29 +1170,26 @@ function Schedule() {
       </div>
 
       {/* Legend */}
+      {!isNextSeason && (
       <div className="mt-8 p-4 bg-gray-50 rounded-lg">
         <div className="flex flex-wrap items-center gap-4 text-sm">
-          {yearFilter === '2026' ? (
-            <>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-green/10 text-edina-green border border-edina-green/30">Upcoming</span>
-                <span className="text-gray-500">Scheduled event</span>
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-gold/20 text-edina-gold-dark border border-edina-gold">1st</span>
-                <span className="text-gray-500">Win</span>
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-red-600 font-medium">283 (-5)</span>
-                <span className="text-gray-500">Under par</span>
-              </span>
-            </>
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-gold/20 text-edina-gold-dark border border-edina-gold">1st</span>
+            <span className="text-gray-500">Win</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="text-red-600 font-medium">283 (-5)</span>
+            <span className="text-gray-500">Under par</span>
+          </span>
+          {yearFilter === '2026' && schedule2026.some(e => e.status !== 'rained_out' && e.status !== 'cancelled' && !isEventOver(e)) && (
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-edina-green/10 text-edina-green border border-edina-green/30">Upcoming</span>
+              <span className="text-gray-500">Scheduled event</span>
+            </span>
           )}
         </div>
       </div>
+      )}
     </div>
     </div>
   )

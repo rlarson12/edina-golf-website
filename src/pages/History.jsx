@@ -1,6 +1,16 @@
 import SEO from '../components/SEO'
+import PageBanner from '../components/PageBanner'
 function History() {
   const championshipYears = [2023, 2022, 2019, 2014, 1987, 1978, 1977, 1973, 1970, 1954]
+
+  // Individual state champions. Same facts as the notes in the college table below.
+  const individualChampions = [
+    { player: 'Chris Perry', years: [1978, 1979, 1980] },
+    { player: 'Jack Wetzel', years: [2022] },
+    { player: 'Torger Ohe', years: [2024] },
+  ]
+  const firstTitle = Math.min(...championshipYears)
+  const latestTitle = Math.max(...championshipYears)
 
   const collegeGolfers = [
     { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Committed for Fall 2027' },
@@ -25,41 +35,12 @@ function History() {
   return (
     <div>
       <SEO title="History" description="Edina Boys Golf history — 10 Minnesota state championships, decades of excellence, and a legacy built at Braemar." path="/history" />
-      {/* Hero Section */}
-      <div className="relative h-32 md:h-40 overflow-hidden">
-        <img
-          src="/images/School.webp"
-          alt="Edina High School"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 50%' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>PROGRAM HISTORY</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              A Legacy of Excellence
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Program History" subtitle="A legacy of excellence" image="/images/School.webp" alt="Edina High School" position="center 50%" />
 
       <div className="page-container">
         {/* State Championships Section */}
         <div className="mb-16">
           <div className="text-center mb-10">
-            {/* MSHSL Logo */}
-            <div className="flex justify-center mb-6">
-              <img
-                src="/images/mshsl.webp"
-                alt="MSHSL"
-                className="h-24 md:h-32 object-contain"
-                onError={(e) => {
-                  e.target.style.display = 'none'
-                }}
-              />
-            </div>
-
             {/* Championship Header */}
             <div className="inline-block">
               <h2
@@ -70,6 +51,9 @@ function History() {
               </h2>
               <div className="w-32 h-1 bg-edina-gold mx-auto rounded-full"></div>
             </div>
+            <p className="text-gray-600 mt-5 max-w-2xl mx-auto">
+              Edina has won {championshipYears.length} state team titles, the first in {firstTitle} and the most recent in {latestTitle}.
+            </p>
           </div>
 
           {/* Championship Years */}
@@ -97,11 +81,11 @@ function History() {
           {/* Championship Stats */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-gold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10</div>
+              <div className="text-3xl font-bold text-edina-gold-dark" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10</div>
               <div className="text-sm text-gray-600 break-words">State Titles</div>
             </div>
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>70</div>
+              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{new Date().getFullYear() - 1954}</div>
               <div className="text-sm text-gray-600 break-words">Years of History</div>
             </div>
             <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
@@ -112,6 +96,32 @@ function History() {
               <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2</div>
               <div className="text-sm text-gray-600 break-words">Back-to-Back Titles</div>
             </div>
+          </div>
+        </div>
+
+        {/* Individual State Champions */}
+        <div className="mb-16">
+          <div className="mb-8">
+            <h2
+              className="text-2xl md:text-3xl font-bold text-gray-900"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              Individual State Champions
+            </h2>
+            <div className="w-24 h-1 bg-edina-gold mt-2 rounded-full"></div>
+            <p className="text-gray-600 mt-3">Hornets who won the state individual title</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {individualChampions.map((c) => (
+              <div key={c.player} className="card p-5">
+                <div className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{c.player}</div>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {c.years.map((y) => (
+                    <span key={y} className="inline-flex items-center px-3 py-1 rounded-md bg-edina-gold/20 text-gray-900 font-bold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{y}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -132,8 +142,10 @@ function History() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Torger%20state.webp"
-                alt="Torger Ohe at State"
+                src="/images/torger-ohe-minnesota.webp"
+                alt="Torger Ohe chipping for the University of Minnesota"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
@@ -143,8 +155,10 @@ function History() {
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Jimmy%20Abdo%20Am.webp"
-                alt="Jimmy Abdo"
+                src="/images/jimmy-abdo-tee-shot.webp"
+                alt="Jimmy Abdo watching a tee shot"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
@@ -154,8 +168,10 @@ function History() {
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Jack%20state.webp"
-                alt="Jack Wetzel at State"
+                src="/images/jack-wetzel-minnesota.webp"
+                alt="Jack Wetzel reading a putt for the University of Minnesota"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
@@ -235,7 +251,7 @@ function History() {
             </p>
             <a
               href="mailto:info@edinaboysgolf.com?subject=Edina%20Golf%20Alumni%20Update"
-              className="inline-flex items-center gap-2 bg-edina-green hover:bg-edina-green-dark text-white font-medium py-2 px-5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-edina-green-dark hover:bg-edina-forest text-white font-medium py-2 px-5 rounded-lg transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

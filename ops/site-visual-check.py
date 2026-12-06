@@ -3,17 +3,20 @@
 site-visual-check.py — Screenshot every public page at desktop + mobile widths.
 
 Captures the full page (or just the hero/banner area, configurable per route)
-for every page on edinaboysgolf.com. Saves to /tmp/.
+for every page on edinaboysgolf.com. Saves to /tmp/ unless --out is given.
 
 Routes covered:
-  /, /recaps/, /roster, /schedule, /coaches, /history, /photos,
-  /team-info, /support-team
+  /, /roster, /schedule, /stats, /coaches, /history, /photos, /support-team, /past-seasons
 
 Usage:
   python3 ops/site-visual-check.py                          # all routes, screenshots only
   python3 ops/site-visual-check.py --route /recaps/         # one route
   python3 ops/site-visual-check.py --hero-only              # just top-of-page hero crops
   python3 ops/site-visual-check.py --base http://localhost:5173
+
+The photo review (playbook section 12, Part 5) uses the first screen at four widths:
+  npm run build && npx vite preview --port 4173 &
+  python3 ops/site-visual-check.py --base http://localhost:4173 --photo-review --out /tmp/photo-review
 
 Exit codes: 0 success, 1 partial failure, 2 setup error
 """
@@ -36,14 +39,14 @@ DEFAULT_BASE = "https://edinaboysgolf.com"
 
 ROUTES = [
     ("/", "home"),
-    ("/recaps/", "recaps"),
     ("/roster", "roster"),
     ("/schedule", "schedule"),
+    ("/stats", "stats"),
     ("/coaches", "coaches"),
     ("/history", "history"),
     ("/photos", "photos"),
-    ("/team-info", "team-info"),
     ("/support-team", "support-team"),
+    ("/past-seasons", "past-seasons"),
 ]
 
 VIEWPORTS = [
@@ -51,8 +54,16 @@ VIEWPORTS = [
     ("mobile", {"width": 390, "height": 844}),
 ]
 
+# The four widths every new or changed photo is looked at before Reed sees it.
+PHOTO_REVIEW_VIEWPORTS = [
+    ("phone", {"width": 390, "height": 844}),
+    ("tablet", {"width": 820, "height": 1180}),
+    ("laptop", {"width": 1440, "height": 900}),
+    ("wide", {"width": 1920, "height": 1080}),
+]
 
-async def screenshot_route(page, base_url: str, route: str, label: str, viewport_name: str, hero_only: bool, out_dir: Path, ts: int):
+
+async def screenshot_route(page, base_url: str, route: str, label: str, viewport_name: str, hero_only: bool, out_dir: Path, ts: int, first_screen: bool = False):
     full_url = base_url.rstrip("/") + route
     out = out_dir / f"site-{label}-{viewport_name}-{ts}.png"
     try:
@@ -62,6 +73,10 @@ async def screenshot_route(page, base_url: str, route: str, label: str, viewport
         return None
 
     try:
+        if first_screen:
+            # What a visitor sees before scrolling, at this width.
+            await page.screenshot(path=str(out))
+            return out
         if hero_only:
             # Try common hero selectors. Different pages use different patterns.
             hero_selectors = [
@@ -98,6 +113,9 @@ async def main_async():
     ap.add_argument("--base", default=DEFAULT_BASE)
     ap.add_argument("--route", help="Just this route (e.g. /recaps/)")
     ap.add_argument("--hero-only", action="store_true")
+    ap.add_argument("--photo-review", action="store_true",
+                    help="First screen of each page at phone, tablet, laptop and wide widths")
+    ap.add_argument("--out", default="/tmp", help="Folder for the screenshots")
     args = ap.parse_args()
 
     routes = [(r, l) for (r, l) in ROUTES if not args.route or r == args.route]
@@ -105,7 +123,9 @@ async def main_async():
         print(f"No matching route. Available: {[r for (r, _) in ROUTES]}", file=sys.stderr)
         sys.exit(2)
 
-    out_dir = Path("/tmp")
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    viewports = PHOTO_REVIEW_VIEWPORTS if args.photo_review else VIEWPORTS
     ts = int(time.time())
     captured = []
 
@@ -114,11 +134,11 @@ async def main_async():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         try:
-            for vp_name, vp in VIEWPORTS:
+            for vp_name, vp in viewports:
                 ctx = await browser.new_context(viewport=vp)
                 page = await ctx.new_page()
                 for route, label in routes:
-                    out = await screenshot_route(page, args.base, route, label, vp_name, args.hero_only, out_dir, ts)
+                    out = await screenshot_route(page, args.base, route, label, vp_name, args.hero_only, out_dir, ts, first_screen=args.photo_review)
                     if out:
                         captured.append(out)
                         print(f"  ✅ {label} ({vp_name}): {out}")

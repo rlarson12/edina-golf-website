@@ -18,13 +18,14 @@ Part 1 is how the site runs. Part 2 is reference. Part 3 is history.
 
 1. **Reed Larson runs the website and its data. He is not the coach.** "Ask Reed" means him. Coaching decisions belong to the coaching staff.
 2. **Nothing reaches `main` without Reed's yes.** `main` auto-deploys to the live site. All work happens on a branch. Any permission in an older document to push, publish, or act without asking is void.
-3. **Reed approves every recap before it publishes.**
+3. **The weekly recaps are retired** (section 4.3). None is written or published unless Reed asks.
 4. **Recaps do not force a mention of every player.** See section 11.
 5. **This repo is public.** No credentials, tokens, chat IDs, or personal contact details go in. The secret scan runs before every commit and is part of the pre-deploy check.
 6. **Roster team assignments are locked.** A player's varsity or JV designation never changes without Reed's explicit confirmation, no matter which event he played in.
 7. **iWanamaker is the source of truth** for schedule, scores, tee times, and scorecards. Nothing is inferred or invented: not weather, not conditions, not postseason qualification.
 8. **One production deploy per event night.** See section 2.
 9. **Say what you checked.** Label claims VERIFIED (read it or ran it) or INFERRED. Never report something as done without checking the result.
+10. **Photos are reviewed on the page before Reed sees them.** Every new, replaced or re-cropped photo is looked at on the built site at phone, tablet, laptop and wide widths, and fixed until all four pass. See section 12, Part 5.
 
 Always ask Reed before:
 
@@ -49,13 +50,13 @@ What happened in 2026: 64 production deploys in under three weeks used 960 credi
 Rules:
 
 1. **One merge to `main` per event night**, covering every event played that day, varsity and JV together. Never one per event, never one per fix.
-2. **A recap ships with a score deploy** whenever the timing allows.
+2. **Photos and fixes ship with a score deploy** whenever the timing allows.
 3. **Corrections are batched.** If a deploy is wrong, find every problem before the next merge. In 2026 one bug was fixed in three separate deploys in one night.
 4. **Docs and ops changes never trigger a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown.
 5. **Never deploy with the Netlify CLI.** Deploys happen only through a merge to `main`.
 6. Review work on a deploy preview (free) before it merges.
 
-At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for recaps and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
+At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for fixes and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
 
 ## 3. Setup (once per machine)
 
@@ -124,15 +125,9 @@ Steps:
 7. **On his yes, merge to `main`.** One merge for the night.
 8. **Confirm the live site** shows the new data.
 
-### 4.3 Weekly recap, "The Hornet Fairway"
+### 4.3 Weekly recap, "The Hornet Fairway" (retired)
 
-- Draft when the week's last round is complete: Friday evening when there is no Saturday round, Saturday evening when there is one.
-- A week with no events gets a short bye-week edition (150 to 250 words) previewing the next week.
-- One weekly recap covers varsity and JV together. Standalone recaps are for the Lake Conference Championship, the Section tournament, and State.
-- The draft goes to Reed. He approves the text and the hero image. Nothing publishes before that.
-- The approved recap is added to `src/data/recaps.json` and ships with a deploy, ideally the same one as that night's scores.
-
-Writing rules are in section 11.
+Reed retired the weekly articles in December 2026. The Recaps page, the home page article block, and `src/data/recaps.json` were removed, and `/recaps` now redirects to the home page. Do not draft or publish a recap unless Reed asks for one. Section 11 is kept only as a record of the writing rules in case they come back.
 
 ## 5. Known gaps
 
@@ -872,6 +867,8 @@ When touching any sort-by-average code, preserve this tie-breaker. If a new sort
 
 ## 11. Recap writing: "The Hornet Fairway"
 
+Retired December 2026 (section 4.3). Kept for reference only.
+
 ### Reed's rules
 
 These override anything below them.
@@ -1054,9 +1051,9 @@ The hero is the visual anchor. Default to: a team-celebration shot if the team w
 5. Build, then capture how it renders: `.venv/bin/python ops/recap-hero-screenshot.py --local` (desktop and mobile).
 6. Confirm every subject is fully in frame on both before showing Reed.
 
-The pre-deploy check runs the image quality gate and blocks on failures. It covers recap heroes (3:1), the home hero (4:3), album photos (any orientation, with format and size enforced), and format (WebP or SVG only).
+The pre-deploy check runs the image quality gate and blocks on failures. It covers recap heroes (3:1), the home hero (about 5:3), album photos (any orientation, with format and size enforced), and format (WebP or SVG only).
 
-For a change that touches several pages, `.venv/bin/python ops/site-visual-check.py` screenshots every public page at desktop and mobile widths.
+For a change that touches several pages, `.venv/bin/python ops/site-visual-check.py` screenshots every public page at desktop and mobile widths. Every photo change also gets the visual review in section 12, Part 5.
 
 ### Self-check before sending the draft to Reed
 
@@ -1100,6 +1097,9 @@ Before a photo goes anywhere on the site, it needs to pass five checks.
 ---
 
 ### Part 2: How to deploy photos correctly
+
+**After adding or replacing any photo, run `.venv/bin/python ops/make-image-sizes.py`.**
+It writes smaller copies under `public/images/sized/` and updates `src/data/imageSizes.json`, which the pages read so phones load a 640 or 1200 pixel copy in place of the full file. Originals are never changed. A photo without a copy still works; it is just served at full size. If a page banner changes to a different photo, add that file to `BANNERS` in the script first. Commit the copies and the JSON file with the photo.
 
 **Match the container to the photo, not the other way around.**
 This is the single lesson that would have saved the most time. If a photo is 4:3 (1920×1440), the container should be 4:3 too. Decide the photo first, then size the container to its aspect ratio (or close). A hero container that's 1.8:1 to 2.2:1 works with most portrait-orientation team photos without heavy cropping.
@@ -1152,14 +1152,38 @@ When adding or replacing a photo on the site:
 
 ---
 
+### Part 5: Visual review before any photo reaches Reed (required)
+
+Added December 2026 at Reed's direction. Getting photos to sit right took a lot of work when the site was first built, and in December 2026 a new home photo went to him with the left fifth of the screen empty.
+
+No new, replaced or re-cropped photo goes onto a pull request, and none is shown to Reed as ready, until someone has looked at it as it displays on the built site. The image quality gate checks the file. This checks the page.
+
+1. Build and serve locally: `npm run build`, then `npx vite preview --port 4173`.
+2. Capture the first screen of every page the photo appears on at four widths (phone 390, tablet 820, laptop 1440, wide 1920):
+   `.venv/bin/python ops/site-visual-check.py --base http://localhost:4173 --photo-review --route <page> --out /tmp/photo-review`
+   For a gallery photo, also open its album and look at the square thumbnail and the full view.
+3. Open every screenshot. At each width, check:
+   - **Framing.** The subject fills the slot. No empty fifth at either side. Nothing important sits behind the header or the phone's bottom bar.
+   - **People.** No head is cut off, and nobody is cut through the body at a frame edge when a small crop change would avoid it.
+   - **Text.** No words on a face. The headline has sky, fairway or a solid panel behind it and is easy to read.
+   - **Sharpness.** Look at the laptop width at double pixel density. If it is soft, find a larger original. Do not ship a soft photo.
+   - **Thumbnails.** A square gallery thumbnail still holds the subject.
+   - **Spread.** Single-player photos are fine, but do not feature the same player in a bunch of them. Spread them across different kids.
+4. Fix by re-cropping the file or resizing the slot (Parts 2 and 3), then capture again. Repeat until all four widths pass.
+5. Send Reed a before and after picture, laptop and phone side by side, with the request for his yes. Say which widths were checked.
+
+A photo that cannot pass at all four widths does not ship. Say so and propose another photo.
+
+---
+
 ### Current hero photo assignments
 
 | Page | Photo | Notes |
 |------|-------|-------|
-| Home | `unnamed.webp` | Team in green hoodies, min-h 680px, position 50% 60% |
+| Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo `unnamed.webp` is still in the repo, unused. |
 | Roster | `Team1.webp` | Green polos, tall hero 40-50vh |
 | Recaps | `Web 9.webp` | Sunset/water, tall hero |
-| Coaches | existing | Player with Edina bag, tall hero |
+| Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches at Dacotah Ridge, May 2026 (Reed confirmed the men are coaches). Cropped so the caps sit just under the top edge; standard banner, position top |
 | Support Team | existing | White polos by water at sunset, tall hero |
 | Photos | existing | tall hero |
 | Schedule | condensed (~20vh) | utility page, no large image |
@@ -1176,6 +1200,8 @@ The 2026 season is baked into the data keys and the page code. As of November 20
 - Six seniors come off the roster for 2027: Peter Bennett, David Colby, Sander Ohe, Ty Pankratz, Macallen Smith, Hudson Strodl.
 
 The changeover is planned work, not a find-and-replace on event night. It gets its own checklist before the season.
+
+**Past seasons (Reed's decision, December 2026).** Schedule, Stats and Roster show the current season only. Every older season lives on one page, `/past-seasons`, behind a year picker (`src/pages/PastSeasons.jsx`). No season's data is deleted from `golfData.json`. The list of past years comes from `pastSeasons()` in `src/data/seasons.js`, so a season moves to that page on its own when `CURRENT_SEASON` changes. Do not add a season tab to a main page. Every schedule lists oldest to newest.
 
 
 ---

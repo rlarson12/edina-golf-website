@@ -57,10 +57,12 @@ IMAGE_PATTERNS = {
         "path_globs": [],  # matched via recaps.json, not glob
     },
     "home-hero": {
-        "ratio": 4 / 3, "ratio_tol": 0.10,
+        # Since December 2026 the Home photo is a wide scene (HERO_PHOTO in Home.jsx), cropped to
+        # about 5:3 (1.7:1). Phones show nearly all of it; laptops show a 3:1 band across the middle.
+        "ratio": 1.7, "ratio_tol": 0.12,
         "min_width": 1600, "max_kb": 400, "min_sharpness": 60,
-        "description": "Home page background hero (Home.jsx, aspect 4:3 source)",
-        "path_globs": ["images/unnamed.webp"],
+        "description": "Home page hero photo (Home.jsx HERO_PHOTO, about 5:3 source)",
+        "path_globs": ["images/home-hero-*.webp"],
     },
     "page-hero": {
         "ratio": 16 / 9, "ratio_tol": 0.20,
@@ -280,6 +282,9 @@ def main():
         for img_path in sorted(public.rglob("*.webp")):
             rel = str(img_path.relative_to(public))
             if str(img_path) in seen:
+                continue
+            # Generated smaller copies (ops/make-image-sizes.py) follow their originals.
+            if rel.startswith("images/sized/"):
                 continue
             pat = match_pattern_for_path(rel)
             if pat is None:

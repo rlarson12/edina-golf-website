@@ -56,7 +56,7 @@ function Scorecard({ par, scores, courseName, playerName, round }) {
     <div className="hidden md:block overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="bg-edina-green text-white">
+          <tr className="bg-edina-green-dark text-white">
             <th className="px-2 py-1.5 text-left font-semibold w-14">HOLE</th>
             {[...Array(9)].map((_, i) => (
               <th key={i} className="px-1 py-1.5 text-center font-semibold">{i + 1}</th>
@@ -102,7 +102,7 @@ function Scorecard({ par, scores, courseName, playerName, round }) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-edina-green text-white">
+            <tr className="bg-edina-green-dark text-white">
               <th className="px-2 py-1.5 text-left font-semibold w-14">HOLE</th>
               {[...Array(9)].map((_, i) => (
                 <th key={i} className="px-1 py-1.5 text-center font-semibold">{i + 1}</th>
@@ -130,7 +130,7 @@ function Scorecard({ par, scores, courseName, playerName, round }) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-edina-green text-white">
+            <tr className="bg-edina-green-dark text-white">
               <th className="px-2 py-1.5 text-left font-semibold w-14">HOLE</th>
               {[...Array(9)].map((_, i) => (
                 <th key={i} className="px-1 py-1.5 text-center font-semibold">{i + 10}</th>
