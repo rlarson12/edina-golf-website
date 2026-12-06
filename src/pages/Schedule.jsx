@@ -5,6 +5,7 @@ import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PhotoBand from '../components/PhotoBand'
 
 // ── Add to Calendar component ──
 function AddToCalendar({ event }) {
@@ -1028,7 +1029,7 @@ function Schedule({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Schedule" description={`Edina Boys Golf ${yearFilter} schedule — varsity and JV events, dates, courses, and results all season long.`} path="/schedule" />
-          <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+          <PageBanner title={`${yearFilter} Schedule`} subtitle="Varsity and JV events, tee times and results" />
         </>
       )}
 
@@ -1133,22 +1134,22 @@ function Schedule({ season, embedded = false }) {
       {/* Schedule List */}
       <div className="space-y-3">
         {isNextSeason ? (
-          <div className="card p-8 md:p-10 text-center">
-            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+          <PhotoBand firstScreen src="/images/2026/may-par3-over-water.webp" alt="An Edina player hitting a tee shot over a pond while three teammates watch, May 2026" split="48%" position="60% 76%" phonePosition="62% 78%">
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               The {nextSeason} schedule posts here when it is released
             </h2>
             {seasonInfo(nextSeason).leagueStart && (
-              <p className="text-gray-600">The MSHSL golf season starts {seasonInfo(nextSeason).leagueStart}. Edina's tryout dates will follow.</p>
+              <p className="text-green-100 mt-2">The MSHSL golf season starts {seasonInfo(nextSeason).leagueStart}. Edina's tryout dates will follow.</p>
             )}
             {lastSeason && (
               <Link
                 to={`/past-seasons/${lastSeason}`}
-                className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4"
+                className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-green-100 mt-3"
               >
                 See the {lastSeason} schedule and results →
               </Link>
             )}
-          </div>
+          </PhotoBand>
         ) : schedule.length === 0 ? (
           <div className="card p-8 text-center text-gray-500">
             No events found.

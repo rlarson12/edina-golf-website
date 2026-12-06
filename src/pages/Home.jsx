@@ -4,6 +4,7 @@ import golfData from '../data/golfData.json'
 import { defaultSeason, seasonData, seasonInfo } from '../data/seasons'
 import SEO from '../components/SEO'
 import { responsive } from '../lib/responsiveImage'
+import { championshipYears } from '../data/titles'
 
 // 2026 Varsity Schedule (for Up Next feature - varsity events only)
 const schedule2026 = [
@@ -39,7 +40,21 @@ const HERO_PHOTO = {
 }
 
 // How wide the four photo squares are shown: four across on a computer, two on a phone.
-const COLLAGE_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw'
+// The photo behind the state titles band near the bottom of the page: a wide scene
+// with one player small in the frame, so the words have open grass to sit on.
+// Off-course photos for the "More Than A Team" section. All three are close to 4:3.
+const OFF_COURSE_PHOTOS = [
+  { src: '/images/2026/team-dinner-2026-05-25.webp', alt: 'The team at dinner on a patio, May 2026', width: 1221, height: 919 },
+  { src: '/images/OffCourse3.webp', alt: 'Six players on a dock at sunset', width: 1024, height: 768 },
+  { src: '/images/OffCourse2.webp', alt: 'Players in sombreros around a restaurant table', width: 953, height: 715 },
+]
+
+const TITLES_PHOTO = {
+  src: '/images/2026/may-green-fountain-scenic.webp',
+  alt: 'An Edina player crouched on a green, reading a putt beside a pond',
+  width: 1220,
+  height: 635,
+}
 
 const isActiveEvent = (e) => e.status !== 'rained_out' && e.status !== 'cancelled'
 
@@ -546,25 +561,62 @@ function Home() {
         )}
       </section>
 
-      {/* Team Culture Collage */}
-      <section className="py-12 md:py-16 bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-8" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-            More Than A Team
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img {...responsive('/images/Web%206.webp', COLLAGE_SIZES)} alt="Team dinner" loading="lazy" decoding="async" className="w-full h-full img-cover" />
-            </div>
-            <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img {...responsive('/images/Web%209.webp', COLLAGE_SIZES)} alt="Sunset" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-            <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img {...responsive('/images/IMG_6742.webp', COLLAGE_SIZES)} alt="Team by water" loading="lazy" decoding="async" className="w-full h-full img-cover" />
-            </div>
-            <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img {...responsive('/images/Web%2010.webp', COLLAGE_SIZES)} alt="Medal winners" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
+      {/* More Than A Team: off-course photos, shown whole. Reed, December 2026: these add
+          depth and show the team as a family, so they stay on Home. The first one is the
+          most recent. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 md:pb-14">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>More Than A Team</h2>
+        <div className="w-16 h-1 bg-edina-green mt-2 mb-6 rounded-full"></div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {OFF_COURSE_PHOTOS.map((photo, i) => (
+            <img
+              key={photo.src}
+              {...responsive(photo.src, i === 0 ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 33vw, 50vw')}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-auto rounded-lg aspect-[4/3] object-cover ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* State titles band: one wide photo, shown inside the page width so it stays sharp,
+          with the title years set in the open grass at the bottom. Added with the
+          December 2026 redesign. The years come from src/data/titles.js, the same list
+          the History page uses. */}
+      <section className="bg-edina-forest">
+        <div className="titles-band relative isolate overflow-hidden max-w-7xl mx-auto min-h-[420px] md:min-h-[500px] flex flex-col justify-end">
+          <img
+            {...responsive(TITLES_PHOTO.src, '(min-width: 1280px) 1280px, 100vw')}
+            alt={TITLES_PHOTO.alt}
+            width={TITLES_PHOTO.width}
+            height={TITLES_PHOTO.height}
+            loading="lazy"
+            decoding="async"
+            className="titles-band-photo absolute inset-0 -z-10 w-full h-full object-cover"
+          />
+          <div className="titles-band-tone absolute inset-0 -z-10"></div>
+          <div className="px-4 sm:px-6 lg:px-8 pb-6 md:pb-9">
+            <h2 className="text-4xl md:text-6xl font-bold uppercase text-white leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              {championshipYears.length} state team titles
+            </h2>
+            <ul className="mt-3 md:mt-4 flex flex-wrap gap-2 md:gap-2.5" aria-label="Title years">
+              {championshipYears.map(year => (
+                <li
+                  key={year}
+                  className="titles-band-year px-2 md:px-3 py-0.5 rounded text-lg md:text-2xl font-semibold"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                >
+                  {year}
+                </li>
+              ))}
+            </ul>
+            <Link to="/history" className="inline-block mt-4 text-sm md:text-base text-white font-medium underline underline-offset-4 hover:text-green-100">
+              See the program history
+            </Link>
           </div>
         </div>
       </section>

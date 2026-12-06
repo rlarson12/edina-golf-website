@@ -4,6 +4,7 @@ import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import golfData from '../data/golfData.json'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PhotoBand from '../components/PhotoBand'
 
 // Abbreviate event headers for matrix column display
 const abbreviateEvent = (header) => {
@@ -375,7 +376,7 @@ function Stats({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Stats" description={`${year} Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.`} path="/stats" />
-          <PageBanner compact title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+          <PageBanner title="Stats & Leaderboard" subtitle="Scoring averages, every round and team results" />
         </>
       )}
 
@@ -457,16 +458,11 @@ function Stats({ season, embedded = false }) {
 
         {/* ── PRE-SEASON STATE ── */}
         {!hasSeason2026Results && !showArchive ? (
-          <div className="card p-10 text-center">
-            <div className="mb-4">
-              <svg className="w-16 h-16 mx-auto text-edina-green/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+          <PhotoBand firstScreen src="/images/banner-putt-read-dacotah-ridge-2026.webp" alt="An Edina player crouched behind his ball, reading a putt at Dacotah Ridge, May 2026" split="50%" position="45% 40%" phonePosition="45% 40%">
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               {year} stats start with the first event
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-green-100 mt-2 mb-5">
               {seasonInfo(year).leagueStart
                 ? `The MSHSL golf season starts ${seasonInfo(year).leagueStart}. Scoring averages and results post here after each event.`
                 : 'Scoring averages and results post here after each event.'}
@@ -474,7 +470,7 @@ function Stats({ season, embedded = false }) {
             {lastSeason && (
               <Link
                 to={`/past-seasons/${lastSeason}?view=stats`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green-dark text-white font-medium rounded-lg hover:bg-edina-forest transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2 bg-white text-edina-forest font-semibold rounded-lg hover:bg-green-50 transition-colors"
               >
                 See {lastSeason} stats
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -482,7 +478,7 @@ function Stats({ season, embedded = false }) {
                 </svg>
               </Link>
             )}
-          </div>
+          </PhotoBand>
         ) : (
           <>
             {/* ── LEADERBOARD (3B) ── */}

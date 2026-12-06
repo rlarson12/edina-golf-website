@@ -2,11 +2,9 @@ import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { defaultSeason, seasonData, pastSeasons, FIRST_ROSTER_SEASON, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
-import { responsive } from '../lib/responsiveImage'
 import PageBanner from '../components/PageBanner'
+import PhotoBand from '../components/PhotoBand'
 
-// The three photos near the bottom are shown three across at every screen size.
-const STRIP_SIZES = '(min-width: 1280px) 400px, 33vw'
 
 // The Roster page shows one season: the current one (src/data/seasons.js).
 // The Past Seasons page renders this same component for an older season, with
@@ -21,7 +19,7 @@ function Roster({ season: seasonProp, embedded = false }) {
   const sd = useMemo(() => seasonData(season), [season])
   const players = sd.players
 
-  // No roster posted for this season yet: show named captains and placeholders.
+  // No roster posted for this season yet: show named captains and a note.
   const isPreSeason = players.length === 0
   const preSeasonCaptains = useMemo(() => (isPreSeason ? namedCaptains(season) : []), [isPreSeason, season])
 
@@ -76,17 +74,6 @@ function Roster({ season: seasonProp, embedded = false }) {
     })
     return map
   }, [eventInfoMap, allEventHeaders])
-
-  // Placeholder cards for pre-season. No varsity or JV labels: team sizes are not known yet.
-  const placeholderPlayers = useMemo(() => {
-    const cards = []
-    for (let i = 0; i < 12; i++) {
-      cards.push({ id: `open-${i}` })
-    }
-    return cards
-  }, [])
-
-  const filteredPlaceholders = placeholderPlayers
 
   const filteredPlayers = useMemo(() => {
     if (filter === 'all') return players
@@ -493,6 +480,13 @@ function Roster({ season: seasonProp, embedded = false }) {
     )
   }
 
+  // The page photo is layered into a band that carries the page's own words (see
+  // PhotoBand). Past Seasons embeds this page and shows the plain cards instead.
+  const ROSTER_PHOTO = {
+    src: '/images/banner-walking-water-dacotah-ridge-2026.webp',
+    alt: 'An Edina player carrying his bag past the water at Dacotah Ridge, May 2026',
+  }
+
   return (
     <div>
       {!embedded && (
@@ -508,9 +502,6 @@ function Roster({ season: seasonProp, embedded = false }) {
       <PageBanner
         title={`${season} Roster`}
         subtitle={isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
-        image="/images/Team1.webp"
-        alt="Edina Boys Golf Team"
-        position="center 27%"
       />
       </>
       )}
@@ -537,7 +528,7 @@ function Roster({ season: seasonProp, embedded = false }) {
           ))}
         </div>
 
-        {/* ── PRE-SEASON: named captains, a note, and placeholder cards ── */}
+        {/* ── PRE-SEASON: named captains and a note. No placeholder cards. ── */}
         {isPreSeason ? (
           <>
           {preSeasonCaptains.length > 0 && (
@@ -553,42 +544,15 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
-          <div className="card p-5 mb-6 border-l-4 border-edina-green">
-            <h2 className="font-semibold text-gray-900">The {season} roster is set after tryouts</h2>
-            <p className="text-sm text-gray-600 mt-1">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
+          <PhotoBand firstScreen {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>The {season} roster is set after tryouts</h2>
+            <p className="text-green-100 mt-2">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
             {lastRosterSeason && (
-              <Link to={`/past-seasons/${lastRosterSeason}?view=roster`} className="inline-flex items-center gap-1 text-sm font-semibold text-edina-green hover:underline mt-2">
+              <Link to={`/past-seasons/${lastRosterSeason}?view=roster`} className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-green-100 mt-3">
                 See the {lastRosterSeason} roster →
               </Link>
             )}
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPlaceholders.map((placeholder) => (
-              <div
-                key={placeholder.id}
-                className="card-static p-5 text-left w-full"
-              >
-                <div className="flex items-start gap-4">
-                  {/* Placeholder Avatar */}
-                  <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-gray-200 to-gray-100 rounded-full flex items-center justify-center border-2 border-gray-200">
-                    <svg className="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-grow min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold text-gray-600">TBD</h3>
-                    </div>
-                    <div className="text-sm text-gray-500 mt-1">
-                      Named after tryouts
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          </PhotoBand>
           </>
         ) : (
           /* ── LIVE ROSTER GRID ── */
@@ -679,7 +643,7 @@ function Roster({ season: seasonProp, embedded = false }) {
         )}
 
         {/* Class Breakdown — built from the roster itself, hidden in pre-season */}
-        {!isPreSeason && (
+        {!isPreSeason && embedded && (
           <div className="mt-8 card p-6">
             <h3 className="font-semibold text-gray-900 mb-4">Class Breakdown</h3>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5">
@@ -693,23 +657,20 @@ function Roster({ season: seasonProp, embedded = false }) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* Action Photos Strip */}
-      <div className="bg-edina-green py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-3 gap-4">
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_9149.webp', STRIP_SIZES)} alt="Action shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_9152.webp', STRIP_SIZES)} alt="Bunker shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_8248.webp', STRIP_SIZES)} alt="On course" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-          </div>
-        </div>
+        {!isPreSeason && !embedded && (
+          <PhotoBand {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mt-8">
+            <h3 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Class Breakdown</h3>
+            <dl className="mt-4 grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5">
+              {classBreakdown.map(c => (
+                <div key={c.gradYear}>
+                  <dd className="text-3xl font-bold leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{c.count}</dd>
+                  <dt className="text-sm text-white mt-1">{c.label}</dt>
+                  <div className="text-xs text-green-100">Class of {c.gradYear}</div>
+                </div>
+              ))}
+            </dl>
+          </PhotoBand>
+        )}
       </div>
 
       {/* Player Stats Modal — only in live mode */}

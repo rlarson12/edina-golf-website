@@ -77,15 +77,10 @@
     ],
     "w": 1200
   },
-  "/images/2026/may-lining-up-putt.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1280
-  },
   "/images/2026/may-par3-over-water.webp": {
     "sizes": [
-      640
+      640,
+      1200
     ],
     "w": 1250
   },
@@ -229,8 +224,7 @@
   },
   "/images/Action12.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1560
   },
@@ -282,61 +276,17 @@
     ],
     "w": 1200
   },
-  "/images/IMG_6742.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1920
-  },
-  "/images/IMG_8248.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1170
-  },
-  "/images/IMG_9149.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1560
-  },
-  "/images/IMG_9152.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1200
-  },
-  "/images/OffCourse2.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1125
-  },
   "/images/OffCourse3.webp": {
     "sizes": [
       640
     ],
     "w": 1024
   },
-  "/images/School.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1184
-  },
   "/images/Team1.webp": {
     "sizes": [
-      640,
-      1200
-    ],
-    "w": 1920
-  },
-  "/images/Team10.webp": {
-    "sizes": [
       640
     ],
-    "w": 1600
+    "w": 1920
   },
   "/images/Team11.webp": {
     "sizes": [
@@ -352,19 +302,11 @@
   },
   "/images/Team3.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1920
   },
   "/images/Team4.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1920
-  },
-  "/images/Team5.webp": {
     "sizes": [
       640
     ],
@@ -387,30 +329,6 @@
       640
     ],
     "w": 1600
-  },
-  "/images/Team9.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1600
-  },
-  "/images/Web 10.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1200
-  },
-  "/images/Web 6.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1125
-  },
-  "/images/Web 9.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1024
   },
   "/images/action/charlie-nielsen-chaska-action.webp": {
     "sizes": [
@@ -448,12 +366,32 @@
     ],
     "w": 1800
   },
-  "/images/coaches-banner-dacotah-ridge-2026.webp": {
+  "/images/banner-putt-read-dacotah-ridge-2026.webp": {
     "sizes": [
       640,
       1200
     ],
     "w": 1920
+  },
+  "/images/banner-studying-hole-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/banner-walking-water-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/edina-high-school-wide.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1184
   },
   "/images/home-hero-dacotah-ridge-2026.webp": {
     "sizes": [
@@ -461,5 +399,11 @@
       1200
     ],
     "w": 1920
+  },
+  "/images/sander-ohe-bethel.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1020
   }
 }
