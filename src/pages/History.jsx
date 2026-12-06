@@ -52,7 +52,7 @@ function History() {
               <div className="w-32 h-1 bg-edina-gold mx-auto rounded-full"></div>
             </div>
             <p className="text-gray-600 mt-5 max-w-2xl mx-auto">
-              Edina has won {championshipYears.length} state team titles, from {firstTitle} to {latestTitle}. The next one is number {championshipYears.length + 1}, which is what &ldquo;Chasing {championshipYears.length + 1}&rdquo; means.
+              Edina has won {championshipYears.length} state team titles, the first in {firstTitle} and the most recent in {latestTitle}.
             </p>
           </div>
 

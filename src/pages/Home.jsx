@@ -243,12 +243,14 @@ function Home() {
         {/* NOTE: Hero is aspect-ratio sensitive — source photo is 4:3. Min-height set to ~680px on desktop so background-position is not load-bearing. Do not reduce hero height or the crop will break. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 md:pt-20 md:pb-24 lg:min-h-[680px] flex flex-col justify-start">
           <div className="text-center">
-            {/* Subtitle above the statement — setup-and-payoff structure */}
+            {/* Credential line above the headline. The headline is the season's motto when the
+                coach and captains have set one (src/data/seasons.js), and the program name until then.
+                "Chasing 11." was retired by Reed in December 2026. */}
             <p className="text-base md:text-xl text-white mb-3 max-w-2xl mx-auto font-medium tracking-wide" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
               10× Minnesota State Champions • Est. 1954
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 6px rgba(0,0,0,0.7)' }}>
-              Chasing 11.
+              {info.motto || 'Edina Boys Golf'}
             </h1>
             {whatsNext && (
               <Link

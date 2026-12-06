@@ -9,6 +9,9 @@ export const CURRENT_SEASON = 2026
 export const FIRST_SEASON = 2025
 
 // Facts about a season that are known before its roster and schedule exist.
+// `motto` is optional: add one (for example motto: 'Our motto.') when the coach and
+// captains choose it, and the home page headline shows it. With none set, the
+// headline reads "Edina Boys Golf".
 export const SEASON_INFO = {
   2027: {
     captains: ['Chase Larson', 'Charlie Nielsen'],
