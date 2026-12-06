@@ -119,7 +119,7 @@ function SupportTeam() {
   return (
     <div>
       <SEO title="Support Team" description="The families and volunteers behind Edina Boys Golf — captains' parents and program supporters." path="/support-team" />
-      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" image="/images/Team4.webp" alt="Team photo" position="center 45%" />
+      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" image="/images/Team4.webp" alt="Team photo" position="center 56%" />
 
       <div className="page-container">
         {/* Captains Parents */}
