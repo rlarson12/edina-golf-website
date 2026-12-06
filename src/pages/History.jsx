@@ -106,6 +106,8 @@ function History() {
               <img
                 src="/images/Torger%20state.webp"
                 alt="Torger Ohe at State"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
@@ -117,6 +119,8 @@ function History() {
               <img
                 src="/images/Jimmy%20Abdo%20Am.webp"
                 alt="Jimmy Abdo"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
@@ -128,6 +132,8 @@ function History() {
               <img
                 src="/images/Jack%20state.webp"
                 alt="Jack Wetzel at State"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">

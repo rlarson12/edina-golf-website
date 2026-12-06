@@ -36,6 +36,8 @@ function SupportTeam() {
             <img
               src={member.photo}
               alt={member.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top"
               onError={(e) => {
                 e.target.style.display = 'none'

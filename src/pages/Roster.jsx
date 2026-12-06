@@ -1,7 +1,11 @@
 import { useState, useMemo } from 'react'
 import { defaultSeason, seasonData, rosterSeasons, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
+import { responsive } from '../lib/responsiveImage'
 import PageBanner from '../components/PageBanner'
+
+// The three photos near the bottom are shown three across at every screen size.
+const STRIP_SIZES = '(min-width: 1280px) 400px, 33vw'
 
 function Roster() {
   const [filter, setFilter] = useState('all')
@@ -450,7 +454,7 @@ function Roster() {
       <div className="flex items-start gap-4">
             <div className="flex-shrink-0 w-16 h-16 rounded-full overflow-hidden ring-2 ring-edina-gold ring-offset-2 ring-offset-edina-forest">
               {player.photo ? (
-                <img src={player.photo} alt={player.name} className="w-full h-full object-cover" style={{ objectPosition: player.photoPosition || 'center top' }} />
+                <img src={player.photo} alt={player.name} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ objectPosition: player.photoPosition || 'center top' }} />
               ) : (
                 <div className="w-full h-full bg-edina-green/30 flex items-center justify-center">
                   <span className="text-2xl font-bold text-white">{player.name.split(' ').map(n => n[0]).join('')}</span>
@@ -628,6 +632,8 @@ function Roster() {
                         <img
                           src={player.photo}
                           alt={player.name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                           style={{ objectPosition: player.photoPosition || 'center top' }}
                         />
@@ -697,13 +703,13 @@ function Roster() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-3 gap-4">
             <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img src="/images/IMG_9149.webp" alt="Action shot" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/IMG_9149.webp', STRIP_SIZES)} alt="Action shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
             <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img src="/images/IMG_9152.webp" alt="Bunker shot" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/IMG_9152.webp', STRIP_SIZES)} alt="Bunker shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
             <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img src="/images/IMG_8248.webp" alt="On course" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/IMG_8248.webp', STRIP_SIZES)} alt="On course" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
           </div>
         </div>

@@ -21,6 +21,7 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 - `bash ops/setup.sh`: one-time setup (Python environment, git hooks, npm install)
 - `.venv/bin/python ops/<script>.py`: run an ops script
 - `.venv/bin/python ops/score-check.py --date YYYY-MM-DD`: are scores posted, and are they already on the site
+- `.venv/bin/python ops/make-image-sizes.py`: after adding photos, make the smaller copies phones load
 - `npm run check`: build, then run the full pre-deploy check
 - `npm run dev`: local dev server
 

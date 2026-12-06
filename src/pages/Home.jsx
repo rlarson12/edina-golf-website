@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import golfData from '../data/golfData.json'
 import { defaultSeason, seasonData, seasonInfo } from '../data/seasons'
 import SEO from '../components/SEO'
+import { responsive } from '../lib/responsiveImage'
 
 // 2026 Varsity Schedule (for Up Next feature - varsity events only)
 const schedule2026 = [
@@ -22,6 +23,9 @@ const schedule2026 = [
   { id: '2026-11', date: '2026-05-27', endDate: '2026-05-28', dateFormatted: 'May 27-28', event: 'MSHSL Boys 6AAA Section Tournament', course: 'Meadows at Mystic Lake', isMultiDay: true, status: 'completed' },
   { id: '2026-12', date: '2026-06-09', dateFormatted: 'Jun 9-10',  event: 'MSHSL Boys AAA State Tournament',    course: 'Bunker Hills', isMultiDay: true, note: 'Peter Bennett qualified as an individual (T4 at Sections, -2)' },
 ]
+
+// How wide the four photo squares are shown: four across on a computer, two on a phone.
+const COLLAGE_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw'
 
 const isActiveEvent = (e) => e.status !== 'rained_out' && e.status !== 'cancelled'
 
@@ -227,10 +231,13 @@ function Home() {
       {/* Hero Section */}
       <section className="relative bg-edina-forest">
         {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover"
-          style={{ backgroundImage: "url('/images/unnamed.webp')", backgroundPosition: 'center 60%' }}
-        ></div>
+        <img
+          {...responsive('/images/unnamed.webp', '100vw')}
+          alt=""
+          fetchpriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: 'center 60%' }}
+        />
         {/* Dark gradient — stronger for text legibility on mobile */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
         {/* NOTE: Hero is aspect-ratio sensitive — source photo is 4:3. Min-height set to ~680px on desktop so background-position is not load-bearing. Do not reduce hero height or the crop will break. */}
@@ -541,16 +548,16 @@ function Home() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%206.webp" alt="Team dinner" className="w-full h-full img-cover" />
+              <img {...responsive('/images/Web%206.webp', COLLAGE_SIZES)} alt="Team dinner" loading="lazy" decoding="async" className="w-full h-full img-cover" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%209.webp" alt="Sunset" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/Web%209.webp', COLLAGE_SIZES)} alt="Sunset" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/IMG_6742.webp" alt="Team by water" className="w-full h-full img-cover" />
+              <img {...responsive('/images/IMG_6742.webp', COLLAGE_SIZES)} alt="Team by water" loading="lazy" decoding="async" className="w-full h-full img-cover" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%2010.webp" alt="Medal winners" className="w-full h-full img-cover-top" />
+              <img {...responsive('/images/Web%2010.webp', COLLAGE_SIZES)} alt="Medal winners" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
             </div>
           </div>
         </div>

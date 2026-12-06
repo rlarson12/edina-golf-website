@@ -1097,6 +1097,9 @@ Before a photo goes anywhere on the site, it needs to pass five checks.
 
 ### Part 2: How to deploy photos correctly
 
+**After adding or replacing any photo, run `.venv/bin/python ops/make-image-sizes.py`.**
+It writes smaller copies under `public/images/sized/` and updates `src/data/imageSizes.json`, which the pages read so phones load a 640 or 1200 pixel copy in place of the full file. Originals are never changed. A photo without a copy still works; it is just served at full size. If a page banner changes to a different photo, add that file to `BANNERS` in the script first. Commit the copies and the JSON file with the photo.
+
 **Match the container to the photo, not the other way around.**
 This is the single lesson that would have saved the most time. If a photo is 4:3 (1920×1440), the container should be 4:3 too. Decide the photo first, then size the container to its aspect ratio (or close). A hero container that's 1.8:1 to 2.2:1 works with most portrait-orientation team photos without heavy cropping.
 

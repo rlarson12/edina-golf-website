@@ -1,12 +1,15 @@
 // One banner for every inner page: same height, same title style, one photo per page.
 // Reed approved building this in December 2026 after the site evaluation found
 // four banner heights and two title styles across the pages.
+import { responsive } from '../lib/responsiveImage'
+
 export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%' }) {
   return (
     <div className="relative h-40 md:h-60 overflow-hidden bg-edina-forest">
       <img
-        src={image}
+        {...responsive(image, '100vw')}
         alt={alt}
+        fetchpriority="high"
         className="absolute inset-0 w-full h-full object-cover"
         style={{ objectPosition: position }}
       />

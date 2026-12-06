@@ -68,6 +68,8 @@ function Coaches() {
               <img
                 src={coach.photo}
                 alt={coach.name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   e.target.style.display = 'none'

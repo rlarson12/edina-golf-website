@@ -1,6 +1,12 @@
 import { useState } from 'react'
 import SEO from '../components/SEO'
+import { responsive } from '../lib/responsiveImage'
 import PageBanner from '../components/PageBanner'
+
+// How wide photos are shown. Album covers fill a phone screen, but the 640 px copy
+// is sharp enough there (about 1.6 photo pixels per screen point), so phones are told 50vw.
+const COVER_SIZES = '(min-width: 1024px) 400px, 50vw'
+const THUMB_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw'
 
 function Photos() {
   const [selectedAlbum, setSelectedAlbum] = useState(null)
@@ -170,8 +176,10 @@ function Photos() {
           {album.cover ? (
             <>
               <img
-                src={album.cover}
+                {...responsive(album.cover, COVER_SIZES)}
                 alt={album.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full img-cover group-hover:scale-105 transition-transform duration-300"
                 onError={(e) => { e.target.style.display = 'none' }}
               />
@@ -284,8 +292,10 @@ function Photos() {
                   className="aspect-square bg-gray-100 rounded-lg overflow-hidden relative group"
                 >
                   <img
-                    src={photo.src}
+                    {...responsive(photo.src, THUMB_SIZES)}
                     alt={photo.caption}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full img-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
                       e.target.src = ''

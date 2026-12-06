@@ -281,6 +281,9 @@ def main():
             rel = str(img_path.relative_to(public))
             if str(img_path) in seen:
                 continue
+            # Generated smaller copies (ops/make-image-sizes.py) follow their originals.
+            if rel.startswith("images/sized/"):
+                continue
             pat = match_pattern_for_path(rel)
             if pat is None:
                 continue
