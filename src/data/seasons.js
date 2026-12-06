@@ -12,7 +12,13 @@ export const FIRST_SEASON = 2025
 export const SEASON_INFO = {
   2027: {
     captains: ['Chase Larson', 'Charlie Nielsen'],
+    // MSHSL 2026-27 activity calendar: first day of the boys golf season.
+    opens: 'March 22',
   },
+}
+
+export function seasonInfo(year) {
+  return SEASON_INFO[Number(year)] || {}
 }
 
 const LIST_KEYS = ['players', 'events', 'jvEvents', 'schedule', 'jvSchedule', 'seasonResults', 'playerStats', 'rankings', 'scorecards']

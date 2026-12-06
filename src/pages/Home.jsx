@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import golfData from '../data/golfData.json'
+import { defaultSeason, seasonData, seasonInfo } from '../data/seasons'
 import SEO from '../components/SEO'
 
 // 2026 Varsity Schedule (for Up Next feature - varsity events only)
@@ -148,8 +149,11 @@ function Home() {
     return calculateLeaderboard(golfData.playerStats2026 || [], 'jv')
   }, [])
 
-  // Transition logic: show pre-season layout until 2026 results exist
-  const hasSeason2026Results = (golfData.seasonResults2026 || []).length > 0
+  // Transition logic: show the pre-season layout until the season has results.
+  // The season is 2026 on the live site; a preview can ask for the next one.
+  const season = defaultSeason()
+  const info = seasonInfo(season)
+  const hasSeason2026Results = seasonData(season).seasonResults.length > 0
 
   // Next 4 upcoming varsity events (exclude JV/dev events, rained-out, cancelled)
   const upcomingVarsity = useMemo(() => {
@@ -462,11 +466,21 @@ function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Season Kicks Off Apr 20</h3>
-            <p className="text-gray-600">Results and leaderboards update automatically after each event. Check back after the Lake Conference Tournament #1 at Chaska Town Course.</p>
-            <a href="/schedule" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4">
-              View Full Schedule →
-            </a>
+            <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              {info.opens ? `${season} Season Opens ${info.opens}` : `${season} Season`}
+            </h3>
+            {info.captains?.length > 0 && (
+              <p className="text-gray-900 font-medium mb-2">Captains: {info.captains.join(' and ')}</p>
+            )}
+            <p className="text-gray-600 max-w-xl mx-auto">The roster posts after tryouts and the schedule posts when it is released. Results and leaderboards return with the first event.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4">
+              <Link to="/roster" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline">
+                {season} Roster →
+              </Link>
+              <Link to="/stats" className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline">
+                {season - 1} Results →
+              </Link>
+            </div>
           </div>
         )}
       </section>

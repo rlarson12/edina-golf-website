@@ -1,7 +1,7 @@
 import SEO from '../components/SEO'
 function SupportTeam() {
   // 2027 captains' parents. Photos to come: add `photo` when they arrive.
-  // Contact details are added only once Reed confirms what gets published.
+  // Names only: Reed chose not to publish parents' contact details (Dec 2026).
   const captainsParents = [
     { name: 'Reed Larson & Lorrie Mizuko' },
     { name: 'Jeff & Laura Nielsen' },

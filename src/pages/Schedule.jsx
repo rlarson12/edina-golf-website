@@ -1,5 +1,6 @@
 import { useState, useMemo, Fragment, useRef, useEffect } from 'react'
 import golfData from '../data/golfData.json'
+import { defaultSeason, seasonInfo } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
 
@@ -116,7 +117,10 @@ const getEventType = (event) => {
 }
 
 function Schedule() {
-  const [yearFilter, setYearFilter] = useState('2026')
+  // A season past 2026 has no schedule yet. It only shows on a preview that asks for it.
+  const nextSeason = defaultSeason() > 2026 ? String(defaultSeason()) : null
+  const [yearFilter, setYearFilter] = useState(nextSeason || '2026')
+  const isNextSeason = nextSeason !== null && yearFilter === nextSeason
   const [levelFilter, setLevelFilter] = useState('all')
   const [expandedEvents, setExpandedEvents] = useState(new Set())
   const [expandedScorecards, setExpandedScorecards] = useState(new Set())
@@ -1000,7 +1004,7 @@ function Schedule() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
         <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
           <div className="max-w-7xl mx-auto">
-            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2026 SEASON</span>
+            <span className="text-edina-gold text-xs font-bold tracking-widest uppercase block mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{`${yearFilter} SEASON`}</span>
             <h1 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               {yearFilter} SCHEDULE
             </h1>
@@ -1010,6 +1014,7 @@ function Schedule() {
 
       <div className="page-container">
         {/* Stats Summary */}
+        {!isNextSeason && (
         <div className="relative mb-8">
           {stats.is2026 ? (
             <div className="max-w-xs mx-auto">
@@ -1039,11 +1044,24 @@ function Schedule() {
             </div>
           )}
         </div>
+        )}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2 md:gap-4 mb-6">
         {/* Year Filter */}
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
+          {nextSeason && (
+            <button
+              onClick={() => setYearFilter(nextSeason)}
+              className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                isNextSeason
+                  ? 'bg-white text-edina-green shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              {nextSeason} Season
+            </button>
+          )}
           <button
             onClick={() => setYearFilter('2026')}
             className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -1067,6 +1085,7 @@ function Schedule() {
         </div>
 
         {/* Level Filter */}
+        {!isNextSeason && (
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setLevelFilter('all')}
@@ -1099,12 +1118,28 @@ function Schedule() {
               JV
             </button>
           </div>
+        )}
 
       </div>
 
       {/* Schedule List */}
       <div className="space-y-3">
-        {schedule.length === 0 ? (
+        {isNextSeason ? (
+          <div className="card p-8 md:p-10 text-center">
+            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              The {nextSeason} schedule posts here when it is released
+            </h2>
+            {seasonInfo(nextSeason).opens && (
+              <p className="text-gray-600">The season opens {seasonInfo(nextSeason).opens}.</p>
+            )}
+            <button
+              onClick={() => setYearFilter('2026')}
+              className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4"
+            >
+              See the 2026 schedule and results →
+            </button>
+          </div>
+        ) : schedule.length === 0 ? (
           <div className="card p-8 text-center text-gray-500">
             No events found.
           </div>
@@ -1125,6 +1160,7 @@ function Schedule() {
       </div>
 
       {/* Legend */}
+      {!isNextSeason && (
       <div className="mt-8 p-4 bg-gray-50 rounded-lg">
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <span className="inline-flex items-center gap-2">
@@ -1143,6 +1179,7 @@ function Schedule() {
           )}
         </div>
       </div>
+      )}
     </div>
     </div>
   )
