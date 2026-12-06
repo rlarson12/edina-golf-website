@@ -458,7 +458,7 @@ function Stats({ season, embedded = false }) {
 
         {/* ── PRE-SEASON STATE ── */}
         {!hasSeason2026Results && !showArchive ? (
-          <PhotoBand src="/images/banner-putt-read-dacotah-ridge-2026.webp" alt="An Edina player crouched behind his ball, reading a putt at Dacotah Ridge, May 2026" split="50%" position="45% 40%" phonePosition="45% 40%">
+          <PhotoBand firstScreen src="/images/banner-putt-read-dacotah-ridge-2026.webp" alt="An Edina player crouched behind his ball, reading a putt at Dacotah Ridge, May 2026" split="50%" position="45% 40%" phonePosition="45% 40%">
             <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               {year} stats start with the first event
             </h2>

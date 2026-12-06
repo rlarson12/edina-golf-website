@@ -555,7 +555,7 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
-          <PhotoBand {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mb-6">
+          <PhotoBand firstScreen {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mb-6">
             <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>The {season} roster is set after tryouts</h2>
             <p className="text-green-100 mt-2">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
             {lastRosterSeason && (

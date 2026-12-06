@@ -1134,7 +1134,7 @@ function Schedule({ season, embedded = false }) {
       {/* Schedule List */}
       <div className="space-y-3">
         {isNextSeason ? (
-          <PhotoBand src="/images/2026/may-par3-over-water.webp" alt="An Edina player hitting a tee shot over a pond while three teammates watch, May 2026" split="48%" position="60% 76%" phonePosition="62% 78%">
+          <PhotoBand firstScreen src="/images/2026/may-par3-over-water.webp" alt="An Edina player hitting a tee shot over a pond while three teammates watch, May 2026" split="48%" position="60% 76%" phonePosition="62% 78%">
             <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               The {nextSeason} schedule posts here when it is released
             </h2>

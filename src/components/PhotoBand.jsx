@@ -13,10 +13,12 @@ import { responsive } from '../lib/responsiveImage'
 //
 // `split` is where the photo starts on wide screens (a percentage from the left).
 // `position` is the photo's object-position on wide screens; `phonePosition` on phones.
+// Set `firstScreen` when the band shows on the first screen of the page, so its photo
+// loads right away instead of lazily.
 // The band crops the photo, so every new photo needs the four-width review in
 // playbook section 12, Part 5.
 
-export default function PhotoBand({ src, alt = '', split = '46%', position = 'center', phonePosition, className = '', children }) {
+export default function PhotoBand({ src, alt = '', split = '46%', position = 'center', phonePosition, firstScreen = false, className = '', children }) {
   return (
     <section
       className={`photo-band relative isolate overflow-hidden rounded-xl bg-edina-forest text-white ${className}`}
@@ -25,7 +27,8 @@ export default function PhotoBand({ src, alt = '', split = '46%', position = 'ce
       <img
         {...responsive(src, '(min-width: 1280px) 700px, (min-width: 768px) 56vw, 100vw')}
         alt={alt}
-        loading="lazy"
+        loading={firstScreen ? undefined : 'lazy'}
+        fetchpriority={firstScreen ? 'high' : undefined}
         decoding="async"
         className="photo-band-photo absolute inset-0 -z-10 w-full h-full object-cover"
       />
