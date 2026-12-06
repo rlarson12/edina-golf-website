@@ -1155,7 +1155,7 @@ When adding or replacing a photo on the site:
 
 | Page | Photo | Notes |
 |------|-------|-------|
-| Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 2:1 at 1920px; laptops show a 16:5 band, position 50% 60%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo `unnamed.webp` is still in the repo, unused. |
+| Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo `unnamed.webp` is still in the repo, unused. |
 | Roster | `Team1.webp` | Green polos, tall hero 40-50vh |
 | Recaps | `Web 9.webp` | Sunset/water, tall hero |
 | Coaches | existing | Player with Edina bag, tall hero |

@@ -58,10 +58,10 @@ IMAGE_PATTERNS = {
     },
     "home-hero": {
         # Since December 2026 the Home photo is a wide scene (HERO_PHOTO in Home.jsx), cropped to
-        # about 2:1. Phones show most of it; laptops show a 16:5 band across the middle.
-        "ratio": 2.0, "ratio_tol": 0.10,
+        # about 5:3 (1.7:1). Phones show nearly all of it; laptops show a 3:1 band across the middle.
+        "ratio": 1.7, "ratio_tol": 0.12,
         "min_width": 1600, "max_kb": 400, "min_sharpness": 60,
-        "description": "Home page hero photo (Home.jsx HERO_PHOTO, about 2:1 source)",
+        "description": "Home page hero photo (Home.jsx HERO_PHOTO, about 5:3 source)",
         "path_globs": ["images/home-hero-*.webp"],
     },
     "page-hero": {

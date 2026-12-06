@@ -26,14 +26,16 @@ const schedule2026 = [
 
 // The photo across the top of Home. Since December 2026 it is a wide scene from the latest
 // season with the name on the sky, not a posed team photo, so it does not date the page.
-// To swap it: crop the new photo to about 2:1, at least 1920px wide, with clear sky in the top
-// third and the people in the lower half, save it under public/images, and change src here.
-// On a laptop the slot is 16:5, so only the middle band of the photo shows; position picks the band.
+// To swap it: crop the new photo to about 5:3, at least 1920px wide, with clear sky in the top
+// 40 percent and the people filling the width in the lower half, save it under public/images as
+// home-hero-<name>.webp, and change src here.
+// On a laptop the slot is 3:1, so only the middle band of the photo shows; the second number in
+// position picks the band. A phone shows nearly the whole photo.
 // Photo: warm-up at Dacotah Ridge, Lakeville South Invitational, May 2026.
 const HERO_PHOTO = {
   src: '/images/home-hero-dacotah-ridge-2026.webp',
   alt: 'Edina players warming up on the practice green at Dacotah Ridge, May 2026',
-  position: 'center 60%',
+  position: 'center 66%',
 }
 
 // How wide the four photo squares are shown: four across on a computer, two on a phone.
@@ -241,7 +243,7 @@ function Home() {
     <div>
       <SEO path="/" />
       {/* Hero: one wide photo with the program name on the sky. The photo is set in HERO_PHOTO above. */}
-      <section className="relative bg-edina-forest lg:aspect-[16/5]">
+      <section className="relative bg-edina-forest lg:aspect-[3/1]">
         <img
           {...responsive(HERO_PHOTO.src, '100vw')}
           alt={HERO_PHOTO.alt}
@@ -251,7 +253,7 @@ function Home() {
         />
         {/* Darker at the top, where the words sit, and clear over the players */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/10" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 md:pt-12 md:pb-48 lg:pb-0 text-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 md:pt-12 md:pb-52 lg:pb-0 text-center">
           {/* Credential line above the headline. The headline is the season's motto when the
               coach and captains have set one (src/data/seasons.js), and the program name until then.
               "Chasing 11." was retired by Reed in December 2026. */}
