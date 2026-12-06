@@ -142,8 +142,8 @@ function History() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Torger%20state.webp"
-                alt="Torger Ohe at State"
+                src="/images/torger-ohe-minnesota.webp"
+                alt="Torger Ohe chipping for the University of Minnesota"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
