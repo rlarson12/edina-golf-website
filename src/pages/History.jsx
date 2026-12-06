@@ -105,7 +105,7 @@ function History() {
             <p className="text-gray-600 mt-3">Edina golfers who continued their careers at the collegiate level</p>
           </div>
 
-          {/* Featured Photos. Rule (Dec 2026, pending Reed's pick): players in college golf this season, top three by profile. */}
+          {/* Featured Photos. Rule (Reed, Dec 2026): players in college golf this season, top three by profile. See playbook section 12. */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
