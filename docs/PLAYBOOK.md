@@ -25,6 +25,7 @@ Part 1 is how the site runs. Part 2 is reference. Part 3 is history.
 7. **iWanamaker is the source of truth** for schedule, scores, tee times, and scorecards. Nothing is inferred or invented: not weather, not conditions, not postseason qualification.
 8. **One production deploy per event night.** See section 2.
 9. **Say what you checked.** Label claims VERIFIED (read it or ran it) or INFERRED. Never report something as done without checking the result.
+10. **Photos are reviewed on the page before Reed sees them.** Every new, replaced or re-cropped photo is looked at on the built site at phone, tablet, laptop and wide widths, and fixed until all four pass. See section 12, Part 5.
 
 Always ask Reed before:
 
@@ -1050,9 +1051,9 @@ The hero is the visual anchor. Default to: a team-celebration shot if the team w
 5. Build, then capture how it renders: `.venv/bin/python ops/recap-hero-screenshot.py --local` (desktop and mobile).
 6. Confirm every subject is fully in frame on both before showing Reed.
 
-The pre-deploy check runs the image quality gate and blocks on failures. It covers recap heroes (3:1), the home hero (4:3), album photos (any orientation, with format and size enforced), and format (WebP or SVG only).
+The pre-deploy check runs the image quality gate and blocks on failures. It covers recap heroes (3:1), the home hero (about 5:3), album photos (any orientation, with format and size enforced), and format (WebP or SVG only).
 
-For a change that touches several pages, `.venv/bin/python ops/site-visual-check.py` screenshots every public page at desktop and mobile widths.
+For a change that touches several pages, `.venv/bin/python ops/site-visual-check.py` screenshots every public page at desktop and mobile widths. Every photo change also gets the visual review in section 12, Part 5.
 
 ### Self-check before sending the draft to Reed
 
@@ -1148,6 +1149,30 @@ When adding or replacing a photo on the site:
 6. Upload to `/images/` with a descriptive filename (`home-hero-2026.webp`, not `unnamed.webp`).
 7. Update the component's image reference.
 8. Check desktop and mobile immediately. If crop is slightly off, adjust `background-position` by small amounts (±10%) only. If it's way off, the photo or the container is wrong. Rework it; don't chase it with position values.
+
+---
+
+### Part 5: Visual review before any photo reaches Reed (required)
+
+Added December 2026 at Reed's direction. Getting photos to sit right took a lot of work when the site was first built, and in December 2026 a new home photo went to him with the left fifth of the screen empty.
+
+No new, replaced or re-cropped photo goes onto a pull request, and none is shown to Reed as ready, until someone has looked at it as it displays on the built site. The image quality gate checks the file. This checks the page.
+
+1. Build and serve locally: `npm run build`, then `npx vite preview --port 4173`.
+2. Capture the first screen of every page the photo appears on at four widths (phone 390, tablet 820, laptop 1440, wide 1920):
+   `.venv/bin/python ops/site-visual-check.py --base http://localhost:4173 --photo-review --route <page> --out /tmp/photo-review`
+   For a gallery photo, also open its album and look at the square thumbnail and the full view.
+3. Open every screenshot. At each width, check:
+   - **Framing.** The subject fills the slot. No empty fifth at either side. Nothing important sits behind the header or the phone's bottom bar.
+   - **People.** No head is cut off, and nobody is cut through the body at a frame edge when a small crop change would avoid it.
+   - **Text.** No words on a face. The headline has sky, fairway or a solid panel behind it and is easy to read.
+   - **Sharpness.** Look at the laptop width at double pixel density. If it is soft, find a larger original. Do not ship a soft photo.
+   - **Thumbnails.** A square gallery thumbnail still holds the subject.
+   - **Spread.** Single-player photos are fine, but do not feature the same player in a bunch of them. Spread them across different kids.
+4. Fix by re-cropping the file or resizing the slot (Parts 2 and 3), then capture again. Repeat until all four widths pass.
+5. Send Reed a before and after picture, laptop and phone side by side, with the request for his yes. Say which widths were checked.
+
+A photo that cannot pass at all four widths does not ship. Say so and propose another photo.
 
 ---
 

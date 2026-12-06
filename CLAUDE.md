@@ -15,6 +15,7 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 5. One production deploy per event night. Each one costs 15 of 300 monthly Netlify credits.
 6. Never change a player's varsity or JV assignment without Reed.
 7. Label claims VERIFIED (you read or ran it) or INFERRED. Never say something is done unless you checked the result.
+8. Every new, replaced or re-cropped photo gets the visual review in playbook section 12, Part 5 before it goes on a pull request or to Reed: look at the built page at phone, tablet, laptop and wide widths, fix the crop until all four pass, and send a before and after picture.
 
 ## Commands
 
