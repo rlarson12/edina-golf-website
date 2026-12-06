@@ -1,4 +1,6 @@
 import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import golfData from '../data/golfData.json'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
@@ -30,16 +32,22 @@ const SortArrow = ({ col, sortCol, sortDir }) => {
   return <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>
 }
 
-function Stats() {
+// The Stats page shows one season: the current one (src/data/seasons.js).
+// The Past Seasons page renders this same component for an older season, with
+// `season` set and `embedded` true so it supplies its own heading and picker.
+function Stats({ season, embedded = false }) {
+  const year = Number(season || defaultSeason())
+  const lastSeason = pastSeasons()[0]
   const [activeTab, setActiveTab] = useState('leaderboard')
   const [teamFilter, setTeamFilter] = useState('all')
-  const [showArchive, setShowArchive] = useState(false)
+  // 2025 uses the un-suffixed keys in golfData.json; see src/data/seasons.js.
+  const showArchive = year === 2025
   const [sortCol, setSortCol] = useState('avg')
   const [sortDir, setSortDir] = useState('asc')
 
   // 2026 season data
   const seasonResults2026 = golfData.seasonResults2026 || []
-  const hasSeason2026Results = seasonResults2026.length > 0
+  const hasSeason2026Results = year === 2026 && seasonResults2026.length > 0
 
   // 2025 archive data
   const seasonResults2025 = golfData.seasonResults || []
@@ -364,10 +372,14 @@ function Stats() {
 
   return (
     <div>
-      <SEO title="Stats" description="2026 Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event." path="/stats" />
-      <PageBanner compact title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+      {!embedded && (
+        <>
+          <SEO title="Stats" description={`${year} Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.`} path="/stats" />
+          <PageBanner compact title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+        </>
+      )}
 
-      <div className="page-container">
+      <div className={embedded ? '' : 'page-container'}>
 
         {/* Tabs — order: Leaderboard | Score Matrix | Team Results (3A) */}
         <div className="mb-6">
@@ -434,6 +446,12 @@ function Stats() {
               ))}
             </div>
           )}
+
+          {!embedded && hasSeason2026Results && lastSeason && (
+            <Link to="/past-seasons?view=stats" className="ml-auto text-sm font-semibold text-edina-green hover:underline">
+              Past seasons →
+            </Link>
+          )}
           </div>
         </div>
 
@@ -445,37 +463,28 @@ function Stats() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Season not started</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              {year} stats start with the first event
+            </h2>
             <p className="text-gray-600 mb-6">
-              The 2026 season begins <span className="font-semibold text-edina-green">April 20</span> at Chaska Town Course.
+              {seasonInfo(year).leagueStart
+                ? `The MSHSL golf season starts ${seasonInfo(year).leagueStart}. Scoring averages and results post here after each event.`
+                : 'Scoring averages and results post here after each event.'}
             </p>
-            <button
-              onClick={() => setShowArchive(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green-dark text-white font-medium rounded-lg hover:bg-edina-forest transition-colors"
-            >
-              View 2025 Stats
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            {lastSeason && (
+              <Link
+                to={`/past-seasons/${lastSeason}?view=stats`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green-dark text-white font-medium rounded-lg hover:bg-edina-forest transition-colors"
+              >
+                See {lastSeason} stats
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            )}
           </div>
         ) : (
           <>
-            {/* ── 2025 ARCHIVE BANNER ── */}
-            {showArchive && (
-              <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-5 py-3 mb-6">
-                <span className="text-amber-800 font-medium text-sm">
-                  📂 Showing 2025 Season
-                </span>
-                <button
-                  onClick={() => setShowArchive(false)}
-                  className="text-sm font-medium text-edina-green hover:underline"
-                >
-                  ← Back to 2026
-                </button>
-              </div>
-            )}
-
             {/* ── LEADERBOARD (3B) ── */}
             {activeTab === 'leaderboard' && (
               <div className="card overflow-hidden">

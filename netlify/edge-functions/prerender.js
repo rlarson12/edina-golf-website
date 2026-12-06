@@ -44,6 +44,10 @@ const PAGE_META = {
     title: 'Support Team | Edina Boys Golf',
     description: "The families and volunteers behind Edina Boys Golf — captains' parents and program supporters.",
   },
+  '/past-seasons': {
+    title: 'Past Seasons | Edina Boys Golf',
+    description: 'Edina Boys Golf past seasons: schedules, results and stats from earlier years.',
+  },
 }
 
 export default async function handler(request, context) {

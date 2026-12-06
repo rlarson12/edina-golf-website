@@ -38,9 +38,20 @@ export function seasonData(year) {
 
 // Seasons the Roster page can show, newest first. 2026 is the first season
 // built for this roster layout.
+export const FIRST_ROSTER_SEASON = 2026
+
 export function rosterSeasons(current = defaultSeason()) {
   const seasons = []
-  for (let y = current; y >= 2026; y--) seasons.push(y)
+  for (let y = current; y >= FIRST_ROSTER_SEASON; y--) seasons.push(y)
+  return seasons
+}
+
+// Seasons older than the one on the main pages, newest first. These are the
+// years the Past Seasons page offers. Nothing is deleted when a season ends:
+// its data stays in golfData.json and the season moves here on its own.
+export function pastSeasons(current = defaultSeason()) {
+  const seasons = []
+  for (let y = current - 1; y >= FIRST_SEASON; y--) seasons.push(y)
   return seasons
 }
 

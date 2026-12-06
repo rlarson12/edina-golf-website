@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
-import { defaultSeason, seasonData, rosterSeasons, namedCaptains } from '../data/seasons'
+import { Link } from 'react-router-dom'
+import { defaultSeason, seasonData, pastSeasons, FIRST_ROSTER_SEASON, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
 import { responsive } from '../lib/responsiveImage'
 import PageBanner from '../components/PageBanner'
@@ -7,13 +8,16 @@ import PageBanner from '../components/PageBanner'
 // The three photos near the bottom are shown three across at every screen size.
 const STRIP_SIZES = '(min-width: 1280px) 400px, 33vw'
 
-function Roster() {
+// The Roster page shows one season: the current one (src/data/seasons.js).
+// The Past Seasons page renders this same component for an older season, with
+// `season` set and `embedded` true so it supplies its own heading and picker.
+function Roster({ season: seasonProp, embedded = false }) {
   const [filter, setFilter] = useState('all')
   const [selectedPlayer, setSelectedPlayer] = useState(null)
 
-  // Which season is on screen. Starts on the current season (src/data/seasons.js).
-  const [season, setSeason] = useState(defaultSeason)
-  const seasonTabs = useMemo(() => rosterSeasons(), [])
+  const season = Number(seasonProp || defaultSeason())
+  // Newest past season that has a roster page (2026 is the first built for this layout).
+  const lastRosterSeason = pastSeasons().find(y => y >= FIRST_ROSTER_SEASON)
   const sd = useMemo(() => seasonData(season), [season])
   const players = sd.players
 
@@ -491,6 +495,8 @@ function Roster() {
 
   return (
     <div>
+      {!embedded && (
+      <>
       <SEO
         title="Roster"
         description={isPreSeason
@@ -506,25 +512,10 @@ function Roster() {
         alt="Edina Boys Golf Team"
         position="center 27%"
       />
+      </>
+      )}
 
-      <div className="page-container">
-        {/* Season switch — only when more than one season has a roster page */}
-        {seasonTabs.length > 1 && (
-          <div className="inline-flex space-x-1 bg-gray-100 p-1 rounded-lg mb-4">
-            {seasonTabs.map(y => (
-              <button
-                key={y}
-                onClick={() => { setSeason(y); setFilter('all'); setSelectedPlayer(null) }}
-                className={`py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-                  season === y ? 'bg-white text-edina-green shadow-sm' : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                {y} Season
-              </button>
-            ))}
-          </div>
-        )}
-
+      <div className={embedded ? '' : 'page-container'}>
         {/* Filter Buttons — hidden until the season has a roster */}
         <div className={isPreSeason ? 'hidden' : 'flex flex-wrap gap-2 mb-6'}>
           {[
@@ -565,6 +556,11 @@ function Roster() {
           <div className="card p-5 mb-6 border-l-4 border-edina-green">
             <h2 className="font-semibold text-gray-900">The {season} roster is set after tryouts</h2>
             <p className="text-sm text-gray-600 mt-1">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
+            {lastRosterSeason && (
+              <Link to={`/past-seasons/${lastRosterSeason}?view=roster`} className="inline-flex items-center gap-1 text-sm font-semibold text-edina-green hover:underline mt-2">
+                See the {lastRosterSeason} roster →
+              </Link>
+            )}
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPlaceholders.map((placeholder) => (

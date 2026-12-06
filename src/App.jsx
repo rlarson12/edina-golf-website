@@ -9,6 +9,7 @@ import Coaches from './pages/Coaches'
 import SupportTeam from './pages/SupportTeam'
 import History from './pages/History'
 import Photos from './pages/Photos'
+import PastSeasons from './pages/PastSeasons'
 
 function App() {
   useVersionCheck()
@@ -27,6 +28,8 @@ function App() {
         <Route path="/team-info" element={<Navigate to="/" replace />} />
         <Route path="/history" element={<History />} />
         <Route path="/photos" element={<Photos />} />
+        <Route path="/past-seasons" element={<PastSeasons />} />
+        <Route path="/past-seasons/:year" element={<PastSeasons />} />
         <Route
           path="*"
           element={

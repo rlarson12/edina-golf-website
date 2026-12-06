@@ -1176,6 +1176,8 @@ The 2026 season is baked into the data keys and the page code. As of November 20
 
 The changeover is planned work, not a find-and-replace on event night. It gets its own checklist before the season.
 
+**Past seasons (Reed's decision, December 2026).** Schedule, Stats and Roster show the current season only. Every older season lives on one page, `/past-seasons`, behind a year picker (`src/pages/PastSeasons.jsx`). No season's data is deleted from `golfData.json`. The list of past years comes from `pastSeasons()` in `src/data/seasons.js`, so a season moves to that page on its own when `CURRENT_SEASON` changes. Do not add a season tab to a main page. Every schedule lists oldest to newest.
+
 
 ---
 

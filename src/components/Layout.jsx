@@ -160,6 +160,7 @@ function Layout({ children }) {
                 <li><Link to="/history" className="hover:text-white transition-colors">History</Link></li>
                 <li><Link to="/stats" className="hover:text-white transition-colors">Stats</Link></li>
                 <li><Link to="/photos" className="hover:text-white transition-colors">Photos</Link></li>
+                <li><Link to="/past-seasons" className="hover:text-white transition-colors">Past Seasons</Link></li>
               </ul>
             </div>
 

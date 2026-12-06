@@ -1,6 +1,7 @@
 import { useState, useMemo, Fragment, useRef, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import golfData from '../data/golfData.json'
-import { defaultSeason, seasonInfo } from '../data/seasons'
+import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
@@ -117,11 +118,15 @@ const getEventType = (event) => {
   return { label: 'Away', color: 'bg-gray-100 text-gray-600' }
 }
 
-function Schedule() {
+// The Schedule page shows one season: the current one (src/data/seasons.js).
+// The Past Seasons page renders this same component for an older season, with
+// `season` set and `embedded` true so it supplies its own heading and picker.
+function Schedule({ season, embedded = false }) {
+  const yearFilter = String(season || defaultSeason())
   // A season past 2026 has no schedule yet. It only shows on a preview that asks for it.
-  const nextSeason = defaultSeason() > 2026 ? String(defaultSeason()) : null
-  const [yearFilter, setYearFilter] = useState(nextSeason || '2026')
-  const isNextSeason = nextSeason !== null && yearFilter === nextSeason
+  const isNextSeason = Number(yearFilter) > 2026
+  const nextSeason = isNextSeason ? yearFilter : null
+  const lastSeason = pastSeasons()[0]
   const [levelFilter, setLevelFilter] = useState('all')
   const [expandedEvents, setExpandedEvents] = useState(new Set())
   const [expandedScorecards, setExpandedScorecards] = useState(new Set())
@@ -246,11 +251,12 @@ function Schedule() {
     return map
   }, [])
 
-  // Combine and tag events by level (2025)
+  // Combine and tag events by level (2025). Every season lists oldest to newest,
+  // the way a schedule reads (Reed, December 2026).
   const allCombined2025 = useMemo(() => {
     const varsityTagged = varsitySchedule.map(e => ({ ...e, level: 'Varsity' }))
     const jvTagged = jvSchedule.map(e => ({ ...e, level: 'JV' }))
-    return [...varsityTagged, ...jvTagged].sort((a, b) => new Date(b.date) - new Date(a.date))
+    return [...varsityTagged, ...jvTagged].sort((a, b) => new Date(a.date) - new Date(b.date))
   }, [varsitySchedule, jvSchedule])
 
   // Get schedule based on year — overlay golfData result fields when present
@@ -283,8 +289,8 @@ function Schedule() {
       return yearSchedule
     }
     if (levelFilter === 'all') return yearSchedule
-    if (levelFilter === 'varsity') return [...varsitySchedule].sort((a, b) => new Date(b.date) - new Date(a.date))
-    return [...jvSchedule].sort((a, b) => new Date(b.date) - new Date(a.date))
+    if (levelFilter === 'varsity') return [...varsitySchedule].sort((a, b) => new Date(a.date) - new Date(b.date))
+    return [...jvSchedule].sort((a, b) => new Date(a.date) - new Date(b.date))
   }, [yearFilter, levelFilter, yearSchedule, varsitySchedule, jvSchedule])
 
   const schedule = levelFiltered
@@ -1019,10 +1025,14 @@ function Schedule() {
 
   return (
     <div>
-      <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
-      <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+      {!embedded && (
+        <>
+          <SEO title="Schedule" description={`Edina Boys Golf ${yearFilter} schedule — varsity and JV events, dates, courses, and results all season long.`} path="/schedule" />
+          <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+        </>
+      )}
 
-      <div className="page-container">
+      <div className={embedded ? '' : 'page-container'}>
         {/* Stats Summary */}
         {!isNextSeason && (
         <div className="relative mb-8">
@@ -1075,44 +1085,8 @@ function Schedule() {
         </div>
         )}
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2 md:gap-4 mb-6">
-        {/* Year Filter */}
-        <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
-          {nextSeason && (
-            <button
-              onClick={() => setYearFilter(nextSeason)}
-              className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                isNextSeason
-                  ? 'bg-white text-edina-green shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {nextSeason} Season
-            </button>
-          )}
-          <button
-            onClick={() => setYearFilter('2026')}
-            className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              yearFilter === '2026'
-                ? 'bg-white text-edina-green shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            2026 Season
-          </button>
-          <button
-            onClick={() => setYearFilter('2025')}
-            className={`px-3 md:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              yearFilter === '2025'
-                ? 'bg-white text-edina-green shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            2025 Season
-          </button>
-        </div>
-
+      {/* Filters. Older seasons live on the Past Seasons page (Reed, December 2026). */}
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-4 mb-6">
         {/* Level Filter */}
         {!isNextSeason && (
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
@@ -1149,6 +1123,11 @@ function Schedule() {
           </div>
         )}
 
+        {!embedded && !isNextSeason && lastSeason && (
+          <Link to="/past-seasons" className="text-sm font-semibold text-edina-green hover:underline">
+            Past seasons →
+          </Link>
+        )}
       </div>
 
       {/* Schedule List */}
@@ -1161,12 +1140,14 @@ function Schedule() {
             {seasonInfo(nextSeason).leagueStart && (
               <p className="text-gray-600">The MSHSL golf season starts {seasonInfo(nextSeason).leagueStart}. Edina's tryout dates will follow.</p>
             )}
-            <button
-              onClick={() => setYearFilter('2026')}
-              className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4"
-            >
-              See the 2026 schedule and results →
-            </button>
+            {lastSeason && (
+              <Link
+                to={`/past-seasons/${lastSeason}`}
+                className="inline-flex items-center gap-1 text-edina-green font-semibold hover:underline mt-4"
+              >
+                See the {lastSeason} schedule and results →
+              </Link>
+            )}
           </div>
         ) : schedule.length === 0 ? (
           <div className="card p-8 text-center text-gray-500">
