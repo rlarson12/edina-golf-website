@@ -1178,6 +1178,8 @@ A photo that cannot pass at all four widths does not ship. Say so and propose an
 
 ### Current hero photo assignments
 
+Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets and 320px on laptops. Schedule, Stats and Past Seasons use the compact banner (128px and 160px). A banner photo needs its faces inside a band about a quarter of the photo's height.
+
 | Page | Photo | Notes |
 |------|-------|-------|
 | Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo `unnamed.webp` is still in the repo, unused. |
@@ -1200,6 +1202,8 @@ The 2026 season is baked into the data keys and the page code. As of November 20
 - Six seniors come off the roster for 2027: Peter Bennett, David Colby, Sander Ohe, Ty Pankratz, Macallen Smith, Hudson Strodl.
 
 The changeover is planned work, not a find-and-replace on event night. It gets its own checklist before the season.
+
+**When the season setting changes (Reed's decision, December 6, 2026).** `CURRENT_SEASON` in `src/data/seasons.js` is the season Home, Schedule, Roster and Stats show. Once a season is over, set it to the next year in the first offseason deploy. Do not leave the finished season on the main pages through the winter: the first December 2026 deploy did that, Reed saw 2026 still on the live Roster, Stats and Schedule, and it cost a second deploy. The next season's pages show placeholders (captains, the league start date, "posts after tryouts") until its roster and schedule exist. Before any publish, say in plain words which season the live pages will show.
 
 **Past seasons (Reed's decision, December 2026).** Schedule, Stats and Roster show the current season only. Every older season lives on one page, `/past-seasons`, behind a year picker (`src/pages/PastSeasons.jsx`). No season's data is deleted from `golfData.json`. The list of past years comes from `pastSeasons()` in `src/data/seasons.js`, so a season moves to that page on its own when `CURRENT_SEASON` changes. Do not add a season tab to a main page. Every schedule lists oldest to newest.
 

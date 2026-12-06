@@ -1,8 +1,11 @@
 import golfData from './golfData.json'
 
 // The season the live site treats as "this year". Rolling the site to a new
-// season is a change to this one line, once every page reads through this file.
-export const CURRENT_SEASON = 2026
+// season is a change to this one line: Schedule, Roster, Stats and Home show this
+// season, and the season before it moves to the Past Seasons page on its own.
+// Set to 2027 on December 6, 2026 at Reed's direction: once a season is over, the
+// main pages show the next one, even before its roster and schedule exist.
+export const CURRENT_SEASON = 2027
 
 // Oldest season with data. 2025 uses the un-suffixed keys in golfData.json
 // (players, events, ...). Every later season uses a year suffix (players2026, ...).

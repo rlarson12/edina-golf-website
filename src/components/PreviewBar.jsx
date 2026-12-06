@@ -1,4 +1,4 @@
-import { CURRENT_SEASON, defaultSeason, isPreviewHost } from '../data/seasons'
+import { CURRENT_SEASON, SEASON_INFO, defaultSeason, isPreviewHost } from '../data/seasons'
 
 // Shown on deploy previews and local builds only, never on the live domain.
 // Lets a reviewer flip the whole site between the live season and the next one.
@@ -6,6 +6,8 @@ function PreviewBar() {
   if (!isPreviewHost()) return null
   const season = defaultSeason()
   const next = CURRENT_SEASON + 1
+  // Nothing to switch to until next season's facts are added to SEASON_INFO.
+  if (!SEASON_INFO[next]) return null
   const path = typeof window === 'undefined' ? '/' : window.location.pathname
   const options = [
     { year: CURRENT_SEASON, label: `${CURRENT_SEASON} (live now)`, href: `${path}?season=off` },
