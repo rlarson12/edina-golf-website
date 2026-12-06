@@ -83,6 +83,25 @@ function Photos() {
       ],
     },
     {
+      // Photos from a parent's camera, shared with Reed in May 2026. Captions give the event
+      // only: the players are not named because nobody has confirmed who is in each frame.
+      id: '2026-4',
+      title: 'Lakeville South Invitational',
+      date: 'Dacotah Ridge, May 1-2, 2026',
+      cover: '/images/2026/dacotah-ridge-walking-by-water.webp',
+      photos: [
+        { src: '/images/2026/dacotah-ridge-walking-by-water.webp', caption: 'Walking the course. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-pre-round-talk.webp', caption: 'Talking it over. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-fountain-follow-through.webp', caption: 'Follow-through by the fountain. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-bunker-blast.webp', caption: 'Out of the bunker. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-reading-putt.webp', caption: 'Reading the putt. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-driver-backswing.webp', caption: 'Driver off the tee. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-iron-approach.webp', caption: 'Iron from the fairway. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-two-on-green.webp', caption: 'On the green. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+        { src: '/images/2026/dacotah-ridge-tee-shot-impact.webp', caption: 'Tee shot. Lakeville South Invitational at Dacotah Ridge, May 2026.' },
+      ],
+    },
+    {
       id: '2026-3',
       title: 'Off Course',
       date: '2026 Season',
