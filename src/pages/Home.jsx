@@ -280,7 +280,7 @@ function Home() {
         <section className="bg-gray-50 py-8 md:py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-edina-green text-white">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-edina-green-dark text-white">
                 UP NEXT
               </span>
             </div>

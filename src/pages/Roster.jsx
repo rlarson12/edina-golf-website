@@ -103,7 +103,7 @@ function Roster() {
   const getTeamBadge = (team) => {
     switch (team) {
       case 'varsity':
-        return 'bg-edina-green text-white'
+        return 'bg-edina-green-dark text-white'
       case 'jv':
         return 'bg-blue-100 text-blue-800'
       case 'development':
@@ -537,7 +537,7 @@ function Roster() {
               onClick={() => setFilter(option.value)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 filter === option.value
-                  ? 'bg-edina-green text-white'
+                  ? 'bg-edina-green-dark text-white'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -727,7 +727,7 @@ function Roster() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="bg-edina-green p-4 text-white">
+            <div className="bg-edina-green-dark p-4 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden">

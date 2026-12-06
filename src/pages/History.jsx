@@ -251,7 +251,7 @@ function History() {
             </p>
             <a
               href="mailto:info@edinaboysgolf.com?subject=Edina%20Golf%20Alumni%20Update"
-              className="inline-flex items-center gap-2 bg-edina-green hover:bg-edina-green-dark text-white font-medium py-2 px-5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-edina-green-dark hover:bg-edina-forest text-white font-medium py-2 px-5 rounded-lg transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

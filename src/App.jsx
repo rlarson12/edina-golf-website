@@ -33,7 +33,7 @@ function App() {
             <div className="page-container text-center py-16">
               <h1 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Page not found</h1>
               <p className="text-gray-600 mb-6">That address is not part of the site.</p>
-              <Link to="/" className="inline-flex items-center px-4 py-2 rounded-lg bg-edina-green text-white font-medium hover:bg-edina-green/90">Go to the home page</Link>
+              <Link to="/" className="inline-flex items-center px-4 py-2 rounded-lg bg-edina-green-dark text-white font-medium hover:bg-edina-forest">Go to the home page</Link>
             </div>
           }
         />

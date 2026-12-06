@@ -451,7 +451,7 @@ function Stats() {
             </p>
             <button
               onClick={() => setShowArchive(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green text-white font-medium rounded-lg hover:bg-edina-green-dark transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-edina-green-dark text-white font-medium rounded-lg hover:bg-edina-forest transition-colors"
             >
               View 2025 Stats
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
