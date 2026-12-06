@@ -74,16 +74,67 @@
     transform: scale(1.02);
   }
 }
-/* Inner-page banner on wide screens: the photo starts right of the title so the
-   title never sits on a face. The start follows the centered page width, so the
-   title stays clear on very wide monitors too. Kept outside the layers above
-   so it wins over the utility classes on the same elements. */
-@media (min-width: 1024px) {
-  .page-banner-photo {
-    left: max(26%, calc(50% - 18rem));
+/* Inner-page header wash (PageBanner.jsx): a grayscale course photo at low opacity
+   over the forest color, then a forest fade that is strongest under the words.
+   Kept outside the layers above so it wins over the utility classes. The img. prefix
+   is needed to beat the global img.object-cover position rule at the top of this file.
+
+   Phones: the photo fills the band and shows the trees and bunkers above the two
+   players, because the title and its line run nearly the full width and words must
+   not sit on a person. Tablets and up: the photo starts 30% in, right of the words,
+   and shows the two players. */
+img.page-header-photo {
+  filter: grayscale(1) contrast(1.15) brightness(1.1);
+  opacity: 0.42;
+  object-position: center 9%;
+}
+.page-header-tone {
+  background-image: linear-gradient(90deg, rgba(15, 58, 37, 0.9) 0%, rgba(15, 58, 37, 0.6) 60%, rgba(15, 58, 37, 0.35) 100%);
+}
+@media (min-width: 768px) {
+  img.page-header-photo {
+    left: 30%;
+    width: 70%;
+    object-position: center 56%;
   }
-  .page-banner-fade {
-    background-image: linear-gradient(to right, #0F3A25 0%, rgba(15, 58, 37, 0) 22%);
+  .page-header-tone {
+    background-image: linear-gradient(90deg, #0F3A25 0%, #0F3A25 30%, rgba(15, 58, 37, 0.55) 55%, rgba(15, 58, 37, 0.15) 100%);
+  }
+}
+
+/* Home page state titles band (Home.jsx): the photo stays in full color and a forest
+   fade rises from the bottom, where the words sit. On phones the photo fills only the
+   top of the band and the words sit on solid forest below it, so the heading never
+   touches the player. */
+img.titles-band-photo {
+  bottom: auto;
+  height: 62%;
+  object-position: 30% 42%;
+}
+.titles-band-tone {
+  background-image: linear-gradient(0deg, #0F3A25 0%, #0F3A25 38%, rgba(15, 58, 37, 0) 52%);
+}
+.titles-band-year {
+  color: #f3dfae;
+  border: 1px solid rgba(212, 164, 55, 0.75);
+}
+@media (min-width: 768px) {
+  img.titles-band-photo {
+    bottom: 0;
+    height: 100%;
+    object-position: center 42%;
+  }
+  .titles-band-tone {
+    background-image: linear-gradient(0deg, rgba(15, 58, 37, 0.94) 0%, rgba(15, 58, 37, 0.72) 26%, rgba(15, 58, 37, 0) 56%);
+  }
+}
+/* Wider than the photo's 1280 px frame: fade both sides into the forest section
+   so the photo has no hard vertical edge. */
+@media (min-width: 1280px) {
+  .titles-band-tone {
+    background-image:
+      linear-gradient(90deg, #0F3A25 0%, rgba(15,58,37,0) 9%, rgba(15,58,37,0) 91%, #0F3A25 100%),
+      linear-gradient(0deg, rgba(15,58,37,0.94) 0%, rgba(15,58,37,0.72) 26%, rgba(15,58,37,0) 56%);
   }
 }
 

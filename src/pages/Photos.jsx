@@ -231,7 +231,7 @@ function Photos() {
   return (
     <div>
       <SEO title="Photos" description="Photos from the Edina Boys Golf 2026 season and program archives." path="/photos" />
-      <PageBanner title="Photos" image="/images/banner-putt-read-dacotah-ridge-2026.webp" alt="An Edina player crouched behind his ball, reading a putt at Dacotah Ridge, May 2026" position="center 33%" />
+      <PageBanner title="Photos" subtitle="Albums from each season" />
 
       <div className="page-container">
         {!selectedAlbum ? (

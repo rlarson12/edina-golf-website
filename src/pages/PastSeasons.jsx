@@ -1,6 +1,7 @@
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
 import Schedule from './Schedule'
 import Stats from './Stats'
 import Roster from './Roster'
@@ -46,7 +47,7 @@ function PastSeasons() {
         description="Edina Boys Golf past seasons: schedules, results and stats from earlier years."
         path="/past-seasons"
       />
-      <PageBanner title="Past Seasons" subtitle="Schedules, results and stats from earlier years" image="/images/banner-fairway-walk-dacotah-ridge-2026.webp" alt="An Edina player with his bag on a fairway at Dacotah Ridge, May 2026" position="center 55%" />
+      <PageBanner title="Past Seasons" subtitle="Schedules, results and stats from earlier years" />
 
       <div className="page-container">
         {years.length === 0 ? (
@@ -99,6 +100,7 @@ function PastSeasons() {
           </>
         )}
       </div>
+      <PagePhoto src="/images/banner-fairway-walk-dacotah-ridge-2026.webp" alt="An Edina player with his bag on a fairway at Dacotah Ridge, May 2026" width={1920} height={1163} />
     </div>
   )
 }

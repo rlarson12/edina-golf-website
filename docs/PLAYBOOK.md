@@ -1099,7 +1099,7 @@ Before a photo goes anywhere on the site, it needs to pass five checks.
 ### Part 2: How to deploy photos correctly
 
 **After adding or replacing any photo, run `.venv/bin/python ops/make-image-sizes.py`.**
-It writes smaller copies under `public/images/sized/` and updates `src/data/imageSizes.json`, which the pages read so phones load a 640 or 1200 pixel copy in place of the full file. Originals are never changed. A photo without a copy still works; it is just served at full size. If a page banner changes to a different photo, add that file to `BANNERS` in the script first. Commit the copies and the JSON file with the photo.
+It writes smaller copies under `public/images/sized/` and updates `src/data/imageSizes.json`, which the pages read so phones load a 640 or 1200 pixel copy in place of the full file. Originals are never changed. A photo without a copy still works; it is just served at full size. If a page's full-width photo changes to a different file, add that file to `BANNERS` in the script first. Commit the copies and the JSON file with the photo.
 
 **Match the container to the photo, not the other way around.**
 This is the single lesson that would have saved the most time. If a photo is 4:3 (1920×1440), the container should be 4:3 too. Decide the photo first, then size the container to its aspect ratio (or close). A hero container that's 1.8:1 to 2.2:1 works with most portrait-orientation team photos without heavy cropping.
@@ -1118,11 +1118,9 @@ Centering text vertically is the default and it's wrong for most team photos, it
 Home, Roster, and Coaches should each have a distinct hero. If you only have one strong team photo, put it on Home and use a course photo, swing photo, or single-player photo on others. Repeating the same image across the nav makes the site look thin.
 
 **Reserve action/individual photos for content pages; use group photos for identity pages.**
-- Home hero = whole team (identity)
-- Roster hero = whole team or a line-up shot
-- Coaches hero = coaches, or a mentor-moment photo
-- Recaps hero = evocative moment or sunset shot, editorial feel
-- Stats/Schedule = no hero photo needed, or very thin, utility pages, data leads
+- Since December 2026 Reed wants scene and detail shots, not posed team pictures, on every page. See "Where photos go" below for what each page shows.
+- Coaches = coaches, or a mentor-moment photo
+- Stats/Schedule = data leads, photo after it
 
 **Optimize and export on upload, not in the browser.**
 Crop to target aspect ratio, resize to target width, export as WebP before uploading. Do not rely on object-fit and background-size to do this work. Pre-cropped images load faster, look sharper, and remove all positioning guesswork.
@@ -1176,22 +1174,32 @@ A photo that cannot pass at all four widths does not ship. Say so and propose an
 
 ---
 
-### Current hero photo assignments
+### Where photos go (the December 2026 redesign)
 
-Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets and 320px on laptops, on every page. Schedule, Stats and Past Seasons had a shorter banner until December 6, 2026, when Reed chose "Match all banners". One part of the site looks the same on every page unless Reed approved the difference. A banner photo needs its faces inside a band about a quarter of the photo's height.
+Reed chose this layout on December 6, 2026 ("Direction 2"), after looking at other team sites. Photo banners at the top of inner pages are gone. His rules for it: no posed team pictures (they date fastest), pick scene and detail shots, and do not feature the same player in a bunch of them.
+
+- **Page header (`PageBanner.jsx`).** Every inner page has the same slim forest green header: gold rule, title, one subtitle line. Behind it is one shared course photo, `2026/may-scenic-vista.webp`, shown in grayscale at low opacity under a forest tint. It is texture, not a picture to look at. It takes a title and a subtitle and nothing else. Do not give one page a different header.
+- **Page photo (`PagePhoto.jsx`).** Each page shows one photo whole, at its own shape, at the width of the page content. No fixed slot and no crop, so any wide or roughly square photo fits. It is never taller than 640 px on screen: a 2:1 photo fills the width, a 3:2 photo sits centered at about 960 px. Tall (portrait) photos do not fit this slot. Roster, Coaches, Support Team and History show it between the first and second sections (`inline`). Schedule, Stats and Past Seasons lead with their data and show it at the end. The Photos page has none.
+- **Home.** The top photo is set in `HERO_PHOTO` in `Home.jsx`. Lower down, the state titles band shows `TITLES_PHOTO` in full color with the ten title years over a forest fade. The years come from `src/data/titles.js`, which History also reads.
+- **One part looks the same on every page** unless Reed approved the difference.
+
+To change a page's photo: put the file in `public/images/`, change the `src`, `alt`, `width` and `height` on that page's `<PagePhoto>`, add the file to `BANNERS` in `ops/make-image-sizes.py`, run the script, and do the Part 5 review.
 
 | Page | Photo | Notes |
 |------|-------|-------|
-| Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo that was here until December 2026 is now the Past Seasons banner. |
-| Roster | `roster-banner-team-2026.webp` | Six players in green, May 2026 (cut from `2026/may-team-portrait-6.webp`, top 5% trimmed so the faces clear the title on tablets); position center top. Replaced the 2025 photo `Team1.webp` in December 2026 because Reed wanted the most current team photo. Swap it for a 2027 team photo once the roster is set. |
-| Recaps | `Web 9.webp` | Sunset/water, tall hero |
-| Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches at Dacotah Ridge, May 2026 (Reed confirmed the men are coaches). Cropped so the caps sit just under the top edge; standard banner, position top |
-| Support Team | existing | White polos by water at sunset, tall hero |
-| Photos | existing | tall hero |
-| Schedule | `IMG_9149.webp` | One player watching his shot. Same banner height as every other page, position center 40% |
-| Stats | `Action12.webp` | Two players on a putting green. Same banner height as every other page, position center 45% |
-| Past Seasons | `past-seasons-banner-team-photo.webp` | The older team photo that was the home page photo until December 2026 (file was `unnamed.webp`), cropped to the lower two thirds (1920x951) so the faces sit above the title on phones and tablets; position center 40%. Who is in it is not recorded here. |
-| History | condensed (~20vh) | utility page, content is the hero |
+| Home, top | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Laptops show a 3:1 band, position 50% 66%. |
+| Home, titles band | `2026/may-green-fountain-scenic.webp` | A player reading a putt beside a pond. The file is 1220 px wide, so the band is held to 1280 px and its sides fade into the green on wider screens. On phones the photo fills the top of the band and the words sit on solid green below it. |
+| Roster | `banner-walking-water-dacotah-ridge-2026.webp` | A player carrying his bag past the water. After the captains. |
+| Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches (Reed confirmed the men are coaches). Between Varsity and Junior Varsity. |
+| Support Team | `banner-studying-hole-dacotah-ridge-2026.webp` | A player and an adult from behind. Who the adult is is not recorded. Between Captains' Parents and Finance. |
+| History | `edina-high-school-wide.webp` | The school, cut to 2:1 from the old `School.webp` (1184 px wide, so slightly soft on large screens). After the state titles. |
+| Schedule | `IMG_9149.webp` | One player watching his shot. At the end of the page. |
+| Stats | `banner-putt-read-dacotah-ridge-2026.webp` | A player crouched reading a putt. At the end of the page. |
+| Past Seasons | `banner-fairway-walk-dacotah-ridge-2026.webp` | A player with his bag on a fairway. At the end of the page. |
+
+The Dacotah Ridge photos are 1920 px crops of Steve Colby's originals from May 2026.
+
+**CSS trap.** `src/index.css` has a global rule, `img.object-cover { object-position: center 20%; }`. A single class on an image loses to it. Write `img.your-class` when a photo needs its own position.
 
 ## 13. Year-specific code and the pre-season changeover
 

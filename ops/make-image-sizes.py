@@ -10,13 +10,13 @@ What it does:
   - For every .webp under public/images that a page uses and that is wider than
     1000 px, writes a 640 px wide copy to public/images/sized/640/<same path>. Grids, cards and album covers
     use these.
-  - For the photos listed in BANNERS (page banners and the home page photo),
+  - For the photos listed in BANNERS (the home page photo and the whole photo inside each page),
     also writes a 1200 px wide copy to public/images/sized/1200/<same path>.
   - Writes src/data/imageSizes.json, the list the site reads to know which
     copies exist. A photo with no entry is simply served at full size.
 
 The originals are never changed. Copies that are already up to date are skipped.
-If you change which photo a page banner uses, add it to BANNERS and run again.
+If you change which photo a page shows at full width, add it to BANNERS and run again.
 """
 
 import json
@@ -39,16 +39,15 @@ SMALL = 640
 LARGE = 1200
 MIN_WIDTH_TO_RESIZE = 1000
 
-# Photos shown full width at the top of a page.
+# Photos shown at the full content width of a page: the Home photo and the one
+# whole photo inside each page (PagePhoto). The name is from when these were banners.
 BANNERS = [
     "home-hero-dacotah-ridge-2026.webp",  # Home (HERO_PHOTO in Home.jsx)
     "IMG_9149.webp",     # Schedule
     "banner-walking-water-dacotah-ridge-2026.webp",  # Roster
-    "Action12.webp",     # Stats
+    "banner-putt-read-dacotah-ridge-2026.webp",  # Stats
     "coaches-banner-dacotah-ridge-2026.webp",  # Coaches
     "banner-studying-hole-dacotah-ridge-2026.webp",  # Support Team
-    "School.webp",       # History
-    "banner-putt-read-dacotah-ridge-2026.webp",  # Photos
     "banner-fairway-walk-dacotah-ridge-2026.webp",  # Past Seasons
 ]
 

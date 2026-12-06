@@ -4,6 +4,7 @@ import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import golfData from '../data/golfData.json'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
 
 // Abbreviate event headers for matrix column display
 const abbreviateEvent = (header) => {
@@ -375,7 +376,7 @@ function Stats({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Stats" description={`${year} Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.`} path="/stats" />
-          <PageBanner title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+          <PageBanner title="Stats & Leaderboard" subtitle="Scoring averages, every round and team results" />
         </>
       )}
 
@@ -784,6 +785,7 @@ function Stats({ season, embedded = false }) {
           </>
         )}
       </div>
+      {!embedded && <PagePhoto src="/images/banner-putt-read-dacotah-ridge-2026.webp" alt="An Edina player crouched behind his ball, reading a putt at Dacotah Ridge, May 2026" width={1920} height={960} />}
     </div>
   )
 }

@@ -1,7 +1,8 @@
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
+import { championshipYears } from '../data/titles'
 function History() {
-  const championshipYears = [2023, 2022, 2019, 2014, 1987, 1978, 1977, 1973, 1970, 1954]
 
   // Individual state champions. Same facts as the notes in the college table below.
   const individualChampions = [
@@ -35,7 +36,7 @@ function History() {
   return (
     <div>
       <SEO title="History" description="Edina Boys Golf history — 10 Minnesota state championships, decades of excellence, and a legacy built at Braemar." path="/history" />
-      <PageBanner title="Program History" subtitle="A legacy of excellence" image="/images/School.webp" alt="Edina High School" position="center 50%" />
+      <PageBanner title="Program History" subtitle="A legacy of excellence" />
 
       <div className="page-container">
         {/* State Championships Section */}
@@ -98,6 +99,8 @@ function History() {
             </div>
           </div>
         </div>
+
+        <PagePhoto inline gap="mb-16" src="/images/edina-high-school-wide.webp" alt="Edina High School" width={1184} height={592} />
 
         {/* Individual State Champions */}
         <div className="mb-16">

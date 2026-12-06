@@ -1,45 +1,41 @@
-// One banner for every inner page: same title style, one photo per page.
-// One height on every page: 192px on phones, 288px on tablets and 320px on laptops.
-// It was 160 and 240 until December 2026; Reed found the photos tight at that height.
-// Schedule, Stats and Past Seasons had a shorter "compact" banner until Reed chose
-// "Match all banners" on December 6, 2026. Do not bring a second height back.
-// Reed approved building this in December 2026 after the site evaluation found
-// four banner heights and two title styles across the pages.
+// The header on every inner page: a slim forest band with one course photo washed
+// into it, the page title and one line under it. It is the same on every page by
+// construction: a page passes only its title and subtitle, never a photo or a height.
 //
-// A page with no photo passes no `image` and gets the plain forest band.
+// Reed chose this ("Direction 2") on December 6, 2026 after a look at college and
+// high school team sites. Before that every page had its own photo banner, cut to a
+// short wide slot. That cut is where titles landed on faces and heads were lost.
+// Photos now sit inside the page at their own shape (see PagePhoto.jsx).
 //
-// On wide screens the title sits on a solid forest panel at the left and the photo
-// starts to its right (see .page-banner-photo in index.css). Full-width, the title
-// landed on a player's face on four pages. Phones and tablets keep the photo
-// full-width: there the title falls below the faces.
+// The wash is a grayscale copy of the photo at low opacity over the forest color,
+// with a forest fade under the words. No blend modes, so it looks the same in every
+// browser. The photo is decoration: empty alt text, hidden from screen readers.
 import { responsive } from '../lib/responsiveImage'
 
-export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%' }) {
+// One wide course scene with people small in the frame. To change it, pick another
+// wide scene, add the file to BANNERS in ops/make-image-sizes.py, and run that script.
+const HEADER_PHOTO = '/images/2026/may-scenic-vista.webp'
+
+export default function PageBanner({ title, subtitle }) {
   return (
-    <div className="relative overflow-hidden bg-edina-forest h-48 md:h-72 xl:h-80">
-      {image && (
-      <div className="page-banner-photo absolute inset-0">
-        <img
-          {...responsive(image, '(min-width: 1024px) 74vw, 100vw')}
-          alt={alt}
-          fetchpriority="high"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: position }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
-        <div className="page-banner-fade absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent"></div>
-      </div>
-      )}
-      <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-        <div className="max-w-7xl mx-auto">
-          <h1
-            className="font-bold text-white uppercase text-3xl md:text-5xl"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-          >
-            {title}
-          </h1>
-          {subtitle && <p className="text-green-100 text-sm md:text-lg mt-1">{subtitle}</p>}
-        </div>
+    <div className="page-header relative isolate overflow-hidden bg-edina-forest">
+      <img
+        {...responsive(HEADER_PHOTO, '(min-width: 768px) 70vw, 100vw')}
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        className="page-header-photo absolute inset-0 -z-10 w-full h-full object-cover"
+      />
+      <div className="page-header-tone absolute inset-0 -z-10"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-28 md:h-36 lg:h-44 flex flex-col justify-end pb-4 md:pb-6">
+        <div className="w-10 md:w-16 h-[3px] md:h-1 bg-edina-gold mb-2 md:mb-3"></div>
+        <h1
+          className="font-bold text-white uppercase text-3xl md:text-5xl leading-none"
+          style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+        >
+          {title}
+        </h1>
+        {subtitle && <p className="text-green-100 text-sm md:text-lg mt-1 md:mt-2">{subtitle}</p>}
       </div>
     </div>
   )

@@ -5,6 +5,7 @@ import { defaultSeason, seasonInfo, pastSeasons } from '../data/seasons'
 import Scorecard from '../components/Scorecard'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
 
 // ── Add to Calendar component ──
 function AddToCalendar({ event }) {
@@ -1028,7 +1029,7 @@ function Schedule({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Schedule" description={`Edina Boys Golf ${yearFilter} schedule — varsity and JV events, dates, courses, and results all season long.`} path="/schedule" />
-          <PageBanner title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+          <PageBanner title={`${yearFilter} Schedule`} subtitle="Varsity and JV events, tee times and results" />
         </>
       )}
 
@@ -1191,6 +1192,7 @@ function Schedule({ season, embedded = false }) {
       </div>
       )}
     </div>
+      {!embedded && <PagePhoto src="/images/IMG_9149.webp" alt="An Edina player watching his shot" width={1560} height={1020} />}
     </div>
   )
 }

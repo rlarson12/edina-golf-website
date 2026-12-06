@@ -229,8 +229,7 @@
   },
   "/images/Action12.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1560
   },
@@ -282,30 +281,12 @@
     ],
     "w": 1200
   },
-  "/images/IMG_6742.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1920
-  },
-  "/images/IMG_8248.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1170
-  },
   "/images/IMG_9149.webp": {
     "sizes": [
       640,
       1200
     ],
     "w": 1560
-  },
-  "/images/IMG_9152.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1200
   },
   "/images/OffCourse2.webp": {
     "sizes": [
@@ -318,12 +299,6 @@
       640
     ],
     "w": 1024
-  },
-  "/images/School.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1184
   },
   "/images/Team1.webp": {
     "sizes": [
@@ -390,24 +365,6 @@
       640
     ],
     "w": 1600
-  },
-  "/images/Web 10.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1200
-  },
-  "/images/Web 6.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1125
-  },
-  "/images/Web 9.webp": {
-    "sizes": [
-      640
-    ],
-    "w": 1024
   },
   "/images/action/charlie-nielsen-chaska-action.webp": {
     "sizes": [
@@ -479,6 +436,12 @@
       1200
     ],
     "w": 1920
+  },
+  "/images/edina-high-school-wide.webp": {
+    "sizes": [
+      640
+    ],
+    "w": 1184
   },
   "/images/home-hero-dacotah-ridge-2026.webp": {
     "sizes": [

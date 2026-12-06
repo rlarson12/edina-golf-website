@@ -1,5 +1,6 @@
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
 function SupportTeam() {
   // 2027 captains' parents. Photos to come: add `photo` when they arrive.
   // Names only: Reed chose not to publish parents' contact details (Dec 2026).
@@ -119,7 +120,7 @@ function SupportTeam() {
   return (
     <div>
       <SEO title="Support Team" description="The families and volunteers behind Edina Boys Golf — captains' parents and program supporters." path="/support-team" />
-      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" image="/images/banner-studying-hole-dacotah-ridge-2026.webp" alt="An Edina player and an adult, seen from behind, studying the hole ahead at Dacotah Ridge, May 2026" position="center 71%" />
+      <PageBanner title="Support Team" subtitle="The families behind Edina Boys Golf" />
 
       <div className="page-container">
         {/* Captains Parents */}
@@ -132,6 +133,8 @@ function SupportTeam() {
           {captainsParents.map((member, index) => renderMemberCard(member, index, true))}
         </div>
       </div>
+
+      <PagePhoto inline src="/images/banner-studying-hole-dacotah-ridge-2026.webp" alt="An Edina player and an adult, seen from behind, studying the hole ahead at Dacotah Ridge, May 2026" width={1920} height={998} />
 
       {/* Finance */}
       <div>

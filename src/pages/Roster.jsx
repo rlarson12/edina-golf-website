@@ -2,11 +2,9 @@ import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { defaultSeason, seasonData, pastSeasons, FIRST_ROSTER_SEASON, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
-import { responsive } from '../lib/responsiveImage'
 import PageBanner from '../components/PageBanner'
+import PagePhoto from '../components/PagePhoto'
 
-// The three photos near the bottom are shown three across at every screen size.
-const STRIP_SIZES = '(min-width: 1280px) 400px, 33vw'
 
 // The Roster page shows one season: the current one (src/data/seasons.js).
 // The Past Seasons page renders this same component for an older season, with
@@ -493,6 +491,13 @@ function Roster({ season: seasonProp, embedded = false }) {
     )
   }
 
+  // One photo, shown whole, right after the captains. Until December 2026 a strip of
+  // three cropped action photos closed the page. Past Seasons embeds this page and
+  // shows no photo here.
+  const pagePhoto = !embedded && (
+    <PagePhoto inline gap="mb-6" src="/images/banner-walking-water-dacotah-ridge-2026.webp" alt="An Edina player carrying his bag past the water at Dacotah Ridge, May 2026" width={1920} height={960} />
+  )
+
   return (
     <div>
       {!embedded && (
@@ -508,9 +513,6 @@ function Roster({ season: seasonProp, embedded = false }) {
       <PageBanner
         title={`${season} Roster`}
         subtitle={isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
-        image="/images/banner-walking-water-dacotah-ridge-2026.webp"
-        alt="An Edina player carrying his bag past the water at Dacotah Ridge, May 2026"
-        position="center 57%"
       />
       </>
       )}
@@ -553,6 +555,7 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
+          {pagePhoto}
           <div className="card p-5 mb-6 border-l-4 border-edina-green">
             <h2 className="font-semibold text-gray-900">The {season} roster is set after tryouts</h2>
             <p className="text-sm text-gray-600 mt-1">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
@@ -607,6 +610,7 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
+          {pagePhoto}
           {/* Captains have the featured cards above, so the grid lists everyone else. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPlayers.filter(p => !p.isCaptain).map((player, index) => {
@@ -693,23 +697,6 @@ function Roster({ season: seasonProp, embedded = false }) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* Action Photos Strip */}
-      <div className="bg-edina-green py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-3 gap-4">
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_9149.webp', STRIP_SIZES)} alt="Action shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_9152.webp', STRIP_SIZES)} alt="Bunker shot" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <img {...responsive('/images/IMG_8248.webp', STRIP_SIZES)} alt="On course" loading="lazy" decoding="async" className="w-full h-full img-cover-top" />
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Player Stats Modal — only in live mode */}
