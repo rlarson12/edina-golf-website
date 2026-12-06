@@ -1,28 +1,28 @@
 import { useState, useMemo } from 'react'
-import golfData from '../data/golfData.json'
+import { defaultSeason, seasonData, rosterSeasons, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
 
 function Roster() {
   const [filter, setFilter] = useState('all')
   const [selectedPlayer, setSelectedPlayer] = useState(null)
 
-  // 2026 season transition logic
-  const players2026 = golfData.players2026 || []
-  const isPreSeason = players2026.length === 0
+  // Which season is on screen. Starts on the current season (src/data/seasons.js).
+  const [season, setSeason] = useState(defaultSeason)
+  const seasonTabs = useMemo(() => rosterSeasons(), [])
+  const sd = useMemo(() => seasonData(season), [season])
+  const players = sd.players
 
-  // Use 2026 players if available, fall back to 2025 for archive display
-  const players = isPreSeason ? (golfData.players || []) : players2026
+  // No roster posted for this season yet: show named captains and placeholders.
+  const isPreSeason = players.length === 0
+  const preSeasonCaptains = useMemo(() => (isPreSeason ? namedCaptains(season) : []), [isPreSeason, season])
 
-  // Use 2026 heatmap when roster is live, fall back to 2025
-  const activeHeatmap = !isPreSeason ? (golfData.heatmap2026 || golfData.heatmap) : golfData.heatmap
+  const activeHeatmap = sd.heatmap
   const allEventHeaders = activeHeatmap?.eventHeaders || []
 
   // Build event info map for holes lookup
   const eventInfoMap = useMemo(() => {
     const map = {}
-    const allEvents = !isPreSeason
-      ? [...(golfData.events2026 || []), ...(golfData.jvEvents2026 || [])]
-      : [...(golfData.events || []), ...(golfData.jvEvents || [])]
+    const allEvents = [...sd.events, ...sd.jvEvents]
     allEvents.forEach(event => {
       if (event.name) {
         map[event.name.toLowerCase()] = {
@@ -32,7 +32,7 @@ function Roster() {
       }
     })
     return map
-  }, [])
+  }, [sd])
 
   // Get holes for an event header
   const getEventHoles = (eventHeader) => {
@@ -68,22 +68,16 @@ function Roster() {
     return map
   }, [eventInfoMap, allEventHeaders])
 
-  // Generate 20 placeholder cards for pre-season: 10 Varsity + 10 JV
+  // Placeholder cards for pre-season. No varsity or JV labels: team sizes are not known yet.
   const placeholderPlayers = useMemo(() => {
     const cards = []
-    for (let i = 0; i < 10; i++) {
-      cards.push({ id: `varsity-${i}`, team: 'varsity' })
-    }
-    for (let i = 0; i < 10; i++) {
-      cards.push({ id: `jv-${i}`, team: 'jv' })
+    for (let i = 0; i < 12; i++) {
+      cards.push({ id: `open-${i}` })
     }
     return cards
   }, [])
 
-  const filteredPlaceholders = useMemo(() => {
-    if (filter === 'all') return placeholderPlayers
-    return placeholderPlayers.filter(p => p.team === filter)
-  }, [placeholderPlayers, filter])
+  const filteredPlaceholders = placeholderPlayers
 
   const filteredPlayers = useMemo(() => {
     if (filter === 'all') return players
@@ -141,9 +135,7 @@ function Roster() {
   //   2. Force individualFinish=null on partial results (defense-in-depth vs stale data)
   // Canonical presentation rule per Alfred 2026-05-12: never imply final result before final.
   const inProgressMultiDayEvents = useMemo(() => {
-    const allEvents = !isPreSeason
-      ? [...(golfData.events2026 || []), ...(golfData.jvEvents2026 || [])]
-      : [...(golfData.events || []), ...(golfData.jvEvents || [])]
+    const allEvents = [...sd.events, ...sd.jvEvents]
 
     // Group events by canonical base name (stripped of Day 1/Day 2/Final/R1/R2 suffix)
     const byBase = {}
@@ -167,14 +159,14 @@ function Roster() {
       if (someScored && someEmpty) inProgress.add(base)
     })
     return inProgress
-  }, [isPreSeason])
+  }, [sd])
 
   // Build supplemental lookup from playerStats2026 for individualFinish + matchResult
   // Also resolves Four-Ball pair results: each player in a pair inherits the pair's result
   const playerStats2026Extra = useMemo(() => {
     // Map eventId → MM/DD using both schedule lists
     const eventDateMap = {}
-    ;[...(golfData.schedule2026 || []), ...(golfData.jvSchedule2026 || [])].forEach(e => {
+    ;[...sd.schedule, ...sd.jvSchedule].forEach(e => {
       if (e.id && e.dateISO) {
         const parts = e.dateISO.split('-')
         eventDateMap[e.id] = `${parts[1]}/${parts[2]}`
@@ -184,7 +176,7 @@ function Roster() {
     // Build a player → mmdd → matchResult map from match play pair data in schedule
     // Covers Four-Ball: { pair: ["A", "B"], result: "Won 3&2" }
     const pairResultMap = {} // key: `playerName::mmdd` → result string
-    ;[...(golfData.schedule2026 || []), ...(golfData.jvSchedule2026 || [])].forEach(e => {
+    ;[...sd.schedule, ...sd.jvSchedule].forEach(e => {
       if (e.format !== 'matchplay' || !e.matches?.length || !e.dateISO) return
       const parts = e.dateISO.split('-')
       const mmdd = `${parts[1]}/${parts[2]}`
@@ -205,7 +197,7 @@ function Roster() {
     })
 
     const map = {}
-    ;(golfData.playerStats2026 || []).forEach(player => {
+    ;sd.playerStats.forEach(player => {
       player.scores.forEach(s => {
         const mmdd = eventDateMap[s.eventId]
         if (!mmdd) return
@@ -226,7 +218,7 @@ function Roster() {
     })
 
     return map
-  }, [])
+  }, [sd])
 
   // Look up event info (par, holes) by event name
   const lookupEventInfo = (eventName) => {
@@ -450,9 +442,58 @@ function Roster() {
     return Object.values(byGrade).sort((a, b) => b.grade - a.grade)
   }, [players])
 
+  // One captain card. Clickable when the season has stats to open; plain otherwise.
+  const renderCaptainCard = (player, i, clickable) => {
+    const weightedAvg = playerAveragesMap[player.name]
+    const body = (
+      <div className="flex items-start gap-4">
+            <div className="flex-shrink-0 w-16 h-16 rounded-full overflow-hidden ring-2 ring-edina-gold ring-offset-2 ring-offset-edina-forest">
+              {player.photo ? (
+                <img src={player.photo} alt={player.name} className="w-full h-full object-cover" style={{ objectPosition: player.photoPosition || 'center top' }} />
+              ) : (
+                <div className="w-full h-full bg-edina-green/30 flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">{player.name.split(' ').map(n => n[0]).join('')}</span>
+                </div>
+              )}
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <svg className="w-3.5 h-3.5 text-edina-gold" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+                <span className="text-xs font-bold text-edina-gold uppercase tracking-wider">Team Captain</span>
+              </div>
+              <h3 className="text-lg font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{player.name}</h3>
+              <p className="text-green-200 text-sm">{getGradeLabel(player.grade)} • Class of {player.gradYear}</p>
+              {weightedAvg && <p className="text-green-300 text-sm mt-1">Avg {weightedAvg.toFixed(1)}</p>}
+            </div>
+          </div>
+    )
+    return clickable ? (
+      <button
+        key={i}
+        onClick={() => setSelectedPlayer(player)}
+        className="bg-edina-forest text-white rounded-lg p-5 hover:bg-edina-forest/90 transition-colors text-left w-full"
+      >
+        {body}
+      </button>
+    ) : (
+      <div key={i} className="bg-edina-forest text-white rounded-lg p-5 text-left w-full">
+        {body}
+      </div>
+    )
+  }
+
   return (
     <div>
-      <SEO title="Roster" description="Meet the 2026 Edina Boys Golf roster — 13 varsity and 12 JV Hornets competing for a state title." path="/roster" players={players2026} />
+      <SEO
+        title="Roster"
+        description={isPreSeason
+          ? `The ${season} Edina Boys Golf roster is posted after tryouts.`
+          : `Meet the ${season} Edina Boys Golf roster — ${filterCounts.varsity} varsity and ${filterCounts.jv} JV Hornets competing for a state title.`}
+        path="/roster"
+        players={players}
+      />
       {/* Hero Section with Team Photo */}
       <div className="relative h-64 md:h-72 overflow-hidden">
         <img
@@ -465,16 +506,35 @@ function Roster() {
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
           <div className="max-w-7xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              2026 ROSTER
+              {`${season} ROSTER`}
             </h1>
-            <p className="text-green-200 text-lg">13 Varsity · 12 JV</p>
+            <p className="text-green-200 text-lg">
+              {isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
+            </p>
           </div>
         </div>
       </div>
 
       <div className="page-container">
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        {/* Season switch — only when more than one season has a roster page */}
+        {seasonTabs.length > 1 && (
+          <div className="inline-flex space-x-1 bg-gray-100 p-1 rounded-lg mb-4">
+            {seasonTabs.map(y => (
+              <button
+                key={y}
+                onClick={() => { setSeason(y); setFilter('all'); setSelectedPlayer(null) }}
+                className={`py-2 px-3 rounded-md text-sm font-medium transition-colors ${
+                  season === y ? 'bg-white text-edina-green shadow-sm' : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                {y} Season
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Filter Buttons — hidden until the season has a roster */}
+        <div className={isPreSeason ? 'hidden' : 'flex flex-wrap gap-2 mb-6'}>
           {[
             { value: 'all', label: 'All' },
             { value: 'varsity', label: 'Varsity' },
@@ -494,8 +554,26 @@ function Roster() {
           ))}
         </div>
 
-        {/* ── PRE-SEASON PLACEHOLDER GRID ── */}
+        {/* ── PRE-SEASON: named captains, a note, and placeholder cards ── */}
         {isPreSeason ? (
+          <>
+          {preSeasonCaptains.length > 0 && (
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <svg className="w-4 h-4 text-edina-gold" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+                <span className="text-sm font-bold text-gray-700 uppercase tracking-widest" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{season} Team Captains</span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {preSeasonCaptains.map((player, i) => renderCaptainCard(player, i, false))}
+              </div>
+            </div>
+          )}
+          <div className="card p-5 mb-6 border-l-4 border-edina-green">
+            <h2 className="font-semibold text-gray-900">The {season} roster is set after tryouts</h2>
+            <p className="text-sm text-gray-600 mt-1">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPlaceholders.map((placeholder) => (
               <div
@@ -516,18 +594,14 @@ function Roster() {
                       <h3 className="font-semibold text-gray-500">TBD</h3>
                     </div>
                     <div className="text-sm text-gray-500 mt-1">
-                      Photo coming soon
-                    </div>
-                    <div className="flex items-center gap-3 mt-2">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${getTeamBadge(placeholder.team)}`}>
-                        {placeholder.team === 'jv' ? 'JV' : 'Varsity'}
-                      </span>
+                      Named after tryouts
                     </div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+          </>
         ) : (
           /* ── LIVE ROSTER GRID ── */
           <>
@@ -538,42 +612,10 @@ function Roster() {
                 <svg className="w-4 h-4 text-edina-gold" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                 </svg>
-                <span className="text-sm font-bold text-gray-700 uppercase tracking-widest" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2026 Team Captains</span>
+                <span className="text-sm font-bold text-gray-700 uppercase tracking-widest" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{season} Team Captains</span>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                {filteredPlayers.filter(p => p.isCaptain).map((player, i) => {
-                  const weightedAvg = playerAveragesMap[player.name]
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => setSelectedPlayer(player)}
-                      className="bg-edina-forest text-white rounded-lg p-5 hover:bg-edina-forest/90 transition-colors text-left w-full"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-16 h-16 rounded-full overflow-hidden ring-2 ring-edina-gold ring-offset-2 ring-offset-edina-forest">
-                          {player.photo ? (
-                            <img src={player.photo} alt={player.name} className="w-full h-full object-cover" style={{ objectPosition: player.photoPosition || 'center top' }} />
-                          ) : (
-                            <div className="w-full h-full bg-edina-green/30 flex items-center justify-center">
-                              <span className="text-2xl font-bold text-white">{player.name.split(' ').map(n => n[0]).join('')}</span>
-                            </div>
-                          )}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <svg className="w-3.5 h-3.5 text-edina-gold" fill="currentColor" viewBox="0 0 24 24">
-                              <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                            </svg>
-                            <span className="text-xs font-bold text-edina-gold uppercase tracking-wider">Team Captain</span>
-                          </div>
-                          <h3 className="text-lg font-bold text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{player.name}</h3>
-                          <p className="text-green-200 text-sm">{getGradeLabel(player.grade)} • Class of {player.gradYear}</p>
-                          {weightedAvg && <p className="text-green-300 text-sm mt-1">Avg {weightedAvg.toFixed(1)}</p>}
-                        </div>
-                      </div>
-                    </button>
-                  )
-                })}
+                {filteredPlayers.filter(p => p.isCaptain).map((player, i) => renderCaptainCard(player, i, true))}
               </div>
             </div>
           )}
