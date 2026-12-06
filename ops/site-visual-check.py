@@ -6,8 +6,7 @@ Captures the full page (or just the hero/banner area, configurable per route)
 for every page on edinaboysgolf.com. Saves to /tmp/.
 
 Routes covered:
-  /, /recaps/, /roster, /schedule, /coaches, /history, /photos,
-  /team-info, /support-team
+  /, /roster, /schedule, /coaches, /history, /photos, /support-team
 
 Usage:
   python3 ops/site-visual-check.py                          # all routes, screenshots only
@@ -41,7 +40,6 @@ ROUTES = [
     ("/coaches", "coaches"),
     ("/history", "history"),
     ("/photos", "photos"),
-    ("/team-info", "team-info"),
     ("/support-team", "support-team"),
 ]
 

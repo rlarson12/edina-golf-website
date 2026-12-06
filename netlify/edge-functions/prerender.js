@@ -44,10 +44,6 @@ const PAGE_META = {
     title: 'Support Team | Edina Boys Golf',
     description: "The families and volunteers behind Edina Boys Golf — captains' parents and program supporters.",
   },
-  '/team-info': {
-    title: 'Team Info | Edina Boys Golf',
-    description: 'Edina High School Boys Golf program information — tryout process, team structure, and how to join the Hornets.',
-  },
 }
 
 export default async function handler(request, context) {

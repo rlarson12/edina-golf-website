@@ -7,7 +7,6 @@ import Schedule from './pages/Schedule'
 import Roster from './pages/Roster'
 import Coaches from './pages/Coaches'
 import SupportTeam from './pages/SupportTeam'
-import TeamInfo from './pages/TeamInfo'
 import History from './pages/History'
 import Photos from './pages/Photos'
 
@@ -25,7 +24,7 @@ function App() {
         <Route path="/coaches" element={<Coaches />} />
         <Route path="/support-team" element={<SupportTeam />} />
         <Route path="/support" element={<SupportTeam />} />
-        <Route path="/team-info" element={<TeamInfo />} />
+        <Route path="/team-info" element={<Navigate to="/" replace />} />
         <Route path="/history" element={<History />} />
         <Route path="/photos" element={<Photos />} />
         <Route
