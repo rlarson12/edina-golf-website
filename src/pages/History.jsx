@@ -168,8 +168,8 @@ function History() {
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/Jack%20state.webp"
-                alt="Jack Wetzel at State"
+                src="/images/jack-wetzel-minnesota.webp"
+                alt="Jack Wetzel reading a putt for the University of Minnesota"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
