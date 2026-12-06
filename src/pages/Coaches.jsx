@@ -148,7 +148,7 @@ function Coaches() {
   return (
     <div>
       <SEO title="Coaches" description="Meet the Edina Boys Golf coaching staff — Head Coach Tim Vernon and assistants leading a 10x Minnesota state championship program." path="/coaches" />
-      <PageBanner title="Coaches" subtitle="The leaders behind the Hornets" image="/images/Team8.webp" alt="Edina Boys Golf team at a tournament" position="center 27%" />
+      <PageBanner title="Coaches" subtitle="The leaders behind the Hornets" image="/images/coaches-banner-dacotah-ridge-2026.webp" alt="An Edina player talking with two coaches at Dacotah Ridge, May 2026" position="center top" />
 
       <div className="page-container">
         {/* Varsity Coaches */}

@@ -1183,7 +1183,7 @@ A photo that cannot pass at all four widths does not ship. Say so and propose an
 | Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo `unnamed.webp` is still in the repo, unused. |
 | Roster | `Team1.webp` | Green polos, tall hero 40-50vh |
 | Recaps | `Web 9.webp` | Sunset/water, tall hero |
-| Coaches | existing | Player with Edina bag, tall hero |
+| Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches at Dacotah Ridge, May 2026 (Reed confirmed the men are coaches). Cropped so the caps sit just under the top edge; standard banner, position top |
 | Support Team | existing | White polos by water at sunset, tall hero |
 | Photos | existing | tall hero |
 | Schedule | condensed (~20vh) | utility page, no large image |

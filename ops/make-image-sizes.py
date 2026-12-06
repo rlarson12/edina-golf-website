@@ -45,7 +45,7 @@ BANNERS = [
     "IMG_9149.webp",     # Schedule
     "Team1.webp",        # Roster
     "Action12.webp",     # Stats
-    "Team8.webp",        # Coaches
+    "coaches-banner-dacotah-ridge-2026.webp",  # Coaches
     "Team4.webp",        # Support Team
     "School.webp",       # History
     "Team3.webp",        # Photos

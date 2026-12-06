@@ -384,8 +384,7 @@
   },
   "/images/Team8.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1600
   },
@@ -448,6 +447,13 @@
       640
     ],
     "w": 1800
+  },
+  "/images/coaches-banner-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
   },
   "/images/home-hero-dacotah-ridge-2026.webp": {
     "sizes": [
