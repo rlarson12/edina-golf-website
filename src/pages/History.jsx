@@ -15,7 +15,7 @@ function History() {
 
   const collegeGolfers = [
     { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Committed for Fall 2027' },
-    { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: '' },
+    { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: '2x MIAC Athlete of the Week as a freshman (Sept. 2026)' },
     { gradYear: '2025', player: 'Torger Ohe', college: 'University of Minnesota', notes: 'Individual State Champion - 2024' },
     { gradYear: '2025', player: 'Sam LaFrenz', college: 'Gustavus Adolphus College', notes: '' },
     { gradYear: '2024', player: 'Gavin Sendar', college: 'Wesleyan University', notes: '' },
@@ -105,7 +105,7 @@ function History() {
             <p className="text-gray-600 mt-3">Edina golfers who continued their careers at the collegiate level</p>
           </div>
 
-          {/* Featured Photos */}
+          {/* Featured Photos. Rule (Dec 2026, pending Reed's pick): players in college golf this season, top three by profile. */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
@@ -115,7 +115,7 @@ function History() {
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/65 to-transparent px-4 pb-4 pt-8">
                 <p className="text-white font-semibold">Torger Ohe</p>
                 <p className="text-green-200 text-sm">University of Minnesota</p>
               </div>
@@ -128,22 +128,22 @@ function History() {
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/65 to-transparent px-4 pb-4 pt-8">
                 <p className="text-white font-semibold">Jimmy Abdo</p>
                 <p className="text-green-200 text-sm">Huntingdon College</p>
               </div>
             </div>
             <div className="relative rounded-lg overflow-hidden shadow-lg group">
               <img
-                src="/images/jack-wetzel-minnesota.webp"
-                alt="Jack Wetzel reading a putt for the University of Minnesota"
+                src="/images/sander-ohe-bethel.webp"
+                alt="Sander Ohe putting for Bethel University"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                <p className="text-white font-semibold">Jack Wetzel</p>
-                <p className="text-green-200 text-sm">University of Minnesota</p>
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/65 to-transparent px-4 pb-4 pt-8">
+                <p className="text-white font-semibold">Sander Ohe</p>
+                <p className="text-green-200 text-sm">Bethel University</p>
               </div>
             </div>
           </div>
