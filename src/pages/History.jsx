@@ -100,7 +100,7 @@ function History() {
           </div>
         </div>
 
-        <PagePhoto inline gap="mb-16" src="/images/edina-high-school-wide.webp" alt="Edina High School" width={1184} height={592} />
+        <PagePhoto inline firstScreen gap="mb-16" src="/images/edina-high-school-wide.webp" alt="Edina High School" width={1184} height={592} />
 
         {/* Individual State Champions */}
         <div className="mb-16">

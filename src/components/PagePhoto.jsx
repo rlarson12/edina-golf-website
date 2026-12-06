@@ -9,6 +9,10 @@ import { responsive } from '../lib/responsiveImage'
 //                         space below it; match the gap the page uses between sections.
 //   <PagePhoto />         closing a page, after the page container
 //
+// Set `firstScreen` when the photo shows on a laptop's first screen (Roster, Support
+// Team, History): it is then the biggest thing the visitor is waiting for, so it loads
+// right away instead of lazily.
+//
 // Pass the file's real width and height so the page does not jump while it loads.
 // A photo is never taller than MAX_HEIGHT, so it fits on a laptop screen in one look:
 // a 2:1 photo fills the content width, a 3:2 photo sits centered at about 960 px wide.
@@ -17,14 +21,15 @@ import { responsive } from '../lib/responsiveImage'
 const SIZES = '(min-width: 1280px) 1216px, 100vw'
 const MAX_HEIGHT = 640
 
-export default function PagePhoto({ src, alt, width, height, inline = false, gap = 'mb-12' }) {
+export default function PagePhoto({ src, alt, width, height, inline = false, gap = 'mb-12', firstScreen = false }) {
   const img = (
     <img
       {...responsive(src, SIZES)}
       alt={alt}
       width={width}
       height={height}
-      loading="lazy"
+      loading={firstScreen ? undefined : 'lazy'}
+      fetchpriority={firstScreen ? 'high' : undefined}
       decoding="async"
       className="block w-full h-auto mx-auto rounded-lg"
       style={{ maxWidth: `${Math.round((MAX_HEIGHT * width) / height)}px` }}

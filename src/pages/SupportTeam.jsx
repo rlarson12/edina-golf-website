@@ -134,7 +134,7 @@ function SupportTeam() {
         </div>
       </div>
 
-      <PagePhoto inline src="/images/banner-studying-hole-dacotah-ridge-2026.webp" alt="An Edina player and an adult, seen from behind, studying the hole ahead at Dacotah Ridge, May 2026" width={1920} height={998} />
+      <PagePhoto inline firstScreen src="/images/banner-studying-hole-dacotah-ridge-2026.webp" alt="An Edina player and an adult, seen from behind, studying the hole ahead at Dacotah Ridge, May 2026" width={1920} height={998} />
 
       {/* Finance */}
       <div>

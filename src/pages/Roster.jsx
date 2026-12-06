@@ -495,7 +495,7 @@ function Roster({ season: seasonProp, embedded = false }) {
   // three cropped action photos closed the page. Past Seasons embeds this page and
   // shows no photo here.
   const pagePhoto = !embedded && (
-    <PagePhoto inline gap="mb-6" src="/images/banner-walking-water-dacotah-ridge-2026.webp" alt="An Edina player carrying his bag past the water at Dacotah Ridge, May 2026" width={1920} height={960} />
+    <PagePhoto inline firstScreen gap="mb-6" src="/images/banner-walking-water-dacotah-ridge-2026.webp" alt="An Edina player carrying his bag past the water at Dacotah Ridge, May 2026" width={1920} height={960} />
   )
 
   return (
