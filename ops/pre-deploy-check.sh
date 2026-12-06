@@ -111,7 +111,11 @@ run_required "Schedule Consistency Check" "$OPS/schedule-consistency-check.py" -
 # 6. Data shapes and cross-array consistency
 run_required "Smoke Test" "$OPS/smoke-test.py"
 
-# 7. Nothing private in the files that are about to be public
+# 7. The pages agree with each other: same rounds and averages on Home, Stats
+#    and Roster, every scored event in the score matrix, date labels match dates
+run_required "Page Comparison Check" "$OPS/page-comparison-check.py" --repo "$REPO_ROOT"
+
+# 8. Nothing private in the files that are about to be public
 run_required "Secret Scan" "$OPS/secret-scan.py" --all
 
 echo ""
