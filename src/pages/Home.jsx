@@ -42,6 +42,13 @@ const HERO_PHOTO = {
 // How wide the four photo squares are shown: four across on a computer, two on a phone.
 // The photo behind the state titles band near the bottom of the page: a wide scene
 // with one player small in the frame, so the words have open grass to sit on.
+// Off-course photos for the "More Than A Team" section. All three are close to 4:3.
+const OFF_COURSE_PHOTOS = [
+  { src: '/images/2026/team-dinner-2026-05-25.webp', alt: 'The team at dinner on a patio, May 2026', width: 1221, height: 919 },
+  { src: '/images/OffCourse3.webp', alt: 'Six players on a dock at sunset', width: 1024, height: 768 },
+  { src: '/images/OffCourse2.webp', alt: 'Players in sombreros around a restaurant table', width: 1125, height: 855 },
+]
+
 const TITLES_PHOTO = {
   src: '/images/2026/may-green-fountain-scenic.webp',
   alt: 'An Edina player crouched on a green, reading a putt beside a pond',
@@ -554,10 +561,32 @@ function Home() {
         )}
       </section>
 
+      {/* More Than A Team: off-course photos, shown whole. Reed, December 2026: these add
+          depth and show the team as a family, so they stay on Home. The first one is the
+          most recent. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 md:pb-14">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>More Than A Team</h2>
+        <div className="w-16 h-1 bg-edina-green mt-2 mb-6 rounded-full"></div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {OFF_COURSE_PHOTOS.map((photo, i) => (
+            <img
+              key={photo.src}
+              {...responsive(photo.src, i === 0 ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 33vw, 50vw')}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-auto rounded-lg aspect-[4/3] object-cover ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}
+            />
+          ))}
+        </div>
+      </section>
+
       {/* State titles band: one wide photo, shown inside the page width so it stays sharp,
-          with the title years set in the open grass at the bottom. Reed chose this in
-          December 2026 in place of the "More Than A Team" photo collage. The years come
-          from src/data/titles.js, the same list the History page uses. */}
+          with the title years set in the open grass at the bottom. Added with the
+          December 2026 redesign. The years come from src/data/titles.js, the same list
+          the History page uses. */}
       <section className="bg-edina-forest">
         <div className="titles-band relative isolate overflow-hidden max-w-7xl mx-auto min-h-[420px] md:min-h-[500px] flex flex-col justify-end">
           <img

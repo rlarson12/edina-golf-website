@@ -1189,6 +1189,7 @@ To change a page's photo: put the file in `public/images/`, change the `src`, `a
 |------|-------|-------|
 | Home, top | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Laptops show a 3:1 band, position 50% 66%. |
 | Home, titles band | `2026/may-green-fountain-scenic.webp` | A player reading a putt beside a pond. The file is 1220 px wide, so the band is held to 1280 px and its sides fade into the green on wider screens. On phones the photo fills the top of the band and the words sit on solid green below it. |
+| Home, More Than A Team | `2026/team-dinner-2026-05-25.webp`, `OffCourse3.webp`, `OffCourse2.webp` | Off-course photos. Reed, December 2026: they add depth and show the team as a family, so keep an off-course section on Home. Most recent first. `OffCourse2.webp` has a video-player icon baked into its corner; replace it if a clean original turns up. |
 | Roster | `banner-walking-water-dacotah-ridge-2026.webp` | A player carrying his bag past the water. After the captains. |
 | Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches (Reed confirmed the men are coaches). Between Varsity and Junior Varsity. |
 | Support Team | `banner-studying-hole-dacotah-ridge-2026.webp` | A player and an adult from behind. Who the adult is is not recorded. Between Captains' Parents and Finance. |
