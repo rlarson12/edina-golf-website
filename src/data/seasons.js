@@ -12,8 +12,9 @@ export const FIRST_SEASON = 2025
 export const SEASON_INFO = {
   2027: {
     captains: ['Chase Larson', 'Charlie Nielsen'],
-    // MSHSL 2026-27 activity calendar: first day of the boys golf season.
-    opens: 'March 22',
+    // MSHSL 2026-27 activity calendar: first day the league allows golf practice.
+    // This is the league date, not Edina's tryout date, which comes from the coach.
+    leagueStart: 'March 22, 2027',
   },
 }
 

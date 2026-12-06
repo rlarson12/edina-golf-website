@@ -467,10 +467,13 @@ function Home() {
               </svg>
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {info.opens ? `${season} Season Opens ${info.opens}` : `${season} Season`}
+              {`${season} Season`}
             </h3>
             {info.captains?.length > 0 && (
               <p className="text-gray-900 font-medium mb-2">Captains: {info.captains.join(' and ')}</p>
+            )}
+            {info.leagueStart && (
+              <p className="text-gray-600 max-w-xl mx-auto mb-2">The MSHSL golf season starts {info.leagueStart}. Edina's tryout dates will be posted here.</p>
             )}
             <p className="text-gray-600 max-w-xl mx-auto">The roster posts after tryouts and the schedule posts when it is released. Results and leaderboards return with the first event.</p>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4">

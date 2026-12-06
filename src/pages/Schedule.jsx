@@ -1129,8 +1129,8 @@ function Schedule() {
             <h2 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
               The {nextSeason} schedule posts here when it is released
             </h2>
-            {seasonInfo(nextSeason).opens && (
-              <p className="text-gray-600">The season opens {seasonInfo(nextSeason).opens}.</p>
+            {seasonInfo(nextSeason).leagueStart && (
+              <p className="text-gray-600">The MSHSL golf season starts {seasonInfo(nextSeason).leagueStart}. Edina's tryout dates will follow.</p>
             )}
             <button
               onClick={() => setYearFilter('2026')}
