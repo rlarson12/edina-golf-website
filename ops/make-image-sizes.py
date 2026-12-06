@@ -49,6 +49,7 @@ BANNERS = [
     "Team4.webp",        # Support Team
     "School.webp",       # History
     "Team3.webp",        # Photos
+    "past-seasons-banner-team-photo.webp",  # Past Seasons
 ]
 
 

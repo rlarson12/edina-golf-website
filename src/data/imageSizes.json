@@ -461,5 +461,12 @@
       1200
     ],
     "w": 1920
+  },
+  "/images/past-seasons-banner-team-photo.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
   }
 }
