@@ -102,6 +102,39 @@ img.page-header-photo {
   }
 }
 
+/* Photo band (PhotoBand.jsx): a photo layered into a forest band with content on top.
+   Phones: the photo is a strip across the top of the band that fades down into solid
+   forest, and the words start where the green is solid, so no word sits on a person.
+   Tablets and up: the photo starts at --split and fades left into solid forest where
+   the words are. */
+img.photo-band-photo {
+  bottom: auto;
+  height: 9rem;
+  object-position: var(--pos-sm, center);
+}
+.photo-band-tone {
+  background-image: linear-gradient(180deg, rgba(15, 58, 37, 0) 0, rgba(15, 58, 37, 0) 4.75rem, #0F3A25 9rem);
+}
+.photo-band-content {
+  margin-top: 7.5rem;
+}
+@media (min-width: 768px) {
+  img.photo-band-photo {
+    bottom: 0;
+    height: 100%;
+    left: var(--split, 46%);
+    width: calc(100% - var(--split, 46%));
+    object-position: var(--pos, center);
+  }
+  .photo-band-tone {
+    background-image: linear-gradient(90deg, #0F3A25 0%, #0F3A25 var(--split, 46%), rgba(15, 58, 37, 0.55) calc(var(--split, 46%) + 11%), rgba(15, 58, 37, 0) calc(var(--split, 46%) + 30%));
+  }
+  .photo-band-content {
+    margin-top: 0;
+    width: calc(var(--split, 46%) + 5%);
+  }
+}
+
 /* Home page state titles band (Home.jsx): the photo stays in full color and a forest
    fade rises from the bottom, where the words sit. On phones the photo fills only the
    top of the band and the words sit on solid forest below it, so the heading never

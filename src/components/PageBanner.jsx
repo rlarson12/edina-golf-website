@@ -5,7 +5,7 @@
 // Reed chose this ("Direction 2") on December 6, 2026 after a look at college and
 // high school team sites. Before that every page had its own photo banner, cut to a
 // short wide slot. That cut is where titles landed on faces and heads were lost.
-// Photos now sit inside the page at their own shape (see PagePhoto.jsx).
+// Photos now sit inside the page, layered into bands with content (see PhotoBand.jsx).
 //
 // The wash is a grayscale copy of the photo at low opacity over the forest color,
 // with a forest fade under the words. No blend modes, so it looks the same in every

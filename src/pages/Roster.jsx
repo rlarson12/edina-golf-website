@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { defaultSeason, seasonData, pastSeasons, FIRST_ROSTER_SEASON, namedCaptains } from '../data/seasons'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
-import PagePhoto from '../components/PagePhoto'
+import PhotoBand from '../components/PhotoBand'
 
 
 // The Roster page shows one season: the current one (src/data/seasons.js).
@@ -491,12 +491,12 @@ function Roster({ season: seasonProp, embedded = false }) {
     )
   }
 
-  // One photo, shown whole, right after the captains. Until December 2026 a strip of
-  // three cropped action photos closed the page. Past Seasons embeds this page and
-  // shows no photo here.
-  const pagePhoto = !embedded && (
-    <PagePhoto inline firstScreen gap="mb-6" src="/images/banner-walking-water-dacotah-ridge-2026.webp" alt="An Edina player carrying his bag past the water at Dacotah Ridge, May 2026" width={1920} height={960} />
-  )
+  // The page photo is layered into a band that carries the page's own words (see
+  // PhotoBand). Past Seasons embeds this page and shows the plain cards instead.
+  const ROSTER_PHOTO = {
+    src: '/images/banner-walking-water-dacotah-ridge-2026.webp',
+    alt: 'An Edina player carrying his bag past the water at Dacotah Ridge, May 2026',
+  }
 
   return (
     <div>
@@ -555,16 +555,15 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
-          {pagePhoto}
-          <div className="card p-5 mb-6 border-l-4 border-edina-green">
-            <h2 className="font-semibold text-gray-900">The {season} roster is set after tryouts</h2>
-            <p className="text-sm text-gray-600 mt-1">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
+          <PhotoBand {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>The {season} roster is set after tryouts</h2>
+            <p className="text-green-100 mt-2">Varsity and JV players, photos and scoring averages are posted here once the coaches name the team.</p>
             {lastRosterSeason && (
-              <Link to={`/past-seasons/${lastRosterSeason}?view=roster`} className="inline-flex items-center gap-1 text-sm font-semibold text-edina-green hover:underline mt-2">
+              <Link to={`/past-seasons/${lastRosterSeason}?view=roster`} className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-green-100 mt-3">
                 See the {lastRosterSeason} roster →
               </Link>
             )}
-          </div>
+          </PhotoBand>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPlaceholders.map((placeholder) => (
               <div
@@ -610,7 +609,6 @@ function Roster({ season: seasonProp, embedded = false }) {
               </div>
             </div>
           )}
-          {pagePhoto}
           {/* Captains have the featured cards above, so the grid lists everyone else. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPlayers.filter(p => !p.isCaptain).map((player, index) => {
@@ -683,7 +681,7 @@ function Roster({ season: seasonProp, embedded = false }) {
         )}
 
         {/* Class Breakdown — built from the roster itself, hidden in pre-season */}
-        {!isPreSeason && (
+        {!isPreSeason && embedded && (
           <div className="mt-8 card p-6">
             <h3 className="font-semibold text-gray-900 mb-4">Class Breakdown</h3>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5">
@@ -696,6 +694,20 @@ function Roster({ season: seasonProp, embedded = false }) {
               ))}
             </div>
           </div>
+        )}
+        {!isPreSeason && !embedded && (
+          <PhotoBand {...ROSTER_PHOTO} split="52%" position="58% 30%" phonePosition="62% 30%" className="mt-8">
+            <h3 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Class Breakdown</h3>
+            <dl className="mt-4 grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5">
+              {classBreakdown.map(c => (
+                <div key={c.gradYear}>
+                  <dd className="text-3xl font-bold leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{c.count}</dd>
+                  <dt className="text-sm text-white mt-1">{c.label}</dt>
+                  <div className="text-xs text-green-100">Class of {c.gradYear}</div>
+                </div>
+              ))}
+            </dl>
+          </PhotoBand>
         )}
       </div>
 

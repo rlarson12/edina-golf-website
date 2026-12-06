@@ -1,7 +1,6 @@
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
-import PagePhoto from '../components/PagePhoto'
 import Schedule from './Schedule'
 import Stats from './Stats'
 import Roster from './Roster'
@@ -100,7 +99,6 @@ function PastSeasons() {
           </>
         )}
       </div>
-      <PagePhoto src="/images/2026/may-team-silhouette-tee.webp" alt="Edina players and their bags on a tee, seen against the sky, May 2026" width={1280} height={855} />
     </div>
   )
 }

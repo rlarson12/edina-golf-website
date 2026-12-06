@@ -604,7 +604,7 @@ function Home() {
               {championshipYears.length} state team titles
             </h2>
             <ul className="mt-3 md:mt-4 flex flex-wrap gap-2 md:gap-2.5" aria-label="Title years">
-              {[...championshipYears].sort((a, b) => a - b).map(year => (
+              {championshipYears.map(year => (
                 <li
                   key={year}
                   className="titles-band-year px-2 md:px-3 py-0.5 rounded text-lg md:text-2xl font-semibold"

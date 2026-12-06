@@ -1,6 +1,6 @@
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
-import PagePhoto from '../components/PagePhoto'
+import PhotoBand from '../components/PhotoBand'
 import { championshipYears } from '../data/titles'
 function History() {
 
@@ -39,68 +39,32 @@ function History() {
       <PageBanner title="Program History" subtitle="A legacy of excellence" />
 
       <div className="page-container">
-        {/* State Championships Section */}
-        <div className="mb-16">
-          <div className="text-center mb-10">
-            {/* Championship Header */}
-            <div className="inline-block">
-              <h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold text-edina-green mb-2"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              >
-                10x State Champions
-              </h2>
-              <div className="w-32 h-1 bg-edina-gold mx-auto rounded-full"></div>
-            </div>
-            <p className="text-gray-600 mt-5 max-w-2xl mx-auto">
-              Edina has won {championshipYears.length} state team titles, the first in {firstTitle} and the most recent in {latestTitle}.
-            </p>
-          </div>
-
-          {/* Championship Years */}
-          <div className="flex flex-wrap justify-center gap-3 md:gap-4 max-w-4xl mx-auto">
+        {/* State titles, on a photo band: the school fades in behind the years.
+            Until December 2026 this was a centered block of gold tiles and stat cards. */}
+        <PhotoBand src="/images/edina-high-school-wide.webp" alt="Edina High School" split="60%" position="22% center" phonePosition="30% center" className="mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold uppercase leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10x State Champions</h2>
+          <p className="text-green-100 mt-3">
+            Edina has won {championshipYears.length} state team titles, the first in {firstTitle} and the most recent in {latestTitle}.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2 md:gap-2.5" aria-label="Title years">
             {championshipYears.map((year) => (
-              <div
-                key={year}
-                className="relative group"
-              >
-                <div className="bg-gradient-to-br from-edina-gold to-yellow-600 text-white font-bold text-lg md:text-xl px-5 py-3 md:px-6 md:py-4 rounded-lg shadow-lg transform transition-all duration-200 hover:scale-105 hover:shadow-xl"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-                >
-                  {year}
-                </div>
-                {/* Trophy icon on hover */}
-                <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <svg className="w-6 h-6 text-edina-gold drop-shadow" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C13.1 2 14 2.9 14 4H19C19 2.9 19.9 2 21 2V4H22V8C22 9.1 21.1 10 20 10H19.8C19.3 11.2 18.4 12.3 17.2 13C17.7 13.9 18 14.9 18 16C18 19.3 15.3 22 12 22S6 19.3 6 16C6 14.9 6.3 13.9 6.8 13C5.6 12.3 4.7 11.2 4.2 10H4C2.9 10 2 9.1 2 8V4H3V2C4.1 2 5 2.9 5 4H10C10 2.9 10.9 2 12 2ZM4 8H4.4C4.2 7.4 4 6.7 4 6H4V8ZM20 8V6H20C20 6.7 19.8 7.4 19.6 8H20ZM12 4C8.7 4 6 6.7 6 10S8.7 16 12 16 18 13.3 18 10 15.3 4 12 4Z"/>
-                  </svg>
-                </div>
+              <li key={year} className="titles-band-year px-2 md:px-3 py-0.5 rounded text-lg md:text-2xl font-semibold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{year}</li>
+            ))}
+          </ul>
+          <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 max-w-xl">
+            {[
+              [championshipYears.length, 'State Titles'],
+              [new Date().getFullYear() - 1954, 'Years of History'],
+              [4, 'Titles Since 2014'],
+              [2, 'Back-to-Back Titles'],
+            ].map(([value, label]) => (
+              <div key={label}>
+                <dd className="text-3xl md:text-4xl font-bold leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{value}</dd>
+                <dt className="text-sm text-green-100 mt-1">{label}</dt>
               </div>
             ))}
-          </div>
-
-          {/* Championship Stats */}
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-gold-dark" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10</div>
-              <div className="text-sm text-gray-600 break-words">State Titles</div>
-            </div>
-            <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{new Date().getFullYear() - 1954}</div>
-              <div className="text-sm text-gray-600 break-words">Years of History</div>
-            </div>
-            <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>4</div>
-              <div className="text-sm text-gray-600 break-words">Titles Since 2014</div>
-            </div>
-            <div className="card p-4 md:p-6 min-h-[100px] text-center flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-edina-green" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2</div>
-              <div className="text-sm text-gray-600 break-words">Back-to-Back Titles</div>
-            </div>
-          </div>
-        </div>
-
-        <PagePhoto inline firstScreen gap="mb-16" src="/images/edina-high-school-wide.webp" alt="Edina High School" width={1184} height={592} />
+          </dl>
+        </PhotoBand>
 
         {/* Individual State Champions */}
         <div className="mb-16">

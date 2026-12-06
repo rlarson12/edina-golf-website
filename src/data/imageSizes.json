@@ -104,8 +104,7 @@
   },
   "/images/2026/may-team-silhouette-tee.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1280
   },
@@ -388,13 +387,6 @@
     "w": 1920
   },
   "/images/banner-walking-water-dacotah-ridge-2026.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1920
-  },
-  "/images/coaches-banner-dacotah-ridge-2026.webp": {
     "sizes": [
       640,
       1200

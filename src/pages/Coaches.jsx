@@ -1,6 +1,5 @@
 import SEO from '../components/SEO'
 import PageBanner from '../components/PageBanner'
-import PagePhoto from '../components/PagePhoto'
 function Coaches() {
   const varsityCoaches = [
     {
@@ -162,8 +161,6 @@ function Coaches() {
           {varsityCoaches.map((coach, index) => renderCoachCard(coach, index))}
         </div>
       </div>
-
-      <PagePhoto inline src="/images/coaches-banner-dacotah-ridge-2026.webp" alt="An Edina player talking with two coaches at Dacotah Ridge, May 2026" width={1920} height={798} />
 
       {/* JV Coaches */}
       <div>
