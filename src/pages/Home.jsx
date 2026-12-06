@@ -24,6 +24,18 @@ const schedule2026 = [
   { id: '2026-12', date: '2026-06-09', dateFormatted: 'Jun 9-10',  event: 'MSHSL Boys AAA State Tournament',    course: 'Bunker Hills', isMultiDay: true, note: 'Peter Bennett qualified as an individual (T4 at Sections, -2)' },
 ]
 
+// The photo across the top of Home. Since December 2026 it is a wide scene from the latest
+// season with the name on the sky, not a posed team photo, so it does not date the page.
+// To swap it: crop the new photo to about 2:1, at least 1920px wide, with clear sky in the top
+// third and the people in the lower half, save it under public/images, and change src here.
+// On a laptop the slot is 16:5, so only the middle band of the photo shows; position picks the band.
+// Photo: warm-up at Dacotah Ridge, Lakeville South Invitational, May 2026.
+const HERO_PHOTO = {
+  src: '/images/home-hero-dacotah-ridge-2026.webp',
+  alt: 'Edina players warming up on the practice green at Dacotah Ridge, May 2026',
+  position: 'center 60%',
+}
+
 // How wide the four photo squares are shown: four across on a computer, two on a phone.
 const COLLAGE_SIZES = '(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw'
 
@@ -228,53 +240,43 @@ function Home() {
   return (
     <div>
       <SEO path="/" />
-      {/* Hero Section */}
-      <section className="relative bg-edina-forest">
-        {/* Background Image */}
+      {/* Hero: one wide photo with the program name on the sky. The photo is set in HERO_PHOTO above. */}
+      <section className="relative bg-edina-forest lg:aspect-[16/5]">
         <img
-          {...responsive('/images/unnamed.webp', '100vw')}
-          alt=""
+          {...responsive(HERO_PHOTO.src, '100vw')}
+          alt={HERO_PHOTO.alt}
           fetchpriority="high"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 60%' }}
+          style={{ objectPosition: HERO_PHOTO.position }}
         />
-        {/* Dark gradient — stronger for text legibility on mobile */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-        {/* NOTE: Hero is aspect-ratio sensitive — source photo is 4:3. Min-height set to ~680px on desktop so background-position is not load-bearing. Do not reduce hero height or the crop will break. */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 md:pt-20 md:pb-24 lg:min-h-[680px] flex flex-col justify-start">
-          <div className="text-center">
-            {/* Credential line above the headline. The headline is the season's motto when the
-                coach and captains have set one (src/data/seasons.js), and the program name until then.
-                "Chasing 11." was retired by Reed in December 2026. */}
-            <p className="text-base md:text-xl text-white mb-3 max-w-2xl mx-auto font-medium tracking-wide" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
-              10× Minnesota State Champions • Est. 1954
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 6px rgba(0,0,0,0.7)' }}>
-              {info.motto || 'Edina Boys Golf'}
-            </h1>
-            {whatsNext && (
-              <Link
-                to={whatsNext.to}
-                data-whats-next
-                className="hidden md:inline-flex items-center justify-center gap-x-2 rounded-full bg-black/55 hover:bg-black/70 backdrop-blur-sm px-4 py-2 text-base text-white transition-colors"
-              >
-                <span className="font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
-                <span>{whatsNext.text}</span>
-                <span className="font-semibold underline underline-offset-2">{whatsNext.link} →</span>
-              </Link>
-            )}
-          </div>
+        {/* Darker at the top, where the words sit, and clear over the players */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/10" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 md:pt-12 md:pb-48 lg:pb-0 text-center">
+          {/* Credential line above the headline. The headline is the season's motto when the
+              coach and captains have set one (src/data/seasons.js), and the program name until then.
+              "Chasing 11." was retired by Reed in December 2026. */}
+          <p className="text-base md:text-xl text-white font-medium tracking-wide" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
+            10× Minnesota State Champions • Est. 1954
+          </p>
+          <h1 className="mt-2 text-5xl md:text-7xl font-extrabold uppercase text-white leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}>
+            {info.motto || 'Edina Boys Golf'}
+          </h1>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-50 to-transparent"></div>
       </section>
 
-      {/* On phones the line sits under the photo so it does not cover the players */}
+      {/* The what's-next line sits under the photo at every size so it never covers the players */}
       {whatsNext && (
-        <Link to={whatsNext.to} className="md:hidden block bg-edina-forest text-white text-center text-sm px-4 py-3">
-          <span className="block font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
-          <span className="block">{whatsNext.text}</span>
-          <span className="block font-semibold underline underline-offset-2 mt-0.5">{whatsNext.link} →</span>
-        </Link>
+        <div className="bg-edina-forest text-center px-4 py-3">
+          <Link
+            to={whatsNext.to}
+            data-whats-next
+            className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-lg hover:bg-white/10 px-4 py-2.5 text-sm md:text-base text-white transition-colors"
+          >
+            <span className="font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
+            <span>{whatsNext.text}</span>
+            <span className="font-semibold underline underline-offset-2">{whatsNext.link} →</span>
+          </Link>
+        </div>
       )}
 
       {/* Up Next - 2026 Season */}

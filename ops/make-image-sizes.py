@@ -41,7 +41,7 @@ MIN_WIDTH_TO_RESIZE = 1000
 
 # Photos shown full width at the top of a page.
 BANNERS = [
-    "unnamed.webp",      # Home
+    "home-hero-dacotah-ridge-2026.webp",  # Home (HERO_PHOTO in Home.jsx)
     "IMG_9149.webp",     # Schedule
     "Team1.webp",        # Roster
     "Action12.webp",     # Stats
