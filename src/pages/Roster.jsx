@@ -611,8 +611,9 @@ function Roster() {
               </div>
             </div>
           )}
+          {/* Captains have the featured cards above, so the grid lists everyone else. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPlayers.map((player, index) => {
+            {filteredPlayers.filter(p => !p.isCaptain).map((player, index) => {
               const weightedAvg = playerAveragesMap[player.name]
 
               return (
