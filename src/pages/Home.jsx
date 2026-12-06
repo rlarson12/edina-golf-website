@@ -196,6 +196,31 @@ function Home() {
       .slice(0, 4)
   }, [])
 
+  // One line under the hero that says what comes next, all year.
+  // In season: the next event. Between seasons: when golf starts again.
+  // Dates come from the schedule and from seasons.js (the MSHSL league start),
+  // never typed here.
+  const whatsNext = useMemo(() => {
+    const dateOf = (e) => e.dateISO || (e.date ? e.date.substring(0, 10) : '')
+    const next = [...upcomingVarsity, ...upcomingJV].sort((a, b) => dateOf(a).localeCompare(dateOf(b)))[0]
+    if (next) {
+      return { label: 'Next', text: `${next.dateFormatted} · ${next.event} · ${next.course}`, to: '/schedule', link: 'Full schedule' }
+    }
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const startOf = (year) => {
+      const leagueStart = seasonInfo(year).leagueStart
+      return leagueStart && new Date(leagueStart) >= today ? leagueStart : null
+    }
+    if (!hasSeason2026Results && startOf(season)) {
+      return { label: `${season} season`, text: `MSHSL golf starts ${startOf(season)}.`, to: '/roster', link: `${season} roster` }
+    }
+    if (hasSeason2026Results && startOf(season + 1)) {
+      return { label: `${season} season complete`, text: `MSHSL golf starts again ${startOf(season + 1)}.`, to: '/stats', link: `${season} results` }
+    }
+    return null
+  }, [upcomingVarsity, upcomingJV, season, hasSeason2026Results])
+
   return (
     <div>
       <SEO path="/" />
@@ -218,10 +243,30 @@ function Home() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", textShadow: '0 2px 6px rgba(0,0,0,0.7)' }}>
               Chasing 11.
             </h1>
+            {whatsNext && (
+              <Link
+                to={whatsNext.to}
+                data-whats-next
+                className="hidden md:inline-flex items-center justify-center gap-x-2 rounded-full bg-black/55 hover:bg-black/70 backdrop-blur-sm px-4 py-2 text-base text-white transition-colors"
+              >
+                <span className="font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
+                <span>{whatsNext.text}</span>
+                <span className="font-semibold underline underline-offset-2">{whatsNext.link} →</span>
+              </Link>
+            )}
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-50 to-transparent"></div>
       </section>
+
+      {/* On phones the line sits under the photo so it does not cover the players */}
+      {whatsNext && (
+        <Link to={whatsNext.to} className="md:hidden block bg-edina-forest text-white text-center text-sm px-4 py-3">
+          <span className="block font-bold uppercase tracking-wide text-edina-gold">{whatsNext.label}</span>
+          <span className="block">{whatsNext.text}</span>
+          <span className="block font-semibold underline underline-offset-2 mt-0.5">{whatsNext.link} →</span>
+        </Link>
+      )}
 
       {/* Up Next - 2026 Season */}
       {(upcomingVarsity.length > 0 || upcomingJV.length > 0) && (
@@ -495,13 +540,6 @@ function Home() {
             More Than A Team
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            <div className="col-span-2 row-span-2 relative rounded-lg overflow-hidden">
-              <img src="/images/unnamed.webp" alt="Team photo" className="w-full h-full img-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <p className="text-lg font-bold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>BROTHERHOOD</p>
-              </div>
-            </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
               <img src="/images/Web%206.webp" alt="Team dinner" className="w-full h-full img-cover" />
             </div>
@@ -512,27 +550,7 @@ function Home() {
               <img src="/images/IMG_6742.webp" alt="Team by water" className="w-full h-full img-cover" />
             </div>
             <div className="relative rounded-lg overflow-hidden aspect-square">
-              <img src="/images/Web%207.webp" alt="Team at course" className="w-full h-full img-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Action Photo Strip */}
-      <section className="py-8 bg-white overflow-hidden">
-        <div className="flex gap-4 animate-none">
-          <div className="flex gap-4 min-w-full justify-center">
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/IMG_9149.webp" alt="Action shot" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/IMG_9152.webp" alt="Bunker shot" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
-              <img src="/images/Web%2010.webp" alt="Medal winners" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div className="relative w-72 h-56 rounded-lg overflow-hidden shadow-lg flex-shrink-0 hidden md:block">
-              <img src="/images/IMG_8248.webp" alt="On the course" className="w-full h-full img-cover-top hover:scale-105 transition-transform duration-300" />
+              <img src="/images/Web%2010.webp" alt="Medal winners" className="w-full h-full img-cover-top" />
             </div>
           </div>
         </div>
