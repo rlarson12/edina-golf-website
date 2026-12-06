@@ -14,7 +14,7 @@ function History() {
   const latestTitle = Math.max(...championshipYears)
 
   const collegeGolfers = [
-    { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Committed for Fall 2027' },
+    { gradYear: 2027, player: 'Chase Larson', college: 'Florida Gulf Coast University', notes: 'Signed for Fall 2027' },
     { gradYear: 2026, player: 'Sander Ohe', college: 'Bethel University', notes: '2x MIAC Athlete of the Week as a freshman (Sept. 2026)' },
     { gradYear: '2025', player: 'Torger Ohe', college: 'University of Minnesota', notes: 'Individual State Champion - 2024' },
     { gradYear: '2025', player: 'Sam LaFrenz', college: 'Gustavus Adolphus College', notes: '' },
