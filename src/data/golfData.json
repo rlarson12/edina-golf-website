@@ -10479,24 +10479,6 @@
           "individualFinish": "T24"
         },
         {
-          "score": 92,
-          "event": "Minnewaska JV Invite Day 1",
-          "eventDate": "2026-05-08",
-          "holes": 18,
-          "par": 72,
-          "eventId": "2026-JV4-D1",
-          "toPar": 20
-        },
-        {
-          "score": 85,
-          "event": "Minnewaska JV Invite Day 2",
-          "eventDate": "2026-05-09",
-          "holes": 18,
-          "par": 72,
-          "eventId": "2026-JV4-D2",
-          "toPar": 13
-        },
-        {
           "eventId": "2026-JV-MAY13",
           "score": 72,
           "individualFinish": "1st"
@@ -10569,24 +10551,6 @@
           "eventId": "2026-V9",
           "score": 77,
           "individualFinish": "T8"
-        },
-        {
-          "score": 84,
-          "event": "Minnewaska JV Invite Day 1",
-          "eventDate": "2026-05-08",
-          "holes": 18,
-          "par": 72,
-          "eventId": "2026-JV4-D1",
-          "toPar": 12
-        },
-        {
-          "score": 82,
-          "event": "Minnewaska JV Invite Day 2",
-          "eventDate": "2026-05-09",
-          "holes": 18,
-          "par": 72,
-          "eventId": "2026-JV4-D2",
-          "toPar": 10
         },
         {
           "eventId": "2026-JV-MAY11-PREP",
