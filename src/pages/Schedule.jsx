@@ -1192,7 +1192,7 @@ function Schedule({ season, embedded = false }) {
       </div>
       )}
     </div>
-      {!embedded && <PagePhoto src="/images/IMG_9149.webp" alt="An Edina player watching his shot" width={1560} height={1020} />}
+      {!embedded && <PagePhoto src="/images/2026/may-par3-over-water.webp" alt="An Edina player hitting a tee shot over a pond while three teammates watch, May 2026" width={1250} height={855} />}
     </div>
   )
 }

@@ -79,7 +79,8 @@
   },
   "/images/2026/may-par3-over-water.webp": {
     "sizes": [
-      640
+      640,
+      1200
     ],
     "w": 1250
   },
@@ -103,7 +104,8 @@
   },
   "/images/2026/may-team-silhouette-tee.webp": {
     "sizes": [
-      640
+      640,
+      1200
     ],
     "w": 1280
   },
@@ -275,13 +277,6 @@
     ],
     "w": 1200
   },
-  "/images/IMG_9149.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1560
-  },
   "/images/OffCourse2.webp": {
     "sizes": [
       640
@@ -377,13 +372,6 @@
       640
     ],
     "w": 1800
-  },
-  "/images/banner-fairway-walk-dacotah-ridge-2026.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1920
   },
   "/images/banner-putt-read-dacotah-ridge-2026.webp": {
     "sizes": [

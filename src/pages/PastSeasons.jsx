@@ -100,7 +100,7 @@ function PastSeasons() {
           </>
         )}
       </div>
-      <PagePhoto src="/images/banner-fairway-walk-dacotah-ridge-2026.webp" alt="An Edina player with his bag on a fairway at Dacotah Ridge, May 2026" width={1920} height={1163} />
+      <PagePhoto src="/images/2026/may-team-silhouette-tee.webp" alt="Edina players and their bags on a tee, seen against the sky, May 2026" width={1280} height={855} />
     </div>
   )
 }

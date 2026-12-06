@@ -43,12 +43,12 @@ MIN_WIDTH_TO_RESIZE = 1000
 # whole photo inside each page (PagePhoto). The name is from when these were banners.
 BANNERS = [
     "home-hero-dacotah-ridge-2026.webp",  # Home (HERO_PHOTO in Home.jsx)
-    "IMG_9149.webp",     # Schedule
+    "2026/may-par3-over-water.webp",  # Schedule
     "banner-walking-water-dacotah-ridge-2026.webp",  # Roster
     "banner-putt-read-dacotah-ridge-2026.webp",  # Stats
     "coaches-banner-dacotah-ridge-2026.webp",  # Coaches
     "banner-studying-hole-dacotah-ridge-2026.webp",  # Support Team
-    "banner-fairway-walk-dacotah-ridge-2026.webp",  # Past Seasons
+    "2026/may-team-silhouette-tee.webp",  # Past Seasons
 ]
 
 

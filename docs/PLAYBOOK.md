@@ -1194,9 +1194,9 @@ To change a page's photo: put the file in `public/images/`, change the `src`, `a
 | Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches (Reed confirmed the men are coaches). Between Varsity and Junior Varsity. |
 | Support Team | `banner-studying-hole-dacotah-ridge-2026.webp` | A player and an adult from behind. Who the adult is is not recorded. Between Captains' Parents and Finance. |
 | History | `edina-high-school-wide.webp` | The school, cut to 2:1 from the old `School.webp` (1184 px wide, so slightly soft on large screens). After the state titles. |
-| Schedule | `IMG_9149.webp` | One player watching his shot. At the end of the page. |
+| Schedule | `2026/may-par3-over-water.webp` | A tee shot over a pond with three teammates watching, May 2026. At the end of the page. Replaced a 2025 photo in December 2026. |
 | Stats | `banner-putt-read-dacotah-ridge-2026.webp` | A player crouched reading a putt. At the end of the page. |
-| Past Seasons | `banner-fairway-walk-dacotah-ridge-2026.webp` | A player with his bag on a fairway. At the end of the page. |
+| Past Seasons | `2026/may-team-silhouette-tee.webp` | Players and bags on a tee against the sky, May 2026. At the end of the page. |
 
 The Dacotah Ridge photos are 1920 px crops of Steve Colby's originals from May 2026.
 
