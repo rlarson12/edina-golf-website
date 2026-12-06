@@ -42,7 +42,7 @@ function History() {
         {/* State titles, on a photo band: the school fades in behind the years.
             Until December 2026 this was a centered block of gold tiles and stat cards. */}
         <PhotoBand firstScreen src="/images/edina-high-school-wide.webp" alt="Edina High School" split="60%" position="22% center" phonePosition="30% center" className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold uppercase leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10x State Champions</h2>
+          <h2 className="text-3xl md:text-5xl font-bold uppercase leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>10× State Champions</h2>
           <p className="text-green-100 mt-3">
             Edina has won {championshipYears.length} state team titles, the first in {firstTitle} and the most recent in {latestTitle}.
           </p>

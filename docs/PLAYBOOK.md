@@ -1193,7 +1193,7 @@ How it is built:
 | Page | Photo | Where it sits |
 |------|-------|---------------|
 | Home, top | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Laptops show a 3:1 band, position 50% 66%. |
-| Home, More Than A Team | `2026/team-dinner-2026-05-25.webp`, `OffCourse3.webp`, `OffCourse2.webp` | Off-course photos, most recent first. `OffCourse2.webp` has a video-player icon baked into its corner; replace it if a clean original turns up. |
+| Home, More Than A Team | `2026/team-dinner-2026-05-25.webp`, `OffCourse3.webp`, `OffCourse2.webp` | Off-course photos, most recent first. `OffCourse2.webp` is a screenshot of a video; it was cut on Dec 6, 2026 to drop the player icon and black bar at the bottom. Replace it if a clean original turns up. |
 | Home, titles band | `2026/may-green-fountain-scenic.webp` | A player reading a putt beside a pond. The file is 1220 px wide, so the band is held to 1280 px and its sides fade into the green on wider screens. |
 | History | `edina-high-school-wide.webp` | Behind the state titles block (heading, years, four numbers). A 2:1 cut of the old `School.webp`, whose original had an AI tool's mark in one corner. |
 | History, college photos | `torger-ohe-minnesota.webp`, `jimmy-abdo-tee-shot.webp`, `sander-ohe-bethel.webp` | Three tiles under "Hornets Playing at the Next Level". Rule (Reed, Dec 6, 2026): players in college golf this season, the three with the highest profile, and Reed decides who they are. A player who finishes college comes off the photos and stays in the table. Jack Wetzel came off for Sander Ohe on that date. The college photos belong to the schools. |

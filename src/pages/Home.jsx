@@ -46,7 +46,7 @@ const HERO_PHOTO = {
 const OFF_COURSE_PHOTOS = [
   { src: '/images/2026/team-dinner-2026-05-25.webp', alt: 'The team at dinner on a patio, May 2026', width: 1221, height: 919 },
   { src: '/images/OffCourse3.webp', alt: 'Six players on a dock at sunset', width: 1024, height: 768 },
-  { src: '/images/OffCourse2.webp', alt: 'Players in sombreros around a restaurant table', width: 1125, height: 855 },
+  { src: '/images/OffCourse2.webp', alt: 'Players in sombreros around a restaurant table', width: 953, height: 715 },
 ]
 
 const TITLES_PHOTO = {
