@@ -1028,7 +1028,7 @@ function Schedule({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Schedule" description={`Edina Boys Golf ${yearFilter} schedule — varsity and JV events, dates, courses, and results all season long.`} path="/schedule" />
-          <PageBanner compact title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
+          <PageBanner title={`${yearFilter} Schedule`} image="/images/IMG_9149.webp" alt="An Edina player watching his shot" position="center 40%" />
         </>
       )}
 

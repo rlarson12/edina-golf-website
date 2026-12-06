@@ -1178,7 +1178,7 @@ A photo that cannot pass at all four widths does not ship. Say so and propose an
 
 ### Current hero photo assignments
 
-Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets and 320px on laptops. Schedule, Stats and Past Seasons use the compact banner (128px and 160px). A banner photo needs its faces inside a band about a quarter of the photo's height.
+Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets and 320px on laptops, on every page. Schedule, Stats and Past Seasons had a shorter banner until December 6, 2026, when Reed chose "Match all banners". One part of the site looks the same on every page unless Reed approved the difference. A banner photo needs its faces inside a band about a quarter of the photo's height.
 
 | Page | Photo | Notes |
 |------|-------|-------|
@@ -1188,8 +1188,8 @@ Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets
 | Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches at Dacotah Ridge, May 2026 (Reed confirmed the men are coaches). Cropped so the caps sit just under the top edge; standard banner, position top |
 | Support Team | existing | White polos by water at sunset, tall hero |
 | Photos | existing | tall hero |
-| Schedule | condensed (~20vh) | utility page, no large image |
-| Stats | condensed (~20vh) | utility page, leaderboard above fold |
+| Schedule | `IMG_9149.webp` | One player watching his shot. Same banner height as every other page, position center 40% |
+| Stats | `Action12.webp` | Two players on a putting green. Same banner height as every other page, position center 45% |
 | History | condensed (~20vh) | utility page, content is the hero |
 
 ## 13. Year-specific code and the pre-season changeover

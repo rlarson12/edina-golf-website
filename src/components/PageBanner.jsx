@@ -1,8 +1,8 @@
 // One banner for every inner page: same title style, one photo per page.
-// Two heights: the standard one, and `compact` for the data pages (Schedule, Stats),
-// which lead with the data and keep the photo thin (playbook section 12).
-// The standard banner is 192px on phones, 288px on tablets and 320px on laptops. It was
-// 160 and 240 until December 2026; Reed found the photos tight at that height.
+// One height on every page: 192px on phones, 288px on tablets and 320px on laptops.
+// It was 160 and 240 until December 2026; Reed found the photos tight at that height.
+// Schedule, Stats and Past Seasons had a shorter "compact" banner until Reed chose
+// "Match all banners" on December 6, 2026. Do not bring a second height back.
 // Reed approved building this in December 2026 after the site evaluation found
 // four banner heights and two title styles across the pages.
 //
@@ -14,9 +14,9 @@
 // full-width: there the title falls below the faces.
 import { responsive } from '../lib/responsiveImage'
 
-export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%', compact = false }) {
+export default function PageBanner({ title, subtitle, image, alt, position = 'center 40%' }) {
   return (
-    <div className={`relative overflow-hidden bg-edina-forest ${compact ? 'h-32 md:h-40' : 'h-48 md:h-72 xl:h-80'}`}>
+    <div className="relative overflow-hidden bg-edina-forest h-48 md:h-72 xl:h-80">
       {image && (
       <div className="page-banner-photo absolute inset-0">
         <img
@@ -33,7 +33,7 @@ export default function PageBanner({ title, subtitle, image, alt, position = 'ce
       <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
         <div className="max-w-7xl mx-auto">
           <h1
-            className={`font-bold text-white uppercase ${compact ? 'text-3xl md:text-4xl' : 'text-3xl md:text-5xl'}`}
+            className="font-bold text-white uppercase text-3xl md:text-5xl"
             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
           >
             {title}

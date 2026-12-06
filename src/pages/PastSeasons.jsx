@@ -46,7 +46,7 @@ function PastSeasons() {
         description="Edina Boys Golf past seasons: schedules, results and stats from earlier years."
         path="/past-seasons"
       />
-      <PageBanner compact title="Past Seasons" subtitle="Schedules, results and stats from earlier years" />
+      <PageBanner title="Past Seasons" subtitle="Schedules, results and stats from earlier years" />
 
       <div className="page-container">
         {years.length === 0 ? (

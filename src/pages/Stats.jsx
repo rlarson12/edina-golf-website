@@ -375,7 +375,7 @@ function Stats({ season, embedded = false }) {
       {!embedded && (
         <>
           <SEO title="Stats" description={`${year} Edina Boys Golf stats — individual scoring averages, team leaderboard, and score matrix updated after every event.`} path="/stats" />
-          <PageBanner compact title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
+          <PageBanner title="Stats & Leaderboard" image="/images/Action12.webp" alt="Two Edina players on a putting green" position="center 45%" />
         </>
       )}
 
