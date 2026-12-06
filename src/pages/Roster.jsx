@@ -19,7 +19,7 @@ function Roster({ season: seasonProp, embedded = false }) {
   const sd = useMemo(() => seasonData(season), [season])
   const players = sd.players
 
-  // No roster posted for this season yet: show named captains and placeholders.
+  // No roster posted for this season yet: show named captains and a note.
   const isPreSeason = players.length === 0
   const preSeasonCaptains = useMemo(() => (isPreSeason ? namedCaptains(season) : []), [isPreSeason, season])
 
@@ -74,17 +74,6 @@ function Roster({ season: seasonProp, embedded = false }) {
     })
     return map
   }, [eventInfoMap, allEventHeaders])
-
-  // Placeholder cards for pre-season. No varsity or JV labels: team sizes are not known yet.
-  const placeholderPlayers = useMemo(() => {
-    const cards = []
-    for (let i = 0; i < 12; i++) {
-      cards.push({ id: `open-${i}` })
-    }
-    return cards
-  }, [])
-
-  const filteredPlaceholders = placeholderPlayers
 
   const filteredPlayers = useMemo(() => {
     if (filter === 'all') return players
@@ -539,7 +528,7 @@ function Roster({ season: seasonProp, embedded = false }) {
           ))}
         </div>
 
-        {/* ── PRE-SEASON: named captains, a note, and placeholder cards ── */}
+        {/* ── PRE-SEASON: named captains and a note. No placeholder cards. ── */}
         {isPreSeason ? (
           <>
           {preSeasonCaptains.length > 0 && (
@@ -564,33 +553,6 @@ function Roster({ season: seasonProp, embedded = false }) {
               </Link>
             )}
           </PhotoBand>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPlaceholders.map((placeholder) => (
-              <div
-                key={placeholder.id}
-                className="card-static p-5 text-left w-full"
-              >
-                <div className="flex items-start gap-4">
-                  {/* Placeholder Avatar */}
-                  <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-gray-200 to-gray-100 rounded-full flex items-center justify-center border-2 border-gray-200">
-                    <svg className="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-grow min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold text-gray-600">TBD</h3>
-                    </div>
-                    <div className="text-sm text-gray-500 mt-1">
-                      Named after tryouts
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
           </>
         ) : (
           /* ── LIVE ROSTER GRID ── */
