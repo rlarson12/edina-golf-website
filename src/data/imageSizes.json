@@ -351,15 +351,13 @@
   },
   "/images/Team3.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1920
   },
   "/images/Team4.webp": {
     "sizes": [
-      640,
-      1200
+      640
     ],
     "w": 1920
   },
@@ -447,6 +445,34 @@
     ],
     "w": 1800
   },
+  "/images/banner-fairway-walk-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/banner-putt-read-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/banner-studying-hole-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
+  "/images/banner-walking-water-dacotah-ridge-2026.webp": {
+    "sizes": [
+      640,
+      1200
+    ],
+    "w": 1920
+  },
   "/images/coaches-banner-dacotah-ridge-2026.webp": {
     "sizes": [
       640,
@@ -460,19 +486,5 @@
       1200
     ],
     "w": 1920
-  },
-  "/images/past-seasons-banner-team-photo.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1920
-  },
-  "/images/roster-banner-team-2026.webp": {
-    "sizes": [
-      640,
-      1200
-    ],
-    "w": 1280
   }
 }

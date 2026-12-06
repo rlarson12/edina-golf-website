@@ -46,7 +46,7 @@ function PastSeasons() {
         description="Edina Boys Golf past seasons: schedules, results and stats from earlier years."
         path="/past-seasons"
       />
-      <PageBanner title="Past Seasons" subtitle="Schedules, results and stats from earlier years" image="/images/past-seasons-banner-team-photo.webp" alt="An Edina team photo from an earlier season" position="center 40%" />
+      <PageBanner title="Past Seasons" subtitle="Schedules, results and stats from earlier years" image="/images/banner-fairway-walk-dacotah-ridge-2026.webp" alt="An Edina player with his bag on a fairway at Dacotah Ridge, May 2026" position="center 55%" />
 
       <div className="page-container">
         {years.length === 0 ? (
