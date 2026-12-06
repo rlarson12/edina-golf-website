@@ -64,7 +64,6 @@ function AddToCalendar({ event }) {
 
   return (
     <div ref={ref} className="relative" onClick={(e) => e.stopPropagation()}>
-      <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
       <button
         onClick={() => setOpen(o => !o)}
         className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-edina-green border border-gray-200 hover:border-edina-green/40 rounded px-2 py-1 transition-colors"
@@ -989,6 +988,7 @@ function Schedule() {
 
   return (
     <div>
+      <SEO title="Schedule" description="Edina Boys Golf 2026 schedule — varsity and JV events, dates, courses, and results all season long." path="/schedule" />
       {/* Hero Banner with Action Photo */}
       <div className="relative h-32 md:h-40 overflow-hidden">
         <img

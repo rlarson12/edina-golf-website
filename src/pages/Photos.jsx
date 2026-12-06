@@ -193,7 +193,7 @@ function Photos() {
           </h3>
           <div className="flex items-center justify-between text-sm text-gray-600">
             <span>{album.date}</span>
-            <span>{isEmpty ? 'Coming soon' : `${album.photos.length} photos`}</span>
+            <span>{isEmpty ? 'Coming soon' : `${album.photos.length} ${album.photos.length === 1 ? 'photo' : 'photos'}`}</span>
           </div>
         </div>
       </button>
@@ -287,7 +287,7 @@ function Photos() {
             {/* Album Header */}
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900">{selectedAlbum.title}</h2>
-              <p className="text-gray-600">{selectedAlbum.date} • {selectedAlbum.photos.length} photos</p>
+              <p className="text-gray-600">{selectedAlbum.date} • {selectedAlbum.photos.length} {selectedAlbum.photos.length === 1 ? 'photo' : 'photos'}</p>
             </div>
 
             {/* Photos Grid */}

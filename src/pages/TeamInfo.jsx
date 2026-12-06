@@ -26,7 +26,7 @@ function TeamInfo() {
         <div className="max-w-4xl mx-auto space-y-8">
         {/* 2026 Season Info */}
         <section className="card p-6 md:p-8">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2026 Season</h1>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>2026 Season</h2>
 
           <div className="space-y-4">
             {/* Roster Size */}

@@ -48,18 +48,6 @@ function History() {
         {/* State Championships Section */}
         <div className="mb-16">
           <div className="text-center mb-10">
-            {/* MSHSL Logo */}
-            <div className="flex justify-center mb-6">
-              <img
-                src="/images/mshsl.webp"
-                alt="MSHSL"
-                className="h-24 md:h-32 object-contain"
-                onError={(e) => {
-                  e.target.style.display = 'none'
-                }}
-              />
-            </div>
-
             {/* Championship Header */}
             <div className="inline-block">
               <h2
