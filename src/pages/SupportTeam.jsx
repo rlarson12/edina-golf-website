@@ -1,24 +1,17 @@
 import SEO from '../components/SEO'
 function SupportTeam() {
+  // 2027 captains' parents. Photos to come: add `photo` when they arrive.
+  // Contact details are added only once Reed confirms what gets published.
   const captainsParents = [
-    {
-      name: 'Jeff & Alley Ohe',
-      photo: '/images/Captains Parents - Ohes.webp',
-      email: 'jeffandalleyohe@gmail.com',
-      contacts: [
-        { name: 'Alley', phone: '612-670-0322' },
-        { name: 'Jeff', phone: '612-859-2726' },
-      ],
-    },
-    {
-      name: 'Steve & Kristi Colby',
-      photo: '/images/Captains Parents - Colbys.webp',
-      contacts: [
-        { name: 'Kristi', phone: '612-590-2984' },
-        { name: 'Steve', phone: '612-910-0708' },
-      ],
-    },
+    { name: 'Reed Larson & Lorrie Mizuko' },
+    { name: 'Jeff & Laura Nielsen' },
   ]
+
+  // Couples ("A & B") show both first initials; a single name shows first and last.
+  const initialsFor = (name) =>
+    name.includes(' & ')
+      ? name.split(' & ').map(part => part.trim()[0]).join(' & ')
+      : name.split(' ').slice(0, 2).map(n => n[0]).join('')
 
   const finance = [
     {
@@ -38,18 +31,20 @@ function SupportTeam() {
         <div className={`rounded-full overflow-hidden bg-gray-100 mb-4 ${
           large ? 'w-40 h-40 md:w-52 md:h-52' : 'w-28 h-28 md:w-36 md:h-36'
         }`}>
-          <img
-            src={member.photo}
-            alt={member.name}
-            className="w-full h-full object-cover object-top"
-            onError={(e) => {
-              e.target.style.display = 'none'
-              e.target.nextSibling.style.display = 'flex'
-            }}
-          />
-          <div className="w-full h-full bg-edina-green items-center justify-center hidden">
+          {member.photo && (
+            <img
+              src={member.photo}
+              alt={member.name}
+              className="w-full h-full object-cover object-top"
+              onError={(e) => {
+                e.target.style.display = 'none'
+                e.target.nextSibling.style.display = 'flex'
+              }}
+            />
+          )}
+          <div className={`w-full h-full bg-edina-green items-center justify-center ${member.photo ? 'hidden' : 'flex'}`}>
             <span className={`font-bold text-white ${large ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'}`}>
-              {member.name.split(' ').slice(0, 2).map(n => n[0]).join('')}
+              {initialsFor(member.name)}
             </span>
           </div>
         </div>
@@ -57,10 +52,10 @@ function SupportTeam() {
         {/* Info */}
         <h3 className="text-lg font-bold text-gray-900">{member.name}</h3>
         {member.role && <p className="text-edina-green font-medium">{member.role}</p>}
-        <div className="mb-4"></div>
 
         {/* Contact */}
-        <div className="border-t border-gray-100 pt-4 w-full space-y-2">
+        {(member.email || member.phone || member.contacts || member.venmo) && (
+        <div className="border-t border-gray-100 mt-4 pt-4 w-full space-y-2">
           {member.email && (
             <a
               href={`mailto:${member.email}`}
@@ -113,6 +108,7 @@ function SupportTeam() {
             </a>
           )}
         </div>
+        )}
       </div>
     </div>
   )
