@@ -508,9 +508,9 @@ function Roster({ season: seasonProp, embedded = false }) {
       <PageBanner
         title={`${season} Roster`}
         subtitle={isPreSeason ? 'Roster posts after tryouts' : `${filterCounts.varsity} Varsity · ${filterCounts.jv} JV`}
-        image="/images/Team1.webp"
-        alt="Edina Boys Golf Team"
-        position="center 27%"
+        image="/images/roster-banner-team-2026.webp"
+        alt="Six Edina players in a team photo, May 2026"
+        position="center top"
       />
       </>
       )}

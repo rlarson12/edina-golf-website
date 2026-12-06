@@ -43,7 +43,7 @@ MIN_WIDTH_TO_RESIZE = 1000
 BANNERS = [
     "home-hero-dacotah-ridge-2026.webp",  # Home (HERO_PHOTO in Home.jsx)
     "IMG_9149.webp",     # Schedule
-    "Team1.webp",        # Roster
+    "roster-banner-team-2026.webp",  # Roster
     "Action12.webp",     # Stats
     "coaches-banner-dacotah-ridge-2026.webp",  # Coaches
     "Team4.webp",        # Support Team

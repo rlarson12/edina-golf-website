@@ -1183,7 +1183,7 @@ Inner-page banners (`PageBanner.jsx`) are 192px tall on phones, 288px on tablets
 | Page | Photo | Notes |
 |------|-------|-------|
 | Home | `home-hero-dacotah-ridge-2026.webp` | Warm-up at Dacotah Ridge, May 2026. Wide scene with the name on the sky, cropped to about 5:3 at 1920px with the group filling the width; laptops show a 3:1 band, position 50% 66%. Set in `HERO_PHOTO` at the top of `Home.jsx`. The older team photo that was here until December 2026 is now the Past Seasons banner. |
-| Roster | `Team1.webp` | Green polos, tall hero 40-50vh |
+| Roster | `roster-banner-team-2026.webp` | Six players in green, May 2026 (cut from `2026/may-team-portrait-6.webp`, top 5% trimmed so the faces clear the title on tablets); position center top. Replaced the 2025 photo `Team1.webp` in December 2026 because Reed wanted the most current team photo. Swap it for a 2027 team photo once the roster is set. |
 | Recaps | `Web 9.webp` | Sunset/water, tall hero |
 | Coaches | `coaches-banner-dacotah-ridge-2026.webp` | A player talking with two coaches at Dacotah Ridge, May 2026 (Reed confirmed the men are coaches). Cropped so the caps sit just under the top edge; standard banner, position top |
 | Support Team | existing | White polos by water at sunset, tall hero |
