@@ -73,7 +73,7 @@ How deep to go: a score night runs steps 1 to 5 and 7 to 10. Photos or content r
 1. **Know what is going out.** Read the full diff against `main` and list every page it touches. Nothing unrelated rides along unless Reed has been told. Check open pull requests for work that should ship in the same deploy.
 2. **Run `npm run check`.** Every check passes. Never skip or switch off a check to get a pass.
 3. **The new data is right and nothing else moved.** Check each new number, name and date against its source. Read the data diff line by line.
-4. **The data reached every place it shows:** Home, Schedule, Stats, Roster, and Past Seasons for an older year. Work out the scoring average by hand for at least two players. Home, Stats and Roster show the same average for every player, and every date matches its day of the week (section 7, rule 10).
+4. **The data reached every place it shows:** Home, Schedule, Stats, Roster, and Past Seasons for an older year. Work out the scoring average by hand for at least two players. The page comparison check in step 2 confirms that Home, Stats and Roster show the same average for every player and that date labels match their dates (section 7, rule 10); read its output.
 5. **Look at it** on the preview or a local build: every changed page at phone (390) and laptop (1440), plus tablet (820) and wide (1920) for any photo or layout change.
 6. **Design and message review.** Look at it as a first-time visitor would. Is it current, and which season is showing? Put the same part of every page side by side: it looks the same everywhere unless Reed approved the difference. Every judgment call is asked as its own question, one at a time, before step 9. Give the honest opinion, including "this page is only OK".
 7. **Privacy.** The repo is public and the players are students. Nothing personal beyond name, grade and team.
@@ -109,7 +109,7 @@ It lives outside the repo, is readable only by its owner (`chmod 600`), and its 
 - `pre-commit` runs `ops/secret-scan.py --staged` and blocks the commit on any finding.
 - `pre-push` runs `ops/pre-deploy-check.sh` before any push to `main` and blocks the push if it fails.
 
-**The pre-deploy check** (`bash ops/pre-deploy-check.sh`, or `npm run check` to build first) runs the image quality gate, image format and size checks, build size checks, the schedule consistency check, the smoke test, and a secret scan of every tracked file. Every check is required. A missing script, package, or interpreter fails the gate. Nothing is skipped.
+**The pre-deploy check** (`bash ops/pre-deploy-check.sh`, or `npm run check` to build first) runs the image quality gate, image format and size checks, build size checks, the schedule consistency check, the smoke test, the page comparison check (section 7, rule 10), and a secret scan of every tracked file. Every check is required. A missing script, package, or interpreter fails the gate. Nothing is skipped.
 
 ## 4. The three jobs
 
@@ -176,7 +176,9 @@ These are true as of this writing. Do not paper over them.
 - **The schedule lives in three places.** See section 8.
 - **Not carried into this repo:** the iWanamaker ID back-fill, the stale-site check, the schedule sync, and the photo-submission intake. Copies of the 2026 versions are archived outside the repo. Whether to rebuild them is decided when the season's operation is designed.
 - **iWanamaker's Edina listing is empty in the offseason.** Past events are still on the public listing (section 9).
-- **No script compares the pages with each other.** In December 2026 three data errors were found only because someone happened to compare two pages or a date with its weekday (section 16). Section 7, rule 10 is done by hand until a script in the pre-deploy check does it.
+- **Home and Stats use two different averaging formulas.** Home averages rounds and doubles a 9-hole round. Stats and Roster divide strokes by holes, the per-hole method this playbook calls for (section 10, "Scoring averages"). They agree as long as every counted round is 18 holes, which was true for all of 2026. The first 9-hole stroke-play round will make Home and Stats show different averages for that player, and the page comparison check will fail and say so. The fix is to make Home use the per-hole method. It is a site change, so it rides with a planned publish.
+- **Home reads `playerStats2026` by name.** The page comparison check compares each season's own records with its own matrix. When 2027 scores start, confirm Home was moved to the 2027 keys (section 13).
+- **The 2025 State columns in the score matrix still read 06/09 and 06/10.** The event dates were corrected to June 10 and 11 in December 2026. The page comparison check lists this as known on every run. Fix the two column labels with the next publish and remove the entry from `KNOWN` in the script.
 
 
 ---
@@ -408,7 +410,19 @@ The Schedule page has its own hardcoded `schedule2026` array. **These IDs are th
 7. **Run the pre-deploy check** before anything goes to `main`, including for changes that look trivial.
 8. **Do the homework before asking Reed**: search this playbook, read the code, run the checks. Then ask. Rule 1 in section 1 lists what always needs his answer.
 9. **Write down what you learn.** A new failure mode goes into this playbook in the same change that fixes it.
-10. **Compare the pages with each other after any data change.** Home, Stats and Roster show the same scoring average for every player. The Stats score matrix has a column for every event that has individual scores. Every date on the site matches its day of the week on a calendar. Best-ball rounds are in nobody's average. Each of these was wrong on the site in December 2026 and none was caught by the pre-deploy check.
+10. **Compare the pages with each other after any data change.** Home, Stats and Roster show the same scoring average for every player. The Stats score matrix has a column for every event that has individual scores. Every date label matches the date stored beside it, and no event sits on a Sunday. Best-ball rounds are in nobody's average. Each of these was wrong on the site in December 2026 and none was caught by the pre-deploy check at the time.
+
+    `ops/page-comparison-check.py` now does this and is part of the pre-deploy check. It works out each player's average the way Home does (from `playerStats<year>`) and the way Stats and Roster do (from `heatmap<year>`) and fails when the two would display differently. Run it by itself after a data edit:
+
+    ```bash
+    .venv/bin/python ops/page-comparison-check.py            # the first few problems of each kind
+    .venv/bin/python ops/page-comparison-check.py --all      # every problem
+    .venv/bin/python ops/page-comparison-check.py --verbose  # every player's two averages
+    ```
+
+    What it cannot see: anything that is right in the data and wrong on the screen. It reads the data and the two inline schedule lists, not the rendered pages, and it copies the averaging formulas from `Home.jsx`, `Stats.jsx` and `Roster.jsx`. If one of those formulas changes, change the script in the same commit. Opening the pages (section 2.1, step 5) is still required. The 2025 season is checked for rounds and dates only: Home never shows it and its event lists spell several names differently.
+
+    The script has two short lists at the top. `KNOWN` holds differences Reed knows about that wait for the next publish; they print on every run and do not fail. `SUNDAY_OK` holds dates Reed confirmed were played on a Sunday. Adding to either list needs his yes.
 
 ## 8. The schedule lives in three places
 
@@ -1444,6 +1458,6 @@ The common cause: Claude acted on its own reading of something Reed had not conf
 6. **A tap on a card is not a pick until it is said back.** Twice a card registered a tap Reed did not mean. Section 4.4 step 7.
 7. **Photos: facts before looks, and cuts are shown first.** Section 12, Part 5.
 8. **One pull request per publish, one owner.** Section 2 rule 8.
-9. **Compare the pages with each other.** Found along the way: 17 JV rounds missing from the Stats score matrix, four best-ball scores counted in two players' averages, every 2025 date one day early. Section 7 rule 10.
+9. **Compare the pages with each other.** Found along the way: 17 JV rounds missing from the Stats score matrix, four best-ball scores counted in two players' averages, every 2025 date one day early. Section 7 rule 10, and `ops/page-comparison-check.py`, which was run against the site as it stood before each of those fixes and catches all three.
 
 What worked and stays: one question at a time on a card, before and after pictures, the four-width photo review, the publish check, free previews, and saying what was and was not checked.

@@ -26,6 +26,7 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 - `.venv/bin/python ops/score-check.py --date YYYY-MM-DD`: are scores posted, and are they already on the site
 - `.venv/bin/python ops/make-image-sizes.py`: after adding photos, make the smaller copies phones load
 - `npm run check`: build, then run the full pre-deploy check
+- `.venv/bin/python ops/page-comparison-check.py`: after a data edit, do Home, Stats, Roster and the dates agree with each other
 - `npm run dev`: local dev server
 
 ## Key files
