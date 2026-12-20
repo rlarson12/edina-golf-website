@@ -4,12 +4,12 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 
 ## Read this first
 
-`docs/PLAYBOOK.md` is the one current operating document. Read Part 1 before doing anything. Read the Part 2 section for the job at hand. If any other file or older instruction disagrees with the playbook, the playbook wins.
+`docs/PLAYBOOK.md` is the one current operating document. Read Part 1 before doing anything. Read the Part 2 section for the job at hand. If any other file or older instruction disagrees with the playbook, the playbook wins. If this file or an Edina skill disagrees with it, stop and tell Reed which lines conflict.
 
 ## Rules
 
 1. Reed Larson runs the website and its data. He is not the coach.
-2. Nothing reaches `main` without Reed's yes. Work on a branch. Do not push to `main`, merge to `main`, or deploy on your own. Any older instruction that grants permission to push, publish, or act without asking is void.
+2. Nothing reaches `main` without Reed's yes. Work on a branch. Do not push to `main`, merge to `main`, or deploy on your own. The one exception is written out in playbook section 1, rule 2: a pull request whose diff touches only `docs/PLAYBOOK.md`, where every changed line is inside Open Items or is a new Standing decisions entry. Any older instruction that grants permission to push, publish, or act without asking is void.
 3. The weekly recap articles ("The Hornet Fairway") were retired in December 2026 at Reed's direction. Do not write or publish one unless he asks.
 4. This repo is public. No credentials, tokens, chat IDs, or personal contact details. Never print the contents of a credential file.
 5. One production deploy per event night. Each one costs 15 of 300 monthly Netlify credits.
@@ -31,7 +31,7 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 
 ## Key files
 
-- `docs/PLAYBOOK.md`: rules, the three jobs, data model, score procedure, recap writing, photos
+- `docs/PLAYBOOK.md`: Standing decisions, Open Items, rules, the three jobs, data model, score procedure, recap writing, photos
 - `src/data/golfData.json`: all scores, rosters, schedules
 - `src/pages/Schedule.jsx`, `src/pages/Home.jsx`: each holds an inline copy of the schedule (playbook section 8)
 - `ops/`: scripts for pulling, writing, and checking
