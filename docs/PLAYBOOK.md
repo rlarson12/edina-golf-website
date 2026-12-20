@@ -1,6 +1,6 @@
 # Edina Boys Golf: Operating Playbook
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-20. Entries in Standing decisions and Open Items carry their own dates, and adding one does not change this line.
 
 This is the one current operating document for edinaboysgolf.com. It replaces the
 2026 docs that were written for the OpenClaw agents (SCORE-UPDATE-RUNBOOK,
@@ -14,10 +14,62 @@ Part 1 is how the site runs. Part 2 is reference. Part 3 is history.
 
 # Part 1: How the site runs
 
+## Standing decisions
+
+Reed made each of these. Do not reopen one unless he does, or a new fact
+contradicts it; then name the decision and the fact. A decision is added here
+only when Reed made it in his own words or on a card, with its date. This repo
+is public: no contact details and no costs in this section.
+
+1. **Hosting stays on Netlify.** No move to another host. Which Netlify plan
+   to use is still decided before each season (section 2). December 5, 2026.
+2. **Stats has one combined leaderboard.** It opens on all players, with
+   Varsity and JV as filters on the same board. It is not split into two
+   boards, because players cross between varsity and JV events. December 2026.
+3. **Best-ball rounds never count in anyone's scoring average.**
+   December 2026. Section 7, rule 10.
+4. **Chase Larson is listed first when two averages tie to the tenth.**
+   December 6, 2026. Section 10, "Scoring averages".
+5. **Every schedule lists oldest to newest.** December 6, 2026. Section 13.
+6. **The main tabs show the current season only.** Schedule, Stats and Roster
+   show the current season. Every older season is on Past Seasons. No season's
+   data is deleted. A finished season comes off the main tabs in the first
+   offseason publish. December 6, 2026. Section 13.
+7. **No posed team pictures on the main pages.** That covers page headers,
+   photo bands and Home. Scene and detail shots only. December 6, 2026.
+   Section 12.
+8. **"Chasing 11" is retired.** The Home headline is "Edina Boys Golf" until
+   the coach and captains choose a 2027 motto. No motto is invented.
+   December 6, 2026.
+9. **No weekly recap articles.** None is written or published unless Reed
+   asks. December 2026. Section 4.3.
+10. **Parents are shown by name only.** No phone numbers or email addresses
+    for parents on the site or in the repo. December 5, 2026.
+
+## Open Items
+
+What is waiting, who it waits on, and the date it was added. Remove an item
+when it is done. This repo is public: no contact details and no costs.
+
+### Riding with the next planned publish
+
+- Search descriptions still say 2026 and name a head coach (`netlify/edge-functions/prerender.js`, lines 21 to 41). Added December 20, 2026.
+- Home's pre-season numbers row says "Est. 1956" (`src/pages/Home.jsx`, line 113). The credential line on the same page says "Est. 1954". Added December 20, 2026.
+- The 2025 State columns in the score matrix still read 06/09 and 06/10 (section 5). Added December 20, 2026.
+- Home and Stats use two averaging formulas; Home moves to the per-hole method (section 5). Added December 20, 2026.
+
+### Waiting on Reed
+
+- Nothing recorded yet.
+
+### Waiting on the coach
+
+- Nothing recorded yet.
+
 ## 1. Rules that override everything
 
 1. **Reed Larson runs the website and its data. He is not the coach.** "Ask Reed" means him. Coaching decisions belong to the coaching staff.
-2. **Nothing reaches `main` without Reed's yes.** `main` auto-deploys to the live site. All work happens on a branch. Any permission in an older document to push, publish, or act without asking is void.
+2. **Nothing reaches `main` without Reed's yes, with one exception.** `main` auto-deploys to the live site. All work happens on a branch. Any permission in an older document to push, publish, or act without asking is void. The exception, in Reed's words of December 20, 2026: "Claude may merge to main without asking only when the diff touches docs/PLAYBOOK.md and nothing else, and every changed line is inside Open Items or is a new entry in Standing decisions that quotes what I said in that session. Changing or removing an existing standing decision, or any other part of the playbook, needs my yes. After each such merge, check that the live site did not redeploy, and say in the report what was merged and what the check showed." Such a merge is still a pull request merged on GitHub, never a direct push. Read the whole diff first, including for anything rule 5 keeps out of this public repo. Section 2, rule 4 says how to check that the live site did not redeploy.
 3. **The weekly recaps are retired** (section 4.3). None is written or published unless Reed asks.
 4. **Recaps do not force a mention of every player.** See section 11.
 5. **This repo is public.** No credentials, tokens, chat IDs, or personal contact details go in. The secret scan runs before every commit and is part of the pre-deploy check.
@@ -55,18 +107,18 @@ Rules:
 1. **One merge to `main` per event night**, covering every event played that day, varsity and JV together. Never one per event, never one per fix.
 2. **Photos and fixes ship with a score deploy** whenever the timing allows.
 3. **Corrections are batched.** If a deploy is wrong, find every problem before the next merge. In 2026 one bug was fixed in three separate deploys in one night.
-4. **Docs and ops changes never trigger a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown.
+4. **Docs and ops changes do not start a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown. Netlify skipped both docs-only merges on December 6, 2026. The script builds whenever it cannot prove the change is docs only, for example when Netlify has no stored copy of the last built commit. So after any docs-only merge, check that the live site did not redeploy: read the id of Netlify's current production deploy before the merge and again a few minutes after, and confirm it is the same.
 5. **Never deploy with the Netlify CLI.** Deploys happen only through a merge to `main`.
 6. Review work on a deploy preview (free) before it merges.
 7. **A correction deploy carries only the correction.** On December 6, 2026 the fix for a wrong season went out ten minutes after Reed reported it, with a new design change attached (taller banners). That change then needed its own correction. A new design change goes through the full publish check or waits for the next planned publish.
 8. **One open pull request per publish, with one owner.** Check open pull requests before starting any site change, and join the open one in place of starting a second. The session that owns the pull request asks Reed the publish question and does the merge. A hold from Reed stops the publish everywhere until he says go.
 9. **In the offseason, publish on the planned dates.** Photos, wording and design polish wait for the next planned publish unless the live site shows something wrong.
 
-At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for fixes and traffic. That is tight. The hosting decision (stay on Free, pay for the Personal plan April through June, or move hosts) is made before each season.
+At one deploy per event night, a 16-date month uses 240 credits and leaves 60 for fixes and traffic. That is tight. Hosting stays on Netlify (Standing decisions). Which plan to use, Free or the Personal plan for the busy months, is decided before each season.
 
 ### 2.1 The publish check
 
-Reed asked for this on December 6, 2026, after two publishes that morning each needed a correction (section 16). Run it before asking him for any merge to `main`. The goal: every publish is right the first time, and nothing is published that could have waited. His saved skill `edina-publish-check` carries the same steps in more detail.
+Reed asked for this on December 6, 2026, after two publishes that morning each needed a correction (section 16). Run it before asking him for any merge to `main`. A playbook-only merge under section 1, rule 2 is not a publish and does not go through this check. The goal: every publish is right the first time, and nothing is published that could have waited. His saved skill `edina-publish-check` carries the same steps in more detail.
 
 How deep to go: a score night runs steps 1 to 5 and 7 to 10. Photos or content run every step. A design, structure or season change runs every step and looks at every page on the site.
 
