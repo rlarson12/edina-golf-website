@@ -60,7 +60,7 @@ when it is done. This repo is public: no contact details and no costs.
 
 ### Waiting on Reed
 
-- Nothing recorded yet.
+- A docs-only merge started a production build on December 28, 2026 (pull request 14, `docs/PLAYBOOK.md` only), although Netlify had canceled the preview build for the same commit. The site's files did not change. The cause is not confirmed: the likely one is that Netlify no longer held a stored copy of the last build, which was 22 days old (section 2, rule 4). Reed decides whether the docs-only merge rules need a stronger guard. Added December 28, 2026.
 
 ### Waiting on the coach
 
