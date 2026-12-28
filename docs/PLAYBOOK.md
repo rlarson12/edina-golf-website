@@ -60,7 +60,7 @@ when it is done. This repo is public: no contact details and no costs.
 
 ### Waiting on Reed
 
-- A docs-only merge started a production build on December 28, 2026 (pull request 14, `docs/PLAYBOOK.md` only), although Netlify had canceled the preview build for the same commit. The site's files did not change. The cause is not confirmed: the likely one is that Netlify no longer held a stored copy of the last build, which was 22 days old (section 2, rule 4). Reed decides whether the docs-only merge rules need a stronger guard. Added December 28, 2026.
+- Nothing recorded yet.
 
 ### Waiting on the coach
 
@@ -107,7 +107,7 @@ Rules:
 1. **One merge to `main` per event night**, covering every event played that day, varsity and JV together. Never one per event, never one per fix.
 2. **Photos and fixes ship with a score deploy** whenever the timing allows.
 3. **Corrections are batched.** If a deploy is wrong, find every problem before the next merge. In 2026 one bug was fixed in three separate deploys in one night.
-4. **Docs and ops changes do not start a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown. Netlify skipped both docs-only merges on December 6, 2026. The script builds whenever it cannot prove the change is docs only, for example when Netlify has no stored copy of the last built commit. So after any docs-only merge, check that the live site did not redeploy: read the id of Netlify's current production deploy before the merge and again a few minutes after, and confirm it is the same.
+4. **Docs and ops changes do not start a build.** `ops/netlify-ignore.sh` skips the build when a push touches only `docs/`, `ops/`, `.githooks/`, or markdown. Netlify skipped both docs-only merges on December 6, 2026. The script builds whenever it cannot prove the change is docs only, for example when Netlify has no stored copy of the last built commit. That happened on December 28, 2026: a docs-only merge built and deployed when the last production build was 22 days old, and a second one merged 14 minutes later did not. When the last production build is more than about two weeks old, tell Reed before any docs-only merge that it may deploy, including a merge under section 1, rule 2. After any docs-only merge, check that the live site did not redeploy: read the id of Netlify's current production deploy before the merge and again a few minutes after, and confirm it is the same.
 5. **Never deploy with the Netlify CLI.** Deploys happen only through a merge to `main`.
 6. Review work on a deploy preview (free) before it merges.
 7. **A correction deploy carries only the correction.** On December 6, 2026 the fix for a wrong season went out ten minutes after Reed reported it, with a new design change attached (taller banners). That change then needed its own correction. A new design change goes through the full publish check or waits for the next planned publish.
