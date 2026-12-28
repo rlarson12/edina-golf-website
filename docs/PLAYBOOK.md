@@ -1,6 +1,6 @@
 # Edina Boys Golf: Operating Playbook
 
-Last updated: 2026-12-20. Entries in Standing decisions and Open Items carry their own dates, and adding one does not change this line.
+Last updated: 2026-12-28. Entries in Standing decisions and Open Items carry their own dates, and adding one does not change this line.
 
 This is the one current operating document for edinaboysgolf.com. It replaces the
 2026 docs that were written for the OpenClaw agents (SCORE-UPDATE-RUNBOOK,
@@ -118,7 +118,7 @@ At one deploy per event night, a 16-date month uses 240 credits and leaves 60 fo
 
 ### 2.1 The publish check
 
-Reed asked for this on December 6, 2026, after two publishes that morning each needed a correction (section 16). Run it before asking him for any merge to `main`. A playbook-only merge under section 1, rule 2 is not a publish and does not go through this check. The goal: every publish is right the first time, and nothing is published that could have waited. His saved skill `edina-publish-check` carries the same steps in more detail.
+Reed asked for this on December 6, 2026, after two publishes that morning each needed a correction (section 16). Run it before asking him for any merge to `main` that Netlify will build. A merge that skips the build (section 2, rule 4) is not a publish and does not go through this check. It still needs Reed's yes unless section 1, rule 2 covers it. The goal: every publish is right the first time, and nothing is published that could have waited. His saved skill `edina-publish-check` carries the same steps in more detail.
 
 How deep to go: a score night runs steps 1 to 5 and 7 to 10. Photos or content run every step. A design, structure or season change runs every step and looks at every page on the site.
 
@@ -196,8 +196,8 @@ Steps:
 3. **Verify par from a scorecard** before computing anything to par. Section 9.
 4. **Write.** Follow the write order in section 10 on a branch.
 5. **Check.** `npm run check`. Then confirm every page that shows the data: Home, Schedule (expanded rows and scorecards), Stats (leaderboard, matrix, team results), Roster.
-6. **Show Reed** the result and the diff. One line is enough when it is clean: event, team finish, team score.
-7. **On his yes, merge to `main`.** One merge for the night.
+6. **Run the publish check** (section 2.1) at score-night depth.
+7. **On his yes to the publish question, merge to `main`.** One merge for the night.
 8. **Confirm the live site** shows the new data.
 
 ### 4.3 Weekly recap, "The Hornet Fairway" (retired)
@@ -212,7 +212,7 @@ This covers everything that is not a schedule check or a score update. The Decem
 2. **Write down what the work assumes visitors will see.** Which season is on the main pages, what comes off, what is a placeholder, what stays as it is. Anything on that list that Reed has not said yes to, in his own words or on a card, is asked before building. The first December 6 deploy kept the finished season on the main pages because a plan document said to, and nobody had asked Reed.
 3. **For a change to how the site looks as a whole, settle the direction first.** Show two to four directions as mock-up pictures with a recommendation. Do not polish or publish a part that a pending direction could replace. In December 2026 the page banners were polished, made taller, matched, and given new photos, and then the redesign removed them.
 4. **Say the design back, then build one page.** After Reed picks a direction, describe what will be built in one or two plain sentences. Build the hardest page first and show it at phone and laptop. Build the rest after his yes. The first redesign build was large photos in new places; he had meant photos layered into the content.
-5. **Check that the design tools are on** before design work (in December 2026: the frontend-design and Modern Web Guidance plug-ins). If they are not, give Reed the manual route once (Customize, Plugins, Discover, Add) and say what will be done without them.
+5. **Check that the design tools are on** before design work (in December 2026: the Modern Web Guidance plug-in). If they are not, give Reed the manual route once (Customize, Plugins, Discover, Add) and say what will be done without them.
 6. **Photos: facts before looks.** Section 12, Part 5.
 7. **One question at a time,** on a card with clickable answers and a recommendation. After he answers, post one line saying what is about to be built, then start. Nothing from that answer is pushed to a shared pull request before the line is posted. If he says the tap was a mistake, drop the work.
 8. **Show, do not link.** A preview has visible controls on the page. Reed could not find the 2027 pages behind a special link.
@@ -440,7 +440,7 @@ The Schedule page has its own hardcoded `schedule2026` array. **These IDs are th
 
 #### Team Results Tab
 - Reads from `seasonResults2026[]`
-- Newest first
+- Newest first. Results are the exception to "every schedule lists oldest to newest" (Standing decisions, 5). Reed's decision, December 28, 2026: leave the results order newest first.
 
 ### 6.5 How the Home page works
 
@@ -644,9 +644,9 @@ When Reed gives an event code, record it as `iWanaMakerId` right away. Do not wa
 ### Pre-flight
 
 Before touching ANY data:
-1. **Read DATA-ARCHITECTURE.md** to understand which arrays to write to
+1. **Read section 6** to understand which arrays to write to
 2. **Run smoke test:** `.venv/bin/python ops/smoke-test.py`
-3. **Confirm which event ID** from the Schedule.jsx mapping (DATA-ARCHITECTURE.md Section 3)
+3. **Confirm which event ID** from the Schedule.jsx mapping (section 6.3)
 4. **Confirm player names** match `players2026` exactly (check spelling, capitalization)
 
 ### Write order (follow this exact sequence)
@@ -723,10 +723,8 @@ Before touching ANY data:
   }
   ```
 
-#### Step 6: Update Schedule.jsx hardcoded entry (if team scores available)
-- Find the event in `schedule2026` array in Schedule.jsx
-- Add `teamScore: '300'` and `teamFinish: '1st of 8'`
-- Note: Schedule.jsx stores teamScore as a STRING for display
+#### Step 6: Schedule.jsx
+A single-day result needs no JSX edit: `ops/write-scores.py` writes `teamScore` and `teamFinish` to `schedule2026` or `jvSchedule2026`, and the page overlays them (section 8). Edit the inline array only for a multi-day event's `rounds[]` or a structural change.
 
 ### After writing
 
@@ -736,7 +734,7 @@ Before touching ANY data:
    grep -oE "eventId.{0,40}<schedule-row-id>" dist/assets/index-*.js | wc -l
    ```
    Zero means the scores went to the wrong array (`.events[]` in place of `.scores[]`) or used a mismatched eventId.
-3. Show Reed. Merge on his yes. Then check the live Home, Schedule, Stats, and Roster pages.
+3. Run the publish check (section 2.1). Merge on his yes. Then check the live Home, Schedule, Stats, and Roster pages.
 
 ### Never do this
 
@@ -769,7 +767,7 @@ The site has THREE separate schedule data sources, fixing only one breaks the ot
 #### Step-by-step for completing a 2-day event
 
 ##### After Round 1 (event in progress)
-1. Pull R1 scores from iWanamaker (Step 0 above).
+1. Pull R1 scores from iWanamaker (section 9).
 2. Update `golfData.json` events2026 entry for Day 1: set `teamScore` (number), add `players[]` array.
 3. Update `golfData.json` events2026 entry for Day 2: leave `teamScore: null`.
 4. Update `golfData.json` playerStats2026: append R1 score entries (NO `individualFinish` yet, event isn't done).
@@ -778,7 +776,7 @@ The site has THREE separate schedule data sources, fixing only one breaks the ot
 7. Schedule view will correctly show "In Progress" badge.
 
 ##### After Round 2 (event complete)
-1. Pull R2 scores from iWanamaker (Step 0 above).
+1. Pull R2 scores from iWanamaker (section 9).
 2. Update `golfData.json` events2026 entry for Day 2: set `teamScore`, `teamFinish`, `players[]`.
 3. Update `golfData.json` events2026 entry for Day 1: set `teamFinish: '<X>st of <N> (R1)'`.
 4. Update `golfData.json` playerStats2026: append R2 score entries AND **add `individualFinish` to BOTH R1 and R2 entries** with the combined 36-hole finish position (e.g. "1st", "T12").
@@ -948,7 +946,7 @@ for ind in data['individuals']['view']['individuals']:
 - ❌ Assume tee-time grouping = pairing without verifying against `data['individuals']['view']['individuals'][i].eventTeam.name` (it usually does match, but verify)
 
 #### Renderer
-`Schedule.jsx isBestBall(event) === event.format === 'bestball'`. Expanded view renders each pair with `teamName` chip + `finish` badge. Stats.jsx excludes bestball events from stroke-average aggregations (line 316 + 333).
+`Schedule.jsx isBestBall(event) === event.format === 'bestball'`. Expanded view renders each pair with `teamName` chip + `finish` badge. Stats.jsx excludes bestball events from stroke-average aggregations.
 
 ### Scoring averages
 
@@ -1219,10 +1217,10 @@ This is the single lesson that would have saved the most time. If a photo is 4:3
 **Anchor text to the photo's negative space, not the center of the container.**
 Centering text vertically is the default and it's wrong for most team photos, it places text exactly where the subjects are. Anchor the text stack to the top-third with top padding so the headline and badge sit in the sky. For photos with subjects high in the frame, anchor to the bottom-third instead. Let the photo dictate the text position.
 
-**Don't repeat the same photo on adjacent pages.**
-Home, Roster, and Coaches should each have a distinct hero. If you only have one strong team photo, put it on Home and use a course photo, swing photo, or single-player photo on others. Repeating the same image across the nav makes the site look thin.
+**Don't repeat a photo across Home and the photo bands.**
+The one shared page-header photo is the exception (see "Where photos go").
 
-**Reserve action/individual photos for content pages; use group photos for identity pages.**
+**Scene and detail shots on every main page.**
 - Since December 2026 Reed wants scene and detail shots, not posed team pictures, on every page. See "Where photos go" below for what each page shows.
 - Coaches = coaches, or a mentor-moment photo
 - Stats/Schedule = data leads
@@ -1244,7 +1242,7 @@ Open devtools, check natural image dimensions, check container dimensions, check
 
 When adding or replacing a photo on the site:
 
-1. Identify the slot (Home hero, Roster hero, player avatar, etc.) and its aspect ratio and minimum width.
+1. Identify the slot (Home top photo, a photo band, a History tile, a player headshot) and its aspect ratio and minimum width.
 2. Pick a candidate photo that passes the five checks: ratio, subject placement, top negative space, bottom/side negative space, resolution.
 3. In any image editor (Photoshop, Preview, Photopea, Canva), crop to the exact aspect ratio of the target slot.
 4. Resize to the target width (1920px for heroes, 1200px for cards).
@@ -1279,7 +1277,7 @@ No new, replaced or re-cropped photo goes onto a pull request, and none is shown
 
 A photo that cannot pass at all four widths does not ship. Say so and propose another photo.
 
-**Removing photos.** Judge a photo on what it adds to the site, never on file size or on whether a page uses it today. Before removing any photo a page shows, send Reed one picture of the proposed cuts with a one-line reason for each, and wait for his yes. Files no page shows and exact copies may be removed without asking; say which ones went. Compare files before calling a photo unique: in December 2026 several loose files were exact copies of album photos. Off-course photos stay.
+**Removing photos.** Judge a photo on what it adds to the site, never on file size or on whether a page uses it today. Before removing any photo a page shows, send Reed one picture of the proposed cuts with a one-line reason for each, and wait for his yes. Files no page shows and exact copies are listed for Reed with a reason for each, and removed on his yes. Compare files before calling a photo unique: in December 2026 several loose files were exact copies of album photos. Off-course photos stay.
 
 ---
 
