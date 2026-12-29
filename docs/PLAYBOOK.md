@@ -60,7 +60,8 @@ when it is done. This repo is public: no contact details and no costs.
 
 ### Waiting on Reed
 
-- Nothing recorded yet.
+- After the 2027 season: hand the site to its next manager, or shut it down if nobody can take it on. Reed raised this on December 29, 2026. Not decided, and not started before the season ends unless he asks. Added December 29, 2026.
+- The domain edinaboysgolf.com is registered at Namecheap in Reed's own account and expires January 29, 2029 (read December 29, 2026 in Namecheap's annual contact reminder). Whether auto-renew is on is not known; Reed has been asked to check. A handoff would need the domain transferred to the next manager. Added December 29, 2026.
 
 ### Waiting on the coach
 
