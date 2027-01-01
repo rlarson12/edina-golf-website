@@ -35,4 +35,4 @@ Site: https://edinaboysgolf.com. React, Vite, Tailwind. Public GitHub repo. Netl
 - `src/data/golfData.json`: all scores, rosters, schedules
 - `src/pages/Schedule.jsx`, `src/pages/Home.jsx`: each holds an inline copy of the schedule (playbook section 8)
 - `ops/`: scripts for pulling, writing, and checking
-- `netlify.toml`, `ops/netlify-ignore.sh`: build settings and the rule that skips builds for doc-only pushes
+- `netlify.toml`, `ops/netlify-ignore.sh`: build settings and the rule that normally skips builds for doc-only pushes (exception: `docs/PLAYBOOK.md`, section 2, rule 4)

@@ -24,7 +24,7 @@ npm run check    # build, then run the full pre-deploy check
 
 ## Deploy
 
-Deploys happen only by merging to `main`. Netlify runs `npm run build` and publishes `dist/`. A push that changes only docs, `ops/`, or markdown skips the build (`ops/netlify-ignore.sh`).
+Deploys happen only by merging to `main`. Netlify runs `npm run build` and publishes `dist/`. A push that changes only docs, `ops/`, or markdown normally skips the build (`ops/netlify-ignore.sh`). It can still build and deploy when the last production build is more than about two weeks old (`docs/PLAYBOOK.md`, section 2, rule 4).
 
 ## Adding a route
 
